@@ -78,19 +78,12 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-link {
-      display: flex; align-items: center; gap: 9px;
-      text-decoration: none; color: var(--text); min-width: 0;
-    }
+    .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); min-width: 0; }
     .brand-link:hover { text-decoration: none; opacity: 0.88; }
-    .brand {
-      font-weight: 800; font-size: 14.5px; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .brand { font-weight: 800; font-size: 14.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .edition-pill {
       font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
-      background: #dcfce7; color: #166534; border: 1px solid #86efac;
-      white-space: nowrap;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac; white-space: nowrap;
     }
     [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
     .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
@@ -115,10 +108,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; box-shadow: var(--shadow);
     }
-    .sidebar-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
-    }
+    .sidebar-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px; }
     .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
     .toc-link {
       display: block; padding: 6px 10px; margin: 2px 0;
@@ -127,20 +117,14 @@
       border-left: 3px solid transparent; transition: all 0.15s;
     }
     .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
-    .toc-link.active {
-      background: var(--accent-soft); color: var(--accent);
-      border-left-color: var(--accent); font-weight: 700;
-    }
+    .toc-link.active { background: var(--accent-soft); color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
 
     .content {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 34px 44px 52px;
       box-shadow: var(--shadow); min-width: 0;
     }
-    .breadcrumb {
-      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .breadcrumb { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .doc-title {
       font-size: 27px; line-height: 1.3; margin: 0 0 8px;
       background: linear-gradient(120deg, #1d4ed8, #0f766e);
@@ -151,17 +135,14 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
-    .chapter-h2 {
-      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
-      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
-    }
+    .chapter-h2 { font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); scroll-margin-top: 72px; }
     .all-page .chapter-h2 { margin-top: 44px; }
     .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
     .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
     .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
     .md-p { margin: 12px 0; }
     .md-list { margin: 10px 0 16px; padding-left: 24px; }
-    .md-list li { margin: 6px 0; }
+    .md-list li { margin: 7px 0; }
     code {
       background: var(--inline-code-bg); color: var(--inline-code-fg);
       padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
@@ -170,11 +151,7 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Cover Cast & Chapter Cards */
-    .cast-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px; margin: 18px 0 24px;
-    }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
@@ -184,28 +161,20 @@
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
 
-    .chap-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px; margin: 16px 0 24px;
-    }
+    .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 24px; }
     .chap-card {
       display: block; padding: 16px 18px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border);
       text-decoration: none; color: var(--text); transition: all 0.16s ease;
     }
-    .chap-card:hover {
-      border-color: var(--accent); transform: translateY(-2px);
-      box-shadow: var(--shadow); text-decoration: none;
-    }
+    .chap-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
     .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
     .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
     .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
 
-    /* Prev / Next Chapter Footer */
     .pager {
       display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
-      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
-      align-items: stretch;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border); align-items: stretch;
     }
     .pager-card {
       display: flex; flex-direction: column; justify-content: center;
@@ -220,7 +189,6 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
-    /* Speech Cards: Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
@@ -253,7 +221,6 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
     }
-
     .math-display {
       overflow-x: auto; padding: 12px 16px; margin: 16px 0;
       background: var(--surface-2); border-radius: 10px; text-align: center;
@@ -287,34 +254,17 @@
     td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
 
-    .drill-details {
-      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-2); overflow: hidden;
-    }
-    .drill-details summary {
-      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
-      background: var(--accent-soft); color: var(--accent); user-select: none;
-    }
+    .drill-details { margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+    .drill-details summary { padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px; background: var(--accent-soft); color: var(--accent); user-select: none; }
     .drill-body { padding: 14px 20px 16px; background: var(--surface); }
 
-    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
-    .sim-box {
-      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .sim-box { margin: 22px 0; padding: 16px 18px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
     .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .sim-title { font-weight: 800; font-size: 14.5px; }
     .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-    .mode-btn {
-      appearance: none; border: none; background: transparent; color: var(--text-muted);
-      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
-    }
+    .mode-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
     .mode-btn.active { background: var(--accent); color: #fff; }
-    .sim-controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin-bottom: 12px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
     .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
     .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
     .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -338,8 +288,7 @@
     #lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(2, 6, 23, 0.92); padding: 28px;
-      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      cursor: zoom-out;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: zoom-out;
     }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
@@ -351,10 +300,7 @@
       .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
       .content { padding: 22px 16px 40px; }
       #menu-toggle { display: inline-flex; }
-      .sidebar {
-        display: none; position: fixed; top: 54px; left: 0; right: 0;
-        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
-      }
+      .sidebar { display: none; position: fixed; top: 54px; left: 0; right: 0; max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px; }
       .sidebar.open { display: block; }
       .edition-pill, .hide-sm { display: none !important; }
       .dialogue { padding: 11px 13px; }
@@ -389,16 +335,16 @@
 <a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
-<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
 <a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
 <a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
-<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 1 章</span></div><h2 id="ch01" class="chapter-h2">第1章：そもそも回路の熱雑音と kT/C 雑音とは？</h2><p class="chapter-tagline">── 自由電子の熱運動、<code>4 k_B T R</code>、RC 積分と等分配則が一致する瞬間 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なぁやらない夫、最近 <strong>Thermodynamic Computing（熱力学コンピューティング）</strong> って言葉を聞くけど、GPU の排熱でお湯でも沸かす技術なのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「真逆だな。回路の中で勝手に湧いてくる <strong>「熱雑音（サーマルノイズ）」そのものを計算エンジンとして使う</strong> 新しい計算機だ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（； ゜Д゜）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「はぁ！？ 俺たち回路屋が血の涙を流して潰してるジリジリしたノイズで計算するなんて正気かお！？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「最初はみんなそう言う。だが実は<strong>「そもそも熱雑音とは何か」「なぜ RC 回路から <code>k_B T / C</code> 雑音が出るのか」</strong>を一度見直すだけで、正体が一気に見えるぞ。」</div></div><h3 class="chapter-h3">1.1 そもそも回路における「熱雑音（ジョンソン・ナイキスト雑音）」とは？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「普段 SPICE で <code>.noise</code> を回してるくせに根本を考えたことなかったお。電池を外してシールドルームに閉じ込めたら消えるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「<strong>絶対に消えない</strong>。抵抗の温度が絶対零度（<code>0 K</code>）でない限り、中の自由電子が熱エネルギー $k_B T$ をもらって四方八方に暴れ回っているからだ（ブラウン運動）。<br>時間平均の DC 電流は <code>0</code> でも、ミクロな一瞬では電子の偏りが生じてランダムな電圧が湧き続ける。これが <strong>熱雑音</strong> だ。」</div></div><div class="math-display">$$\text{テブナン等価（直列電圧源）}:\; S_V = 4 k_B T R \;[\text{V}^2/\text{Hz}], \qquad \text{ノートン等価（並列電流源）}:\; S_I = \frac{4 k_B T}{R} = 4 k_B T G \;[\text{A}^2/\text{Hz}]$$</div><ul class="md-list"><li><strong>ホワイトノイズ</strong>：室温で数 <code>THz</code> 付近（$hf \sim k_B T$）まで全周波数で真っ平ら。</li><li><strong>ガウス分布</strong>：無数の電子衝突の和（中心極限定理）なので瞬時電圧は綺麗な正規分布。</li><li><strong>暗記すべき目安</strong>：室温 <code>300 K</code> の <code>1 kΩ</code> 抵抗は <strong><code>4.07 nV/√Hz</code></strong>（電流なら <code>4.07 pA/√Hz</code>）。</li><li><strong>理想 <code>C</code> と <code>L</code> 単体は無雑音</strong>：熱雑音を出すのはエネルギーを熱へ散逸させる抵抗成分（<code>R</code> や MOSFET チャネル）だけ。これが <strong>揺動散逸定理</strong> の一番身近な姿だ。</li></ul><h3 class="chapter-h3">1.2 なぜ RC 回路から <code>k_B T / C</code> 雑音が出るのか？（2 つの導出ルート）</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「抵抗 <code>R</code> だけがノイズを出して <code>C</code> は無雑音なら、直列 RC ローパスの抵抗 <code>R</code> をうんと小さくすれば出力ノイズをゼロにできるんじゃないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこがアナログ回路最大の不思議であり、一番有名な公式 <strong><code>k_B T / C</code> 雑音</strong> だ。回路理論（周波数積分）と熱力学（等分配則）の 2 ルートを並べてみろ。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/fig_01_thermal_ktc.svg"><img src="assets/fig_01_thermal_ktc.svg" alt="熱雑音の等価回路モデルと RC 回路からの kT/C 雑音の2つの導出ルート" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 1-1【基礎図解】：① 抵抗内部の熱運動とテブナン／ノートン等価モデル、② 1次 RC ローパス出力の周波数積分（高さ <code>4k_BTR</code> × 幅 <code>1/(4RC)</code>）と熱力学のエネルギー等分配則が同じ <code>k_B T / C</code> で合流する仕組み。</figcaption></figure><div class="math-display">$$\text{ルート①（周波数積分）}:\; \langle V_{\text{out}}^2 \rangle = \int_0^\infty \frac{4 k_B T R}{1 + (2\pi f R C)^2}\,df = 4 k_B T \cancel{R} \cdot \underbrace{\frac{1}{4 \cancel{R} C}}_{\Delta f_{\text{eq}}} = \frac{k_B T}{C}$$</div><div class="math-display">$$\text{ルート②（等分配則とボルツマン分布）}:\; \left\langle \frac{1}{2} C V^2 \right\rangle = \frac{1}{2} k_B T \;\Longrightarrow\; P(V) \propto \exp\!\left(-\frac{C V^2}{2 k_B T}\right) = \mathcal{N}\!\left(0,\;\frac{k_B T}{C}\right)$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（ ゜Д゜）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「うわああ！！ <code>R</code> を小さくしてノイズ密度を下げても、カットオフ $f_c = 1/(2\pi RC)$ が広がって高周波ノイズを余計に拾うから<strong>面積が <code>k_B T / C</code> のまま変わらない</strong>のかお！」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「しかも熱力学で見ると、<strong>普段泣かされてる <code>k_B T / C</code> 雑音って「キャパシタの静電エネルギーが室温のボルツマン分布から勝手にガウス乱数をサンプリングしてる姿」そのもの</strong>だったんだお！」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その通り！ サンプル＆ホールドでスイッチを切った瞬間もオン抵抗 $R_{\text{on}}$ によらず $k_B T / C$ が容量に凍りつく。抵抗は「緩和の速さ（時定数 $RC$）」を決めるパイプにすぎないんだ。」</div></div><div class="table-wrap"><table><thead><tr><th>キャパシタ容量 <code>C</code></th><th>熱雑音実効値 $\sqrt{k_B T / C}$（<code>300 K</code>）</th><th>回路設計でのスケール感</th></tr></thead><tbody><tr><td><strong><code>1 pF</code></strong></td><td><code>64.4 μV_rms</code></td><td>高精度 SAR ADC のサンプリング容量クラス（約 12–14 bit 級フロア）</td></tr><tr><td><strong><code>10 fF</code></strong></td><td><strong><code>0.64 mV_rms</code></strong></td><td>先端 CMOS の配線・ゲート容量（第7章の $V_{th}$ ミスマッチ数 mV より小さい！）</td></tr><tr><td><strong><code>1 fF</code></strong></td><td><code>2.04 mV_rms</code></td><td>最小サイズ論理ゲート付近の微小ノード容量</td></tr></tbody></table></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><div class="pager-spacer"></div><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch02.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第2章：なぜ今、熱力学計算なのか？</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 1 章</span></div><h2 id="ch01" class="chapter-h2">第1章：そもそも回路の熱雑音と kT/C 雑音とは？</h2><p class="chapter-tagline">── 自由電子の熱運動、抵抗のノイズ等価回路、そして kT/C 雑音の 2 つの見方 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なぁやらない夫、最近 <strong>Thermodynamic Computing（熱力学コンピューティング）</strong> って言葉をニュースでよく見るんだお。熱で計算するって、ノイズまみれで誤動作するだけじゃないのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「普通の回路屋ならまずそう思うよな。でも発想が逆なんだ。回路の中で勝手に湧いてくる <strong>熱雑音</strong> を潰すのではなく、そのまま計算エンジンとして使うアーキテクチャなんだよ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ノイズを計算に使うのかお……正直まだピンとこないお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「実は回路設計者が一番理解しやすい話なんだ。まず 1 章かけて、「そもそも抵抗の熱雑音とは何か」「なぜ RC 回路から kT/C 雑音が出るのか」を復習しておこう。」</div></div><h3 class="chapter-h3">1.1 そもそも回路における「熱雑音」とは？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「普段 SPICE で <code>.noise</code> を回してるけど、改めて聞かれると怪しいお。熱雑音って、電源を外してシールドルームに閉じ込めたら消えるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「いや、絶対に消えない。抵抗の温度が絶対零度でない限り、中の自由電子が熱エネルギーをもらってランダムに暴れ回っているからだ。<br>平均の直流電流はゼロでも、ミクロな一瞬では電子の偏りが生じて電圧がジリジリ揺れ続ける。これが <strong>ジョンソン・ナイキスト雑音（熱雑音）</strong> だ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「電源を切っても勝手に湧き続けるのかお。回路シミュレータではどうやって表現してるんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「「無雑音の理想抵抗 ＋ 雑音電源」の等価回路で扱う。電圧源（テブナン）と電流源（ノートン）の 2 通りがあるぞ。」</div></div><div class="math-display">$$S_V(f) = 4 k_B T R \;[\text{V}^2/\text{Hz}] \quad (\text{直列電圧源}), \qquad S_I(f) = \frac{4 k_B T}{R} = 4 k_B T G \;[\text{A}^2/\text{Hz}] \quad (\text{並列電流源})$$</div><ul class="md-list"><li><strong>ホワイトノイズ</strong>：室温で数 THz 付近（$hf \sim k_B T$）まで全周波数でスペクトルが真っ平ら。</li><li><strong>ガウス分布</strong>：無数の電子衝突の足し合わせなので、瞬時電圧のヒストグラムは綺麗な正規分布になる。</li><li><strong>暗記すべき目安</strong>：室温 $300\,\text{K}$ の $1\,\text{k}\Omega$ 抵抗は $\sqrt{4k_B T R} \approx \mathbf{4.07\,\text{nV}/\sqrt{\text{Hz}}}$（電流なら $4.07\,\text{pA}/\sqrt{\text{Hz}}$）。</li><li><strong>理想のキャパシタとインダクタは無雑音</strong>：熱雑音を出すのはエネルギーを熱へ散逸させる抵抗成分だけ。散逸のあるところに必ず熱ゆらぎが対になる現象を、物理学では <strong>揺動散逸定理</strong> と呼ぶ。</li></ul><h3 class="chapter-h3">1.2 なぜ RC 回路から kT/C 雑音が出てくるのか？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「待ってくれお。抵抗だけがノイズを出してキャパシタは無雑音なら、直列 RC ローパスの抵抗をうんと小さくすれば出力ノイズをゼロに近づけられるんじゃないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこがアナログ回路最大の落とし穴であり、一番有名な公式 <strong>kT/C 雑音</strong> だ。まず回路理論の正攻法で、RC ローパス出力の全ノイズ電力を積分してみよう。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/fig_01_thermal_ktc.svg"><img src="assets/fig_01_thermal_ktc.svg" alt="熱雑音の等価回路モデルと RC 回路からの kT/C 雑音の2つの導出ルート" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 1-1【基礎図解】：左＝抵抗内部の電子熱運動とテブナン／ノートン等価モデル。右＝直列 RC ローパスの出力スペクトル面積（高さ $4k_B T R$ × 等価帯域 $\Delta f_{\text{eq}} = 1/(4RC)$）と、エネルギー等分配則による導出の対比。</figcaption></figure><div class="math-display">$$\langle V_{\text{out}}^2 \rangle = \int_0^\infty \frac{4 k_B T R}{1 + (2\pi f R C)^2}\,df = 4 k_B T \cancel{R} \cdot \underbrace{\frac{1}{4 \cancel{R} C}}_{\Delta f_{\text{eq}}} = \frac{k_B T}{C}$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「あれっ、抵抗を小さくしてノイズの高さを下げても、カットオフ周波数が横に広がるから面積で引き分けになるのかお。計算すると綺麗に抵抗が消えちゃったお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。サンプル＆ホールド回路でスイッチを切った瞬間に容量へ凍りつくノイズも、スイッチのオン抵抗によらず必ずこの値になる。<br>さらに同じ現象を、熱力学の <strong>エネルギー等分配則</strong> で書くと 1 行で終わるぞ。」</div></div><div class="math-display">$$\left\langle \frac{1}{2} C V^2 \right\rangle = \frac{1}{2} k_B T \quad\Longrightarrow\quad P(V) \propto \exp\!\left(-\frac{C V^2}{2 k_B T}\right) = \mathcal{N}\!\left(0,\;\frac{k_B T}{C}\right)$$</div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「キャパシタの静電エネルギーが室温の熱平衡に落ち着くと、電圧の分布はそのまま <strong>ガウス分布（ボルツマン分布）</strong> になる。抵抗は熱の出し入れの速さ（時定数）を決めるパイプにすぎないんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なるほどなぁ……普段ただの邪魔者だと思ってた熱雑音が、見方を変えると「室温で勝手に動き続ける自然のガウス乱数サンプラ」になってたわけかお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その感覚がつかめれば第 1 章はクリアだ。後の章で実シリコンの電力収支を議論するから、室温 300 K での実効値の桁感だけ頭に入れておいてくれ。」</div></div><div class="table-wrap"><table><thead><tr><th>キャパシタ容量 $C$</th><th>熱雑音実効値 $\sqrt{k_B T / C}$（$300\,\text{K}$）</th><th>回路設計でのスケール感</th></tr></thead><tbody><tr><td><strong>$1\,\text{pF}$</strong></td><td>$64.4\,\mu\text{V}_{\text{rms}}$</td><td>高精度 SAR ADC のサンプリング容量クラス</td></tr><tr><td><strong>$10\,\text{fF}$</strong></td><td><strong>$0.64\,\text{mV}_{\text{rms}}$</strong></td><td>先端 CMOS の配線・ゲート容量（第 7 章で重要）</td></tr><tr><td><strong>$1\,\text{fF}$</strong></td><td>$2.04\,\text{mV}_{\text{rms}}$</td><td>最小サイズ論理ゲート付近の微小ノード容量</td></tr></tbody></table></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><div class="pager-spacer"></div><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch02.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第2章：なぜ今、熱力学計算なのか？</span></a></nav>
     </main>
   </div>
 
@@ -408,7 +354,6 @@
   </div>
   <script>
     const root = document.documentElement;
-    // Theme toggle
     const themeBtn = document.getElementById('theme-toggle');
     const savedTheme = localStorage.getItem('thermo-theme') || 'light';
     root.setAttribute('data-theme', savedTheme);
@@ -420,12 +365,10 @@
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // Mobile TOC toggle
     const sidebar = document.getElementById('sidebar');
     document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
     sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
 
-    // Reading progress (& ScrollSpy on all.html)
     const bar = document.getElementById('progress-bar');
     const isAllPage = document.body.classList.contains('all-page');
     const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
@@ -442,7 +385,6 @@
       }
     }, { passive: true });
 
-    // KaTeX auto-render (safe across DOMContentLoaded & load)
     (function () {
       let rendered = false;
       function tryRenderMath() {
@@ -460,7 +402,6 @@
       window.addEventListener('load', tryRenderMath);
     })();
 
-    // Lightbox (copies KaTeX-rendered figcaption HTML)
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbCap = document.getElementById('lightbox-cap');

@@ -78,19 +78,12 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-link {
-      display: flex; align-items: center; gap: 9px;
-      text-decoration: none; color: var(--text); min-width: 0;
-    }
+    .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); min-width: 0; }
     .brand-link:hover { text-decoration: none; opacity: 0.88; }
-    .brand {
-      font-weight: 800; font-size: 14.5px; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .brand { font-weight: 800; font-size: 14.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .edition-pill {
       font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
-      background: #dcfce7; color: #166534; border: 1px solid #86efac;
-      white-space: nowrap;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac; white-space: nowrap;
     }
     [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
     .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
@@ -115,10 +108,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; box-shadow: var(--shadow);
     }
-    .sidebar-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
-    }
+    .sidebar-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px; }
     .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
     .toc-link {
       display: block; padding: 6px 10px; margin: 2px 0;
@@ -127,20 +117,14 @@
       border-left: 3px solid transparent; transition: all 0.15s;
     }
     .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
-    .toc-link.active {
-      background: var(--accent-soft); color: var(--accent);
-      border-left-color: var(--accent); font-weight: 700;
-    }
+    .toc-link.active { background: var(--accent-soft); color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
 
     .content {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 34px 44px 52px;
       box-shadow: var(--shadow); min-width: 0;
     }
-    .breadcrumb {
-      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .breadcrumb { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .doc-title {
       font-size: 27px; line-height: 1.3; margin: 0 0 8px;
       background: linear-gradient(120deg, #1d4ed8, #0f766e);
@@ -151,17 +135,14 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
-    .chapter-h2 {
-      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
-      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
-    }
+    .chapter-h2 { font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); scroll-margin-top: 72px; }
     .all-page .chapter-h2 { margin-top: 44px; }
     .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
     .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
     .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
     .md-p { margin: 12px 0; }
     .md-list { margin: 10px 0 16px; padding-left: 24px; }
-    .md-list li { margin: 6px 0; }
+    .md-list li { margin: 7px 0; }
     code {
       background: var(--inline-code-bg); color: var(--inline-code-fg);
       padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
@@ -170,11 +151,7 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Cover Cast & Chapter Cards */
-    .cast-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px; margin: 18px 0 24px;
-    }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
@@ -184,28 +161,20 @@
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
 
-    .chap-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px; margin: 16px 0 24px;
-    }
+    .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 24px; }
     .chap-card {
       display: block; padding: 16px 18px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border);
       text-decoration: none; color: var(--text); transition: all 0.16s ease;
     }
-    .chap-card:hover {
-      border-color: var(--accent); transform: translateY(-2px);
-      box-shadow: var(--shadow); text-decoration: none;
-    }
+    .chap-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
     .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
     .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
     .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
 
-    /* Prev / Next Chapter Footer */
     .pager {
       display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
-      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
-      align-items: stretch;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border); align-items: stretch;
     }
     .pager-card {
       display: flex; flex-direction: column; justify-content: center;
@@ -220,7 +189,6 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
-    /* Speech Cards: Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
@@ -253,7 +221,6 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
     }
-
     .math-display {
       overflow-x: auto; padding: 12px 16px; margin: 16px 0;
       background: var(--surface-2); border-radius: 10px; text-align: center;
@@ -287,34 +254,17 @@
     td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
 
-    .drill-details {
-      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-2); overflow: hidden;
-    }
-    .drill-details summary {
-      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
-      background: var(--accent-soft); color: var(--accent); user-select: none;
-    }
+    .drill-details { margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+    .drill-details summary { padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px; background: var(--accent-soft); color: var(--accent); user-select: none; }
     .drill-body { padding: 14px 20px 16px; background: var(--surface); }
 
-    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
-    .sim-box {
-      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .sim-box { margin: 22px 0; padding: 16px 18px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
     .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .sim-title { font-weight: 800; font-size: 14.5px; }
     .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-    .mode-btn {
-      appearance: none; border: none; background: transparent; color: var(--text-muted);
-      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
-    }
+    .mode-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
     .mode-btn.active { background: var(--accent); color: #fff; }
-    .sim-controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin-bottom: 12px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
     .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
     .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
     .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -338,8 +288,7 @@
     #lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(2, 6, 23, 0.92); padding: 28px;
-      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      cursor: zoom-out;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: zoom-out;
     }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
@@ -351,10 +300,7 @@
       .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
       .content { padding: 22px 16px 40px; }
       #menu-toggle { display: inline-flex; }
-      .sidebar {
-        display: none; position: fixed; top: 54px; left: 0; right: 0;
-        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
-      }
+      .sidebar { display: none; position: fixed; top: 54px; left: 0; right: 0; max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px; }
       .sidebar.open { display: block; }
       .edition-pill, .hide-sm { display: none !important; }
       .dialogue { padding: 11px 13px; }
@@ -389,16 +335,16 @@
 <a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
-<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
 <a class="toc-link active" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
 <a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
-<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 6 章</span></div><h2 id="ch06" class="chapter-h2">第6章：結局、何が計算できるのか？ — 応用・限界・業界動向</h2><p class="chapter-tagline">── 魔法の万能 CPU ではない。「確率サンプリング専用コプロセッサ」のリアルな射程距離 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理屈も実回路図もバッチリわかったけどさ、最後に一番大事なこと聞くお。<strong>結局、熱力学コンピュータで実社会の何が計算できるんだお？ CPU や GPU の代わりになるのかお？</strong>」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「結論からズバッと言うぞ。CPU の代わりにはならない。GPU が「行列積（GEMM）」専用のコプロセッサだったように、熱力学コンピュータは<strong>「① 確率サンプリング」「② エネルギー最小化（最適化）」「③ ガウス線形代数」の 3 本柱に特化した物理コプロセッサ</strong>だ。」</div></div><h3 class="chapter-h3">6.1 計算できる 5 大カテゴリと実応用</h3><div class="table-wrap"><table><thead><tr><th>計算プリミティブ</th><th>使う物理回路</th><th>具体的な実応用</th></tr></thead><tbody><tr><td><strong>① 線形代数・ガウスサンプリング</strong><br>$\mathbf{A}^{-1}\mathbf{b},\;\mathbf{A}^{-1},\;\mathcal{N}(\mathbf{A}^{-1}\mathbf{b},\mathbf{A}^{-1})$</td><td>連続電圧 RC / RLC / $g_m$-C 網</td><td><strong>不確実性（信頼区間）も同時に出すベイズ AI</strong>（医療・自動運転・金融）、ガウス過程、2次最適化、大規模線形ソルバの高速前処理器</td></tr><tr><td><strong>② 生成 AI のサンプリング＆学習</strong><br>高速 MCMC、局所学習則 $\langle s_i s_j\rangle_{\text{data}} - \langle s_i s_j\rangle_{\text{model}}$</td><td><code>p-bit</code> 網 / CMOS TSU</td><td>GPU では遅すぎて廃れていた<strong>エネルギーベースモデル（EBM）</strong>や<strong>離散拡散モデル</strong>の超低電力な推論・学習</td></tr><tr><td><strong>③ 組み合わせ最適化</strong><br>イジング $E(\mathbf{s})$ の基底状態探索（ハードウェア SA）</td><td><code>p-bit</code> 網 / イジングマシン</td><td>物流ルート、無線 MIMO 復号、金融ポートフォリオ、創薬ドッキング、<strong>VLSI のセル配置・分割</strong></td></tr><tr><td><strong>④ 確率推論・可逆論理</strong><br>観測クランプ下の $P(z\mid y)$、論理の逆向き実行</td><td><code>p-bit</code> 網（PGM）</td><td>異常検知・原因診断、掛け算回路を逆向きに回す<strong>因数分解</strong>（東北大×Purdue 2019年 <em>Nature</em>）</td></tr><tr><td><strong>⑤ 統計物理・量子モンテカルロ</strong><br>鈴木–トロッター分解による古典格子写像</td><td>スパース格子 <code>p-bit</code></td><td>新材料の相転移シミュレーション、極低温なしで室温実行する<strong>量子モンテカルロ（QMC）</strong></td></tr></tbody></table></div><h3 class="chapter-h3">6.2 逆に「できない・向いていないこと」（誇張なしの境界線）</h3><div class="callout"><div class="callout-badge">WARNING / ここは CPU・GPU の領分</div><ul class="md-list"><li><strong>決定論的な汎用処理</strong>（OS、DB、分岐だらけの制御、暗号ハッシュ）：1 ビット反転で破綻するので CPU でやるべき。</li><li><strong>FP64（16 桁厳密）の科学計算</strong>：統計誤差は $1/\sqrt{M}$、アナログ素子は数% ばらつくため単独では不向き（デジタル反復精錬の前処理のみ）。</li><li><strong>現行 LLM（Transformer の密な行列積）の単純 1対1 置き換え</strong>：ほぼ決定論的な GEMM の塊なので GPU / TPU が強い。真価を出すには <strong>AI モデル側も確率的・エネルギーベース・スパース結合へ寄せる HW/SW Co-design</strong> が必須だ。</li></ul></div><h3 class="chapter-h3">6.3 主要プレイヤーの現在地（2025–2026）</h3><div class="table-wrap"><table><thead><tr><th>組織 / アプローチ</th><th>ハードウェアの現在地</th><th>設計上の特徴</th></tr></thead><tbody><tr><td><strong>Extropic</strong><br>（標準 CMOS 型 TSU）</td><td>2023 年当初の極低温超電導から<strong>室温・標準 CMOS</strong> へピボット。試作チップ <code>X0</code>、評価キット <code>XTR-0</code> を経て、大規模量産ターゲット <code>Z1</code> アーキテクチャと JAX ライブラリ <code>THRML</code> を展開。</td><td>既存ファウンドリで量産でき、1-bit 出力のため多ビット ADC 不要。ブロック・ギブス前提のスパース結合設計。</td></tr><tr><td><strong>東北大（大野・深見）× Purdue / UCSB（Datta・Camsari）</strong><br>（確率的 s-MTJ）</td><td><code>1T-1MTJ</code> 3端子 p-bit の先駆者。2019 年 <em>Nature</em> の 8 p-bit 因数分解から、オンチップ集積（Daniel et al. 2024）やハイブリッド p-computer へ発展。</td><td>GHz 級の真の物理乱数を極小面積で生成。TMR 比と障壁ばらつき制御が実用化の鍵。</td></tr><tr><td><strong>Normal Computing</strong><br>（SPU → <code>CN101</code> ASIC）</td><td>初期の連続アナログ 8 セル SPU（第3〜4章）で原理実証。2025 年発表の初代商用 ASIC <code>CN101</code> は量産スケーラビリティを優先し、熱力学的平衡化計算を<strong>非同期デジタル CMOS タイル</strong>へ実装する路線へ進化。</td><td>医療・金融・半導体などの「不確実性定量化」特化。アナログの物理アルゴリズムを量産しやすいデジタル非同期回路へ落とし込んだ現実解。</td></tr></tbody></table></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch05.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2相ブロック更新</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch07.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第7章：実シリコン実装の「4つの地獄」と対策</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 6 章</span></div><h2 id="ch06" class="chapter-h2">第6章：結局、何が計算できるのか？ — 応用・限界・業界動向</h2><p class="chapter-tagline">── 万能 CPU ではない。GPU の隣に載る「確率計算コプロセッサ」のリアル ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理屈も実回路図もだいぶ見えてきたけど、最後に一番大事なことを聞くお。結局、熱力学コンピュータって実社会の何が計算できるんだお？ CPU や GPU の代わりになるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「CPU の代わりにはならない。GPU が「行列積」専用のコプロセッサだったように、熱力学コンピュータは <strong>① 確率サンプリング・② 組み合わせ最適化・③ ガウス線形代数</strong> の 3 本柱に特化した物理コプロセッサだ。」</div></div><h3 class="chapter-h3">6.1 得意な 5 つの計算分野</h3><div class="table-wrap"><table><thead><tr><th>計算カテゴリ</th><th>使う物理回路</th><th>具体的な応用例</th></tr></thead><tbody><tr><td><strong>① ベイズ線形代数</strong></td><td>連続 RC / RLC 網</td><td>信頼区間まで出すベイズ AI・ガウス過程・線形ソルバの前処理</td></tr><tr><td><strong>② 次世代の生成 AI</strong></td><td><code>p-bit</code> / CMOS TSU</td><td>エネルギーベースモデル（EBM）や離散拡散モデルの低電力学習・推論</td></tr><tr><td><strong>③ 組み合わせ最適化</strong></td><td><code>p-bit</code> イジング網</td><td>配送ルート・無線 MIMO 復号・金融ポートフォリオ・VLSI セル配置</td></tr><tr><td><strong>④ 確率推論・可逆論理</strong></td><td><code>p-bit</code> グラフィカルモデル</td><td>異常検知・原因診断・掛け算回路を逆向きに解く因数分解</td></tr><tr><td><strong>⑤ 統計物理・材料計算</strong></td><td>スパース格子 <code>p-bit</code></td><td>磁性体・新材料の相転移計算、室温で回す量子モンテカルロ</td></tr></tbody></table></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「生成 AI の EBM（エネルギーベースモデル）って、昔ディープラーニングで流行りかけて消えたやつじゃなかったかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「よく知ってるな。EBM の学習にはモデル自身からのサンプリングが毎回要るんだが、デジタル GPU だとそれが遅すぎて実用にならなかった。熱力学チップはその一番重いサンプリングを物理で肩代わりできるから、EBM を復活させる切り札として狙われているんだ。」</div></div><h3 class="chapter-h3">6.2 逆に「できない・向いていないこと」</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「じゃあ逆に、何でもかんでも置き換えられるわけじゃないんだよな？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「もちろんだ。誇張抜きで境界線を引いておこう。」</div></div><div class="callout"><div class="callout-badge">BOUNDARY / ここは CPU・GPU に任せる領域</div><ul class="md-list"><li><strong>決定論的な汎用処理（OS・DB・暗号ハッシュ）</strong>：1 ビットの反転で破綻するため CPU の領分。</li><li><strong>16 桁厳密な科学計算（FP64）</strong>：統計誤差は $1/\sqrt{M}$ でしか縮まらず素子もばらつくため単独では不向き。</li><li><strong>現行 LLM（Transformer の密な行列積）の単純置き換え</strong>：決定論的な行列積の塊なので GPU / TPU が圧倒的に強い。熱力学チップが活きるには、AI モデル側も確率的・スパース結合へ寄せる協調設計が要る。</li></ul></div><h3 class="chapter-h3">6.3 主要プレイヤーの現在地（2025–2026）</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「実際にチップを作ってる会社や大学は、今どこまで来てるんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「大きく 3 つの勢力が動いている。まずは一覧で整理しよう。」</div></div><div class="table-wrap"><table><thead><tr><th>組織</th><th>デバイス方式</th><th>代表ハード / SW</th><th>特徴と設計の急所</th></tr></thead><tbody><tr><td><strong>Extropic</strong></td><td>室温・標準 CMOS（TSU）</td><td><code>X0</code> / <code>XTR-0</code> → <code>Z1</code>, <code>THRML</code></td><td>1-bit で ADC 不要・既存工場で量産可</td></tr><tr><td><strong>東北大 × Purdue / UCSB</strong></td><td>確率的スピン素子（<code>1T-1MTJ</code>）</td><td>8 p-bit 実証 → オンチップ集積</td><td>極小面積で GHz 物理乱数・ばらつき制御が鍵</td></tr><tr><td><strong>Normal Computing</strong></td><td>アナログ SPU → 非同期デジタル CMOS</td><td>試作 SPU → 商用 <code>CN101</code></td><td>不確実性推論に特化・デジタル化で量産性確保</td></tr></tbody></table></div><div class="callout callout-tip"><div class="callout-badge">INDUSTRY INSIGHT / なぜ「室温・標準 CMOS」へ収束しつつあるのか</div><p class="md-p"><strong>実用化の現実路線へ舵を切るスタートアップ</strong><br>Extropic は 2023 年当初、極低温の超電導回路を掲げていたが、データセンターでのスケーラビリティを重視して室温・標準 CMOS の TSU（試作 <code>X0</code>、評価キット <code>XTR-0</code>、次世代量産目標 <code>Z1</code>）へ大きくピボットした。また第 3〜4 章のアナログ SPU で原理実証した Normal Computing も、2025 年発表の初代商用チップ <code>CN101</code> では熱力学的平衡化アルゴリズムを非同期デジタル CMOS タイル上に実装する路線へ進化している。量産コストと素子ばらつきを突き詰めると、既存 CMOS ファウンドリの資産をどう活かすかが勝負になっている。</p></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch05.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2 相ブロック更新</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch07.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第7章：実シリコン実装の「4つの地獄」と対策</span></a></nav>
     </main>
   </div>
 
@@ -408,7 +354,6 @@
   </div>
   <script>
     const root = document.documentElement;
-    // Theme toggle
     const themeBtn = document.getElementById('theme-toggle');
     const savedTheme = localStorage.getItem('thermo-theme') || 'light';
     root.setAttribute('data-theme', savedTheme);
@@ -420,12 +365,10 @@
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // Mobile TOC toggle
     const sidebar = document.getElementById('sidebar');
     document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
     sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
 
-    // Reading progress (& ScrollSpy on all.html)
     const bar = document.getElementById('progress-bar');
     const isAllPage = document.body.classList.contains('all-page');
     const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
@@ -442,7 +385,6 @@
       }
     }, { passive: true });
 
-    // KaTeX auto-render (safe across DOMContentLoaded & load)
     (function () {
       let rendered = false;
       function tryRenderMath() {
@@ -460,7 +402,6 @@
       window.addEventListener('load', tryRenderMath);
     })();
 
-    // Lightbox (copies KaTeX-rendered figcaption HTML)
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbCap = document.getElementById('lightbox-cap');

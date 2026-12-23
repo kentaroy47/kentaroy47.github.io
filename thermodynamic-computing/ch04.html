@@ -78,19 +78,12 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .brand-link {
-      display: flex; align-items: center; gap: 9px;
-      text-decoration: none; color: var(--text); min-width: 0;
-    }
+    .brand-link { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); min-width: 0; }
     .brand-link:hover { text-decoration: none; opacity: 0.88; }
-    .brand {
-      font-weight: 800; font-size: 14.5px; color: var(--text);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .brand { font-weight: 800; font-size: 14.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .edition-pill {
       font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
-      background: #dcfce7; color: #166534; border: 1px solid #86efac;
-      white-space: nowrap;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac; white-space: nowrap;
     }
     [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
     .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
@@ -115,10 +108,7 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; box-shadow: var(--shadow);
     }
-    .sidebar-title {
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
-    }
+    .sidebar-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px; }
     .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
     .toc-link {
       display: block; padding: 6px 10px; margin: 2px 0;
@@ -127,20 +117,14 @@
       border-left: 3px solid transparent; transition: all 0.15s;
     }
     .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
-    .toc-link.active {
-      background: var(--accent-soft); color: var(--accent);
-      border-left-color: var(--accent); font-weight: 700;
-    }
+    .toc-link.active { background: var(--accent-soft); color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
 
     .content {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 34px 44px 52px;
       box-shadow: var(--shadow); min-width: 0;
     }
-    .breadcrumb {
-      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .breadcrumb { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .doc-title {
       font-size: 27px; line-height: 1.3; margin: 0 0 8px;
       background: linear-gradient(120deg, #1d4ed8, #0f766e);
@@ -151,17 +135,14 @@
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
-    .chapter-h2 {
-      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
-      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
-    }
+    .chapter-h2 { font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); scroll-margin-top: 72px; }
     .all-page .chapter-h2 { margin-top: 44px; }
     .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
     .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
     .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
     .md-p { margin: 12px 0; }
     .md-list { margin: 10px 0 16px; padding-left: 24px; }
-    .md-list li { margin: 6px 0; }
+    .md-list li { margin: 7px 0; }
     code {
       background: var(--inline-code-bg); color: var(--inline-code-fg);
       padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
@@ -170,11 +151,7 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Cover Cast & Chapter Cards */
-    .cast-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px; margin: 18px 0 24px;
-    }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
@@ -184,28 +161,20 @@
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
 
-    .chap-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px; margin: 16px 0 24px;
-    }
+    .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 16px 0 24px; }
     .chap-card {
       display: block; padding: 16px 18px; border-radius: 12px;
       background: var(--surface-2); border: 1px solid var(--border);
       text-decoration: none; color: var(--text); transition: all 0.16s ease;
     }
-    .chap-card:hover {
-      border-color: var(--accent); transform: translateY(-2px);
-      box-shadow: var(--shadow); text-decoration: none;
-    }
+    .chap-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); text-decoration: none; }
     .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
     .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
     .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
 
-    /* Prev / Next Chapter Footer */
     .pager {
       display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
-      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
-      align-items: stretch;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border); align-items: stretch;
     }
     .pager-card {
       display: flex; flex-direction: column; justify-content: center;
@@ -220,7 +189,6 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
-    /* Speech Cards: Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
@@ -253,7 +221,6 @@
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
     }
-
     .math-display {
       overflow-x: auto; padding: 12px 16px; margin: 16px 0;
       background: var(--surface-2); border-radius: 10px; text-align: center;
@@ -287,34 +254,17 @@
     td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
 
-    .drill-details {
-      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--surface-2); overflow: hidden;
-    }
-    .drill-details summary {
-      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
-      background: var(--accent-soft); color: var(--accent); user-select: none;
-    }
+    .drill-details { margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+    .drill-details summary { padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px; background: var(--accent-soft); color: var(--accent); user-select: none; }
     .drill-body { padding: 14px 20px 16px; background: var(--surface); }
 
-    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
-    .sim-box {
-      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .sim-box { margin: 22px 0; padding: 16px 18px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
     .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .sim-title { font-weight: 800; font-size: 14.5px; }
     .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-    .mode-btn {
-      appearance: none; border: none; background: transparent; color: var(--text-muted);
-      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
-    }
+    .mode-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
     .mode-btn.active { background: var(--accent); color: #fff; }
-    .sim-controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px; margin-bottom: 12px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
     .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
     .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
     .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -338,8 +288,7 @@
     #lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(2, 6, 23, 0.92); padding: 28px;
-      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      cursor: zoom-out;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: zoom-out;
     }
     #lightbox.open { display: flex; }
     #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
@@ -351,10 +300,7 @@
       .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
       .content { padding: 22px 16px 40px; }
       #menu-toggle { display: inline-flex; }
-      .sidebar {
-        display: none; position: fixed; top: 54px; left: 0; right: 0;
-        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
-      }
+      .sidebar { display: none; position: fixed; top: 54px; left: 0; right: 0; max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px; }
       .sidebar.open { display: block; }
       .edition-pill, .hide-sm { display: none !important; }
       .dialogue { padding: 11px 13px; }
@@ -389,19 +335,19 @@
 <a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link active" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
-<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
 <a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
 <a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
-<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 4 章</span></div><h2 id="ch04" class="chapter-h2">第4章：符号制約・条件数・実機 SPU 回路図とライブ実験室</h2><p class="chapter-tagline">── 回路設計者の 3 つの物理チェック、実機 8 セル SPU 基板、そしてブラウザ上で G⁻¹ を体感 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ちょっと待ったお！ どんな対称正定値行列でも解けるって言うけど、回路屋として <strong>3 つ気になる点</strong> があるお！」</div></div><ol class="md-list"><li>正の抵抗だけじゃ非対角は必ず $-G_{12} \le 0$（正の相関だけ）だし、優対角行列しか作れないんじゃないか？</li><li>ノイズ源の帯域 $f_{\text{noise}}$ が有限だと高周波で落ちないか？</li><li>「RC 時定数だけ待てば $O(N^3)$ のコレスキー分解が要らない！」って上手すぎる話の代償は何だ？</li></ol><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「どれもド直球のプロのツッコミだ。物理計算にはちゃんと<strong>物理側のトレードオフ</strong>がある。」</div></div><div class="callout"><div class="callout-badge">ANALOG REALITY / 3 つの物理制約と回路的解決策</div><ul class="md-list"><li><strong>① 任意の符号＆非優対角行列</strong>：各ノードを<strong>全差動 $(V_i^+, V_i^-)$ にして抵抗・容量をたすき掛け</strong>するか、下の実機 SPU のように<strong>トランス＋極性切替スイッチ</strong>で負の相関を作れる。受動素子だけでは作れない非優対角な対称正定値行列には、自己負荷を足さない<strong>能動 $g_m$ セル</strong>が不可欠（代償として発振安定性・位相余裕が制約になる）。</li><li><strong>② ノイズ帯域の有限性</strong>：ノイズ源にカットオフ $f_{\text{noise}}$ があると共分散は $\propto (\mathbf{G} + \frac{1}{2\pi C_0 f_{\text{noise}}}\mathbf{G}^2)^{-1}$ に歪むため、最速モードに対し $f_{\text{noise}} \gg \frac{\lambda_{\max}}{2\pi C_0}$ と $C_0 \gg C_{\text{par}}$ が必須。</li><li><strong>③ $O(N^3)$ が消える代償 ＝ 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ とヘッドルーム</strong>：独立サンプル間隔を決めるのは最遅モード $\tau_{\max} = C_0/\lambda_{\min} = \kappa(\mathbf{G})\,\tau_{\min}$。悪条件行列ほど緩和時間が伸び、かつ遅いモードの振幅 $\sqrt{S_0/(4C_0\lambda_{\min})}$ が膨らんで $V_{DD}$ ヘッドルームを飽和させる。</li></ul></div><h3 class="chapter-h3">4.1 実機ハードウェア：Normal Computing の 8 セル全結合 SPU 基板＆回路図</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「机上の空論じゃなく、Normal Computing は実際に 8 セル全結合の試作ボード（<code>Normalizer 0.0</code>）を作って <em>Nature Communications</em> (2025) で公開している。実物と回路図を見てみろ。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig1.png"><img src="assets/melanson2025_fig1.png" alt="Melanson et al. 2025 Nature Communications Fig. 1: SPU PCB and RLC unit cells" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-1【論文引用：Nature Communications 2025, Fig. 1】：左：試作された 8 セル全結合基板（<code>Normalizer 0.0</code>）。右：8 ノード完全グラフと、可変容量 $C_{ii}$・インダクタ $L_i$・抵抗 $R_i$・ノイズ源からなる RLC ユニットセルおよびスイッチ容量結合回路。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 1, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig6.png"><img src="assets/melanson2025_fig6.png" alt="Melanson et al. 2025 Nature Communications Fig. 6: Bipolar transformer coupling, ADC and FPGA system" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-2【論文引用：Nature Communications 2025, Fig. 6】：(A) セル間にトランスと $+/-$ 極性切替スイッチ・結合容量を挟んで正負の重みを実装（右端はスイッチトキャパシタバンク）。(B)(C) 基板裏面の FPGA が結合を設定し、各ノードの ADC 経由でサンプルを CPU へ送る構成。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 6, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「マジでトランスとスイッチトキャパシタバンクと ADC・FPGA で組んであるお！ ただ、こうやって各ノードに ADC を並べると大規模化すると電力がキツそうだな……（第5章の <code>p-bit</code> への伏線だお！）」</div></div><h3 class="chapter-h3" id="simulator">4.2 ライブ実験室：2ノード回路で「パターンA vs パターンB」を体感</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「ここで実際にブラウザ上で 2 ノード回路を回してみよう。<strong>パターンB</strong>では $G_{12}$ を正に振ると右上、負（たすき掛け）に振ると左上に楕円が傾いて標本共分散が $\mathbf{G}^{-1}$ に収束する。一方 <strong>パターンA（受動抵抗ノイズのみ）</strong> へ切り替えると、結合抵抗自身が出す逆相ノイズ電流が完璧に相殺して <strong>$G_{12}$ をいくら動かしてもまん丸無相関のまま</strong> になるぞ！」</div></div>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 4 章</span></div><h2 id="ch04" class="chapter-h2">第4章：実回路の制約・実機 SPU 回路図とライブ実験室</h2><p class="chapter-tagline">── 「タダで逆行列」の裏にある物理の代償と、実機ハードウェア・ブラウザ検証 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理屈はきれいだけどさ、正の抵抗だけだとプラスの相関しか作れない気がするし、「行列分解の重い計算が RC 時定数だけで終わる」なんてうまい話には裏があるんじゃないかお？r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「当然、物理計算には物理なりの代償がある。回路屋が一番気にする <strong>3 つの制約と解決策</strong> を 1 個ずつ片付けよう。」</div></div><h3 class="chapter-h3">4.1 回路設計者が必ず確認する 3 つの物理制約</h3><ul class="md-list"><li><strong>制約① 負の相関と一般の行列をどう作るか</strong><br>単相の正の抵抗だけでは非対角が必ず負（正の相関のみ）かつ優対角行列に限られる。図 3-2 右上のように <strong>全差動のたすき掛け</strong> にするか、後述の実機基板のように <strong>トランス＋極性切替スイッチ</strong> を使えば負の相関も作れる。さらに非優対角な対称正定値行列には、自己負荷を増やさない <strong>能動 $g_m$ セル</strong> が要る（代償としてループの位相余裕・発振安定性が設計制約になる）。</li><li><strong>制約② ノイズ源の帯域は無限ではない</strong><br>ノイズ源にカットオフ $f_{\text{noise}}$ があると、高周波側のモードが減衰して共分散が $\bigl(\mathbf{G} + \frac{1}{2\pi C_0 f_{\text{noise}}}\mathbf{G}^2\bigr)^{-1}$ へ歪む。最速モードに対し $f_{\text{noise}} \gg \frac{\lambda_{\max}}{2\pi C_0}$ となる広帯域ノイズ源と、寄生容量に負けない $C_0 \gg C_{\text{par}}$ が必須だ。</li><li><strong>制約③ 計算量 $O(N^3)$ が消える代償 ＝ 条件数 $\kappa$ とヘッドルーム</strong><br>独立サンプルの間隔を決めるのは最遅モード $\tau_{\max} = C_0/\lambda_{\min} = \kappa(\mathbf{G})\,\tau_{\min}$ だ。さらに悪条件（$\lambda_{\min}$ が小さい）ほど遅いモードの電圧振幅 $\sqrt{S_0/(4C_0\lambda_{\min})}$ が膨らみ、電源ヘッドルームを飽和させる。デジタルの計算量の難しさが、アナログでは <strong>緩和時間とダイナミックレンジ</strong> へ姿を変えているわけだ。</li></ul><h3 class="chapter-h3">4.2 実機ハードウェア：Normal Computing の 8 セル全結合 SPU</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「ここまでの仕組みを実際に基板へ落としたのが、Normal Computing が <em>Nature Communications</em>（2025）で公開した 8 セル全結合試作機 <code>Normalizer 0.0</code> だ。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig1.png"><img src="assets/melanson2025_fig1.png" alt="Melanson et al. 2025 Nature Communications Fig. 1: SPU PCB and RLC unit cells" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-1【論文引用：Nature Communications 2025, Fig. 1】：左＝8 セル全結合の試作 PCB（<code>Normalizer 0.0</code>）。右＝8 ノード完全グラフと、可変容量 $C_{ii}$・インダクタ $L_i$・抵抗 $R_i$・ノイズ源からなる RLC ユニットセル、およびセル間のスイッチ容量結合回路。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 1, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig6.png"><img src="assets/melanson2025_fig6.png" alt="Melanson et al. 2025 Nature Communications Fig. 6: Bipolar transformer coupling, ADC and FPGA system" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-2【論文引用：Nature Communications 2025, Fig. 6】：(A) セル間にトランスと極性切替スイッチ・結合容量を挟んで正負両方の結合を実現（右端はスイッチトキャパシタバンク）。(B)(C) 基板裏面の FPGA が結合重みを設定し、各ノードの ADC 経由でホスト CPU へサンプルを送る構成。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 6, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ほんとにトランスとスイッチトキャパシタと ADC で愚直に組んであるんだおな。8 ノードならこれでいいけど、何千ノードにも増やしたら ADC の面積と電力だけでパンクしないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこが連続アナログ方式の一番痛いところだな。その「ADC ボトルネック」を根本から消し去る切り札が、次の第 5 章で見る <strong>1-bit 確率素子（p-bit）</strong> だ。」</div></div><h3 class="chapter-h3" id="simulator">4.3 ライブ実験室：2 ノード回路をブラウザで回してみよう</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「第 5 章へ進む前に、ブラウザ上で 2 ノード回路の動きを目で確かめておこう。次の 2 つを触り比べると違いが一瞬でわかるぞ。」</div></div><ol class="md-list"><li><strong>パターン B（初期状態）</strong>：結合 $G_{12}$ を正に振ると右上がり、負（たすき掛け）に振ると左上がりに楕円が傾き、右下の実測共分散が理論値 $\mathbf{G}^{-1}$ に収束していく。</li><li><strong>パターン A（受動熱雑音のみ）へ切替</strong>：同じように $G_{12}$ を動かしても、結合抵抗自身が出す逆相ノイズ電流が差動減衰を完璧に打ち消すため、散布図が <strong>まん丸・無相関のまま</strong> 動かない。</li></ol>
 <div class="sim-box">
   <div class="sim-header">
-    <div class="sim-title">⚡ ライブ 2ノード・ランジュバン回路シミュレータ（Euler-Maruyama 法）</div>
+    <div class="sim-title">⚡ ライブ 2 ノード・ランジュバン回路シミュレータ（Euler-Maruyama 法）</div>
     <div class="mode-switch" role="group" aria-label="ノイズモード切替">
       <button id="btn-mode-b" class="mode-btn active" type="button">パターンB：固定ノイズ（G⁻¹が出る）</button>
       <button id="btn-mode-a" class="mode-btn" type="button">パターンA：受動熱雑音のみ（kT/C一定）</button>
@@ -419,7 +365,7 @@
       <div class="ctrl-hint">正：通常結合（正相関）／負：差動たすき掛け（負相関）</div>
     </div>
     <div class="ctrl">
-      <label for="sl-ib">DCバイアス $I_{\text{bias},1}$ <span id="val-ib" class="val">0.0</span></label>
+      <label for="sl-ib">DC バイアス $I_{\text{bias},1}$ <span id="val-ib" class="val">0.0</span></label>
       <input id="sl-ib" type="range" min="-1.5" max="1.5" step="0.1" value="0.0">
       <div class="ctrl-hint">平均位置 $\langle\mathbf{V}\rangle = \mathbf{G}^{-1}\mathbf{I}_{\text{bias}}$ が移動</div>
     </div>
@@ -469,7 +415,7 @@
     </div>
   </div>
 </div>
-<div class="callout callout-tip"><div class="callout-badge">TIP / どうやって計算結果を取り出すか</div><ul class="md-list"><li><strong>多次元ガウス分布サンプラ（本命）</strong>：$\mathbf{I}_{\text{bias}} \neq \mathbf{0}$ のスナップショット $\mathbf{V}(t_k)$ はそのまま $\mathcal{N}(\mathbf{G}^{-1}\mathbf{I}_{\text{bias}},\, \frac{S_0}{4C_0}\mathbf{G}^{-1})$ に従う。</li><li><strong>逆行列の数値推定</strong>：平均を引いた $\Delta\mathbf{V}(t_k) = \mathbf{V}(t_k)-\langle\mathbf{V}\rangle$ の標本共分散 $\frac{1}{M}\sum \Delta\mathbf{V}\Delta\mathbf{V}^T \approx \frac{S_0}{4C_0}\mathbf{G}^{-1}$ で求める（誤差は $1/\sqrt{M}$）。</li></ul></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch03.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch05.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2相ブロック更新</span></a></nav>
+<div class="callout callout-tip"><div class="callout-badge">TIP / どうやって計算結果を取り出すか</div><ul class="md-list"><li><strong>ガウス分布サンプラ（本命）</strong>：$\mathbf{I}_{\text{bias}} \neq \mathbf{0}$ のスナップショット $\mathbf{V}(t_k)$ は、そのまま事後ガウス分布 $\mathcal{N}\!\bigl(\mathbf{G}^{-1}\mathbf{I}_{\text{bias}},\,\frac{S_0}{4C_0}\mathbf{G}^{-1}\bigr)$ からの 1 サンプルになる。</li><li><strong>逆行列の数値推定</strong>：平均を引いたゆらぎの標本共分散 $\frac{1}{M}\sum_{k=1}^{M}\Delta\mathbf{V}(t_k)\Delta\mathbf{V}(t_k)^T \approx \frac{S_0}{4C_0}\mathbf{G}^{-1}$ から求める（統計誤差は $1/\sqrt{M}$）。</li></ul></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch03.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch05.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2 相ブロック更新</span></a></nav>
     </main>
   </div>
 
@@ -479,7 +425,6 @@
   </div>
   <script>
     const root = document.documentElement;
-    // Theme toggle
     const themeBtn = document.getElementById('theme-toggle');
     const savedTheme = localStorage.getItem('thermo-theme') || 'light';
     root.setAttribute('data-theme', savedTheme);
@@ -491,12 +436,10 @@
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // Mobile TOC toggle
     const sidebar = document.getElementById('sidebar');
     document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
     sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
 
-    // Reading progress (& ScrollSpy on all.html)
     const bar = document.getElementById('progress-bar');
     const isAllPage = document.body.classList.contains('all-page');
     const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
@@ -513,7 +456,6 @@
       }
     }, { passive: true });
 
-    // KaTeX auto-render (safe across DOMContentLoaded & load)
     (function () {
       let rendered = false;
       function tryRenderMath() {
@@ -531,7 +473,6 @@
       window.addEventListener('load', tryRenderMath);
     })();
 
-    // Lightbox (copies KaTeX-rendered figcaption HTML)
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     const lbCap = document.getElementById('lightbox-cap');
@@ -546,7 +487,7 @@
     lb.addEventListener('click', e => { if (e.target.tagName !== 'A') lb.classList.remove('open'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-    // Live 2-Node Thermodynamic Langevin Circuit Simulator (only runs if canvas exists)
+    // Live 2-Node Thermodynamic Langevin Circuit Simulator
     (function () {
       const cvWave = document.getElementById('cv-wave');
       const cvScatter = document.getElementById('cv-scatter');
