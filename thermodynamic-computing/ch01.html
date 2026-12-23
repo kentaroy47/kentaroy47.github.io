@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,15 +355,16 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 1 章</span></div><h2 id="ch01" class="chapter-h2">第1章：そもそも回路の熱雑音と kT/C 雑音とは？</h2><p class="chapter-tagline">── 自由電子の熱運動、抵抗のノイズ等価回路、そして kT/C 雑音の 2 つの見方 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なぁやらない夫、最近 <strong>Thermodynamic Computing（熱力学コンピューティング）</strong> って言葉をニュースでよく見るんだお。熱で計算するって、ノイズまみれで誤動作するだけじゃないのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「普通の回路屋ならまずそう思うよな。でも発想が逆なんだ。回路の中で勝手に湧いてくる <strong>熱雑音</strong> を潰すのではなく、そのまま計算エンジンとして使うアーキテクチャなんだよ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ノイズを計算に使うのかお……正直まだピンとこないお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「実は回路設計者が一番理解しやすい話なんだ。まず 1 章かけて、「そもそも抵抗の熱雑音とは何か」「なぜ RC 回路から kT/C 雑音が出るのか」を復習しておこう。」</div></div><h3 class="chapter-h3">1.1 そもそも回路における「熱雑音」とは？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「普段 SPICE で <code>.noise</code> を回してるけど、改めて聞かれると怪しいお。熱雑音って、電源を外してシールドルームに閉じ込めたら消えるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「いや、絶対に消えない。抵抗の温度が絶対零度でない限り、中の自由電子が熱エネルギーをもらってランダムに暴れ回っているからだ。<br>平均の直流電流はゼロでも、ミクロな一瞬では電子の偏りが生じて電圧がジリジリ揺れ続ける。これが <strong>ジョンソン・ナイキスト雑音（熱雑音）</strong> だ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「電源を切っても勝手に湧き続けるのかお。回路シミュレータではどうやって表現してるんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「「無雑音の理想抵抗 ＋ 雑音電源」の等価回路で扱う。電圧源（テブナン）と電流源（ノートン）の 2 通りがあるぞ。」</div></div><div class="math-display">$$S_V(f) = 4 k_B T R \;[\text{V}^2/\text{Hz}] \quad (\text{直列電圧源}), \qquad S_I(f) = \frac{4 k_B T}{R} = 4 k_B T G \;[\text{A}^2/\text{Hz}] \quad (\text{並列電流源})$$</div><ul class="md-list"><li><strong>ホワイトノイズ</strong>：室温で数 THz 付近（$hf \sim k_B T$）まで全周波数でスペクトルが真っ平ら。</li><li><strong>ガウス分布</strong>：無数の電子衝突の足し合わせなので、瞬時電圧のヒストグラムは綺麗な正規分布になる。</li><li><strong>暗記すべき目安</strong>：室温 $300\,\text{K}$ の $1\,\text{k}\Omega$ 抵抗は $\sqrt{4k_B T R} \approx \mathbf{4.07\,\text{nV}/\sqrt{\text{Hz}}}$（電流なら $4.07\,\text{pA}/\sqrt{\text{Hz}}$）。</li><li><strong>理想のキャパシタとインダクタは無雑音</strong>：熱雑音を出すのはエネルギーを熱へ散逸させる抵抗成分だけ。散逸のあるところに必ず熱ゆらぎが対になる現象を、物理学では <strong>揺動散逸定理</strong> と呼ぶ。</li></ul><h3 class="chapter-h3">1.2 なぜ RC 回路から kT/C 雑音が出てくるのか？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「待ってくれお。抵抗だけがノイズを出してキャパシタは無雑音なら、直列 RC ローパスの抵抗をうんと小さくすれば出力ノイズをゼロに近づけられるんじゃないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこがアナログ回路最大の落とし穴であり、一番有名な公式 <strong>kT/C 雑音</strong> だ。まず回路理論の正攻法で、RC ローパス出力の全ノイズ電力を積分してみよう。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/fig_01_thermal_ktc.svg"><img src="assets/fig_01_thermal_ktc.svg" alt="熱雑音の等価回路モデルと RC 回路からの kT/C 雑音の2つの導出ルート" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 1-1【基礎図解】：左＝抵抗内部の電子熱運動とテブナン／ノートン等価モデル。右＝直列 RC ローパスの出力スペクトル面積（高さ $4k_B T R$ × 等価帯域 $\Delta f_{\text{eq}} = 1/(4RC)$）と、エネルギー等分配則による導出の対比。</figcaption></figure><div class="math-display">$$\langle V_{\text{out}}^2 \rangle = \int_0^\infty \frac{4 k_B T R}{1 + (2\pi f R C)^2}\,df = 4 k_B T \cancel{R} \cdot \underbrace{\frac{1}{4 \cancel{R} C}}_{\Delta f_{\text{eq}}} = \frac{k_B T}{C}$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「あれっ、抵抗を小さくしてノイズの高さを下げても、カットオフ周波数が横に広がるから面積で引き分けになるのかお。計算すると綺麗に抵抗が消えちゃったお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。サンプル＆ホールド回路でスイッチを切った瞬間に容量へ凍りつくノイズも、スイッチのオン抵抗によらず必ずこの値になる。<br>さらに同じ現象を、熱力学の <strong>エネルギー等分配則</strong> で書くと 1 行で終わるぞ。」</div></div><div class="math-display">$$\left\langle \frac{1}{2} C V^2 \right\rangle = \frac{1}{2} k_B T \quad\Longrightarrow\quad P(V) \propto \exp\!\left(-\frac{C V^2}{2 k_B T}\right) = \mathcal{N}\!\left(0,\;\frac{k_B T}{C}\right)$$</div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「キャパシタの静電エネルギーが室温の熱平衡に落ち着くと、電圧の分布はそのまま <strong>ガウス分布（ボルツマン分布）</strong> になる。抵抗は熱の出し入れの速さ（時定数）を決めるパイプにすぎないんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なるほどなぁ……普段ただの邪魔者だと思ってた熱雑音が、見方を変えると「室温で勝手に動き続ける自然のガウス乱数サンプラ」になってたわけかお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その感覚がつかめれば第 1 章はクリアだ。後の章で実シリコンの電力収支を議論するから、室温 300 K での実効値の桁感だけ頭に入れておいてくれ。」</div></div><div class="table-wrap"><table><thead><tr><th>キャパシタ容量 $C$</th><th>熱雑音実効値 $\sqrt{k_B T / C}$（$300\,\text{K}$）</th><th>回路設計でのスケール感</th></tr></thead><tbody><tr><td><strong>$1\,\text{pF}$</strong></td><td>$64.4\,\mu\text{V}_{\text{rms}}$</td><td>高精度 SAR ADC のサンプリング容量クラス</td></tr><tr><td><strong>$10\,\text{fF}$</strong></td><td><strong>$0.64\,\text{mV}_{\text{rms}}$</strong></td><td>先端 CMOS の配線・ゲート容量（第 7 章で重要）</td></tr><tr><td><strong>$1\,\text{fF}$</strong></td><td>$2.04\,\text{mV}_{\text{rms}}$</td><td>最小サイズ論理ゲート付近の微小ノード容量</td></tr></tbody></table></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><div class="pager-spacer"></div><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch02.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第2章：なぜ今、熱力学計算なのか？</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 1 章</span></div><h2 id="ch01" class="chapter-h2">第1章：そもそも回路の熱雑音と kT/C 雑音とは？</h2><p class="chapter-tagline">── 自由電子の熱運動、抵抗のノイズ等価回路、そして kT/C 雑音の 2 つの見方 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なぁやらない夫、最近 <strong>Thermodynamic Computing（熱力学コンピューティング）</strong> って言葉をニュースでよく見るんだお。熱で計算するって、ノイズまみれで誤動作するだけじゃないのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「普通の回路屋ならまずそう思うよな。でも発想が逆なんだ。回路の中で勝手に湧いてくる <strong>熱雑音</strong> を潰すのではなく、そのまま計算エンジンとして使うアーキテクチャなんだよ。」</div></div><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「へえ、熱雑音を味方につけるわけか。でも普段 SPICE で <code>.noise</code> を回してる身としては、ノイズは悪ってイメージしか湧かないな。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「だからこそ、最初に「そもそも抵抗の熱雑音とは何か」「なぜ RC 回路から kT/C 雑音が出るのか」を復習しておくと、全体が一気に見通せるようになるぞ。」</div></div><h3 class="chapter-h3">1.1 そもそも回路における「熱雑音」とは？</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「熱雑音って、電源を外して完璧なシールドルームに閉じ込めたら消えるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「いや、絶対に消えない。抵抗の温度が絶対零度でない限り、中の自由電子が熱エネルギーをもらってランダムに暴れ回っているからだ。<br>平均の直流電流はゼロでも、ミクロな一瞬では電子の偏りが生じて電圧がジリジリ揺れ続ける。これが <strong>ジョンソン・ナイキスト雑音（熱雑音）</strong> だ。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「回路シミュレータでの等価雑音モデル。直列電圧源（テブナン）と並列電流源（ノートン）の 2 通り。」</div></div><div class="math-display">$$S_V(f) = 4 k_B T R \;[\text{V}^2/\text{Hz}] \quad (\text{直列電圧源}), \qquad S_I(f) = \frac{4 k_B T}{R} = 4 k_B T G \;[\text{A}^2/\text{Hz}] \quad (\text{並列電流源})$$</div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「室温 300 K、1 kΩ 抵抗の雑音電圧密度は 4.07 nV/√Hz。電流密度なら 4.07 pA/√Hz。」</div></div><ul class="md-list"><li><strong>ホワイトノイズ</strong>：室温で数 THz 付近（$hf \sim k_B T$）まで全周波数でスペクトルが真っ平ら。</li><li><strong>ガウス分布</strong>：無数の電子衝突の足し合わせなので、瞬時電圧のヒストグラムは綺麗な正規分布になる。</li><li><strong>理想のキャパシタとインダクタは無雑音</strong>：熱雑音を出すのはエネルギーを熱へ散逸させる抵抗成分だけ。散逸のあるところに必ず熱ゆらぎが対になる現象を、物理学では <strong>揺動散逸定理</strong> と呼ぶ。</li></ul><h3 class="chapter-h3">1.2 なぜ RC 回路から kT/C 雑音が出てくるのか？</h3><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「なるほど、抵抗だけがノイズ源でキャパシタは無雑音なんだね。じゃあ簡単じゃん。直列 RC ローパスの抵抗を 1/100 に小さくすれば、出力ノイズもほぼゼロに落とせるよね。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「おっ、見事にアナログ回路の定番トラップを踏んでくれたな。長門、直列 RC ローパス出力の全ノイズ電力を積分してくれ。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「伝達関数の 2 乗を全周波数で積分する。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/fig_01_thermal_ktc.svg"><img src="assets/fig_01_thermal_ktc.svg" alt="熱雑音の等価回路モデルと RC 回路からの kT/C 雑音の2つの導出ルート" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 1-1【基礎図解】：左＝抵抗内部の電子熱運動とテブナン／ノートン等価モデル。右＝直列 RC ローパスの出力スペクトル面積（高さ $4k_B T R$ × 等価帯域 $\Delta f_{\text{eq}} = 1/(4RC)$）と、エネルギー等分配則による導出の対比。</figcaption></figure><div class="math-display">$$\langle V_{\text{out}}^2 \rangle = \int_0^\infty \frac{4 k_B T R}{1 + (2\pi f R C)^2}\,df = 4 k_B T \cancel{R} \cdot \underbrace{\frac{1}{4 \cancel{R} C}}_{\Delta f_{\text{eq}}} = \frac{k_B T}{C}$$</div><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「うっ……抵抗を小さくしてノイズの高さを下げても、カットオフ周波数が横に広がって面積が相殺するのか。R が綺麗に消えちゃったよ。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。サンプル＆ホールド回路でスイッチを切った瞬間に容量へ凍りつくノイズも、スイッチのオン抵抗によらず必ずこの値になる。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「熱力学のエネルギー等分配則なら 1 行で終わる。キャパシタの静電エネルギー平均が kT/2 に等しい。」</div></div><div class="math-display">$$\left\langle \frac{1}{2} C V^2 \right\rangle = \frac{1}{2} k_B T \quad\Longrightarrow\quad P(V) \propto \exp\!\left(-\frac{C V^2}{2 k_B T}\right) = \mathcal{N}\!\left(0,\;\frac{k_B T}{C}\right)$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なるほどなぁ……普段ただの邪魔者だと思ってた熱雑音が、見方を変えると「室温で勝手に動き続ける自然のガウス乱数サンプラ」になってたわけかお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その感覚がつかめれば第 1 章はクリアだ。後の章で実シリコンの電力収支を話すから、室温 300 K での実効値の桁感だけ確認しておこう。」</div></div><div class="table-wrap"><table><thead><tr><th>キャパシタ容量 $C$</th><th>熱雑音実効値 $\sqrt{k_B T / C}$（$300\,\text{K}$）</th><th>回路設計でのスケール感</th></tr></thead><tbody><tr><td><strong>$1\,\text{pF}$</strong></td><td>$64.4\,\mu\text{V}_{\text{rms}}$</td><td>高精度 SAR ADC のサンプリング容量クラス</td></tr><tr><td><strong>$10\,\text{fF}$</strong></td><td><strong>$0.64\,\text{mV}_{\text{rms}}$</strong></td><td>先端 CMOS の配線・ゲート容量（第 8 章で重要）</td></tr><tr><td><strong>$1\,\text{fF}$</strong></td><td>$2.04\,\text{mV}_{\text{rms}}$</td><td>最小サイズ論理ゲート付近の微小ノード容量</td></tr></tbody></table></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><div class="pager-spacer"></div><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch02.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第2章：なぜ今、熱力学計算なのか？</span></a></nav>
     </main>
   </div>
 

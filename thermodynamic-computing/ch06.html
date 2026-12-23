@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第6章：結局何が計算できる？（応用・限界・動向） | やる夫で学ぶ Thermodynamic Computing</title>
+  <title>第6章：結局何が計算できる？（応用と限界） | やる夫で学ぶ Thermodynamic Computing</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH39LDXF6T"></script>
   <script>
@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,15 +355,16 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link active" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link active" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 6 章</span></div><h2 id="ch06" class="chapter-h2">第6章：結局、何が計算できるのか？ — 応用・限界・業界動向</h2><p class="chapter-tagline">── 万能 CPU ではない。GPU の隣に載る「確率計算コプロセッサ」のリアル ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理屈も実回路図もだいぶ見えてきたけど、最後に一番大事なことを聞くお。結局、熱力学コンピュータって実社会の何が計算できるんだお？ CPU や GPU の代わりになるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「CPU の代わりにはならない。GPU が「行列積」専用のコプロセッサだったように、熱力学コンピュータは <strong>① 確率サンプリング・② 組み合わせ最適化・③ ガウス線形代数</strong> の 3 本柱に特化した物理コプロセッサだ。」</div></div><h3 class="chapter-h3">6.1 得意な 5 つの計算分野</h3><div class="table-wrap"><table><thead><tr><th>計算カテゴリ</th><th>使う物理回路</th><th>具体的な応用例</th></tr></thead><tbody><tr><td><strong>① ベイズ線形代数</strong></td><td>連続 RC / RLC 網</td><td>信頼区間まで出すベイズ AI・ガウス過程・線形ソルバの前処理</td></tr><tr><td><strong>② 次世代の生成 AI</strong></td><td><code>p-bit</code> / CMOS TSU</td><td>エネルギーベースモデル（EBM）や離散拡散モデルの低電力学習・推論</td></tr><tr><td><strong>③ 組み合わせ最適化</strong></td><td><code>p-bit</code> イジング網</td><td>配送ルート・無線 MIMO 復号・金融ポートフォリオ・VLSI セル配置</td></tr><tr><td><strong>④ 確率推論・可逆論理</strong></td><td><code>p-bit</code> グラフィカルモデル</td><td>異常検知・原因診断・掛け算回路を逆向きに解く因数分解</td></tr><tr><td><strong>⑤ 統計物理・材料計算</strong></td><td>スパース格子 <code>p-bit</code></td><td>磁性体・新材料の相転移計算、室温で回す量子モンテカルロ</td></tr></tbody></table></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「生成 AI の EBM（エネルギーベースモデル）って、昔ディープラーニングで流行りかけて消えたやつじゃなかったかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「よく知ってるな。EBM の学習にはモデル自身からのサンプリングが毎回要るんだが、デジタル GPU だとそれが遅すぎて実用にならなかった。熱力学チップはその一番重いサンプリングを物理で肩代わりできるから、EBM を復活させる切り札として狙われているんだ。」</div></div><h3 class="chapter-h3">6.2 逆に「できない・向いていないこと」</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「じゃあ逆に、何でもかんでも置き換えられるわけじゃないんだよな？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「もちろんだ。誇張抜きで境界線を引いておこう。」</div></div><div class="callout"><div class="callout-badge">BOUNDARY / ここは CPU・GPU に任せる領域</div><ul class="md-list"><li><strong>決定論的な汎用処理（OS・DB・暗号ハッシュ）</strong>：1 ビットの反転で破綻するため CPU の領分。</li><li><strong>16 桁厳密な科学計算（FP64）</strong>：統計誤差は $1/\sqrt{M}$ でしか縮まらず素子もばらつくため単独では不向き。</li><li><strong>現行 LLM（Transformer の密な行列積）の単純置き換え</strong>：決定論的な行列積の塊なので GPU / TPU が圧倒的に強い。熱力学チップが活きるには、AI モデル側も確率的・スパース結合へ寄せる協調設計が要る。</li></ul></div><h3 class="chapter-h3">6.3 主要プレイヤーの現在地（2025–2026）</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「実際にチップを作ってる会社や大学は、今どこまで来てるんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「大きく 3 つの勢力が動いている。まずは一覧で整理しよう。」</div></div><div class="table-wrap"><table><thead><tr><th>組織</th><th>デバイス方式</th><th>代表ハード / SW</th><th>特徴と設計の急所</th></tr></thead><tbody><tr><td><strong>Extropic</strong></td><td>室温・標準 CMOS（TSU）</td><td><code>X0</code> / <code>XTR-0</code> → <code>Z1</code>, <code>THRML</code></td><td>1-bit で ADC 不要・既存工場で量産可</td></tr><tr><td><strong>東北大 × Purdue / UCSB</strong></td><td>確率的スピン素子（<code>1T-1MTJ</code>）</td><td>8 p-bit 実証 → オンチップ集積</td><td>極小面積で GHz 物理乱数・ばらつき制御が鍵</td></tr><tr><td><strong>Normal Computing</strong></td><td>アナログ SPU → 非同期デジタル CMOS</td><td>試作 SPU → 商用 <code>CN101</code></td><td>不確実性推論に特化・デジタル化で量産性確保</td></tr></tbody></table></div><div class="callout callout-tip"><div class="callout-badge">INDUSTRY INSIGHT / なぜ「室温・標準 CMOS」へ収束しつつあるのか</div><p class="md-p"><strong>実用化の現実路線へ舵を切るスタートアップ</strong><br>Extropic は 2023 年当初、極低温の超電導回路を掲げていたが、データセンターでのスケーラビリティを重視して室温・標準 CMOS の TSU（試作 <code>X0</code>、評価キット <code>XTR-0</code>、次世代量産目標 <code>Z1</code>）へ大きくピボットした。また第 3〜4 章のアナログ SPU で原理実証した Normal Computing も、2025 年発表の初代商用チップ <code>CN101</code> では熱力学的平衡化アルゴリズムを非同期デジタル CMOS タイル上に実装する路線へ進化している。量産コストと素子ばらつきを突き詰めると、既存 CMOS ファウンドリの資産をどう活かすかが勝負になっている。</p></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch05.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2 相ブロック更新</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch07.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第7章：実シリコン実装の「4つの地獄」と対策</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 6 章</span></div><h2 id="ch06" class="chapter-h2">第6章：結局、何が計算できるのか？ — 応用と限界</h2><p class="chapter-tagline">── 万能 CPU ではない。GPU の隣に載る「確率計算コプロセッサ」の射程距離 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理屈も実回路図もだいぶ見えてきたけど、最後に一番大事なことを聞くお。結局、熱力学コンピュータって実社会の何が計算できるんだお？ CPU や GPU の代わりになるのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「CPU の代わりにはならない。GPU が「行列積」専用のコプロセッサだったように、熱力学コンピュータは <strong>① 確率サンプリング・② 組み合わせ最適化・③ ガウス線形代数</strong> の 3 本柱に特化した物理コプロセッサだ。」</div></div><h3 class="chapter-h3">6.1 得意な 5 つの計算分野</h3><div class="table-wrap"><table><thead><tr><th>計算カテゴリ</th><th>使う物理回路</th><th>具体的な応用例</th></tr></thead><tbody><tr><td><strong>① ベイズ線形代数</strong></td><td>連続 RC / RLC 網</td><td>信頼区間まで出すベイズ AI・ガウス過程・線形ソルバの前処理</td></tr><tr><td><strong>② 次世代の生成 AI</strong></td><td><code>p-bit</code> / CMOS TSU</td><td>エネルギーベースモデル（EBM）や離散拡散モデルの低電力学習・推論</td></tr><tr><td><strong>③ 組み合わせ最適化</strong></td><td><code>p-bit</code> イジング網</td><td>配送ルート・無線 MIMO 復号・金融ポートフォリオ・VLSI セル配置</td></tr><tr><td><strong>④ 確率推論・可逆論理</strong></td><td><code>p-bit</code> グラフィカルモデル</td><td>異常検知・原因診断・掛け算回路を逆向きに解く因数分解</td></tr><tr><td><strong>⑤ 統計物理・材料計算</strong></td><td>スパース格子 <code>p-bit</code></td><td>磁性体・新材料の相転移計算、室温で回す量子モンテカルロ</td></tr></tbody></table></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「生成 AI の EBM（エネルギーベースモデル）って、昔ディープラーニングで流行りかけて消えたやつじゃなかったかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「よく覚えてるな。EBM の学習にはモデル自身からのサンプリングが毎回要るんだが、デジタル GPU だとそれが遅すぎて実用にならなかった。熱力学チップはその一番重いサンプリングを物理で肩代わりできるから、EBM を復活させる切り札として狙われているんだ。」</div></div><h3 class="chapter-h3">6.2 逆に「できない・向いていないこと」</h3><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「じゃあ今の巨大 LLM（Transformer）をそのままこのチップに載せ替えれば、データセンターの電力が 1/100 になったりするの？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「それは無理だ。誇張抜きで境界線を引いておこう。」</div></div><div class="callout"><div class="callout-badge">BOUNDARY / ここは CPU・GPU に任せる領域</div><ul class="md-list"><li><strong>決定論的な汎用処理（OS・DB・暗号ハッシュ）</strong>：1 ビットの反転で破綻するため CPU の領分。</li><li><strong>16 桁厳密な科学計算（FP64）</strong>：統計誤差は $1/\sqrt{M}$ でしか縮まらず素子もばらつくため単独では不向き。</li><li><strong>現行 LLM（Transformer の密な行列積）の単純置き換え</strong>：決定論的な行列積の塊なので GPU / TPU が圧倒的に強い。熱力学チップが活きるには、AI モデル側も確率的・スパース結合へ寄せる協調設計が要る。</li></ul></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「得意と不得意がはっきり分かれてるんだおな。じゃあ実際にこれを商用シリコンにしようとしてる会社は、どんな回路方式で作ってるんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「次の第 7 章で、業界を牽引する <strong>Normal Computing</strong> と <strong>Extropic</strong> の 2 大アプローチを回路レベルまで掘り下げて比べてみよう。」</div></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch05.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2 相ブロック更新</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch07.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第7章：Normal vs Extropic の方式を徹底比較</span></a></nav>
     </main>
   </div>
 

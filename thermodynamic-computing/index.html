@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,8 +355,9 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
@@ -345,21 +365,29 @@
     </nav>
     <main class="content">
 
-<h1 class="doc-title">やる夫で学ぶ Thermodynamic Computing【全7章】</h1>
+<h1 class="doc-title">やる夫で学ぶ Thermodynamic Computing【全8章】</h1>
 <p class="doc-subtitle">── 厄介者の kT/C 熱雑音が「逆行列と確率 AI の計算エンジン」に変わるまで ──</p>
 <div class="callout"><div class="callout-badge">NOTE</div>
-<p class="md-p"><strong>この読み物について（図版 8 枚：<em>Nature Communications</em> 一次論文の回路図 4 点含む／ブラウザ実験室／確認ドリル付き）</strong></p>
-<p class="md-p">「熱雑音を潰すのではなく、計算エンジンとして使う」Thermodynamic Computing を、アナログ・ミックスドシグナル回路設計者の視点（抵抗熱雑音、kT/C、半回路法、メタスタビリティ、多相クロック）で解き明かします。</p>
+<p class="md-p"><strong>この読み物について（図版 9 枚：<em>Nature Communications</em> 一次論文の回路図 4 点含む／ブラウザ実験室／確認ドリル付き）</strong></p>
+<p class="md-p">「熱雑音を潰すのではなく、計算エンジンとして使う」Thermodynamic Computing を、アナログ・ミックスドシグナル回路設計者の視点（抵抗熱雑音、kT/C、半回路法、メタスタビリティ、多相クロック）で 4 人の掛け合いで解き明かします。</p>
 </div>
 
 <div class="cast-grid">
   <div class="cast-card yaruo">
     <div class="cast-title">（　＾ω＾） やる夫</div>
-    <div class="cast-desc">SPICE と CMOS 回路の基礎はわかるが、統計物理や熱力学計算は初見のエンジニア。現場目線の疑問を素直にぶつける。</div>
+    <div class="cast-desc">SPICE と CMOS 回路の基礎はわかるが、統計物理や熱力学計算は初見のエンジニア。素朴な疑問をそのままぶつける。</div>
   </div>
   <div class="cast-card yaranaio">
     <div class="cast-title">（　´_ゝ`） やらない夫</div>
     <div class="cast-desc">アナログ IC と統計物理をつなぐ先輩回路屋。難しい物理の方程式を、KCL や半回路法・実測論文図へ淡々と翻訳する。</div>
+  </div>
+  <div class="cast-card nagato">
+    <div class="cast-title">川 ﾟ -ﾟ) 長門有希</div>
+    <div class="cast-desc">数式・物理定数・暗算データ・文献整理の係。無表情で的確な式と数字をスッと置いていく。</div>
+  </div>
+  <div class="cast-card dekiruo">
+    <div class="cast-title">（　･∀･） できる夫</div>
+    <div class="cast-desc">ちょい自信家なデジタル寄り若手。一見もっともらしい設計案や反論を出して、アナログや熱力学の罠を踏む役。</div>
   </div>
 </div>
 
@@ -376,21 +404,23 @@ flowchart LR
   B --&gt; C["第3章 線形回路&lt;br&gt;固定ノイズ S₀&lt;br&gt;半回路法 → G⁻¹"]
   C --&gt; D["第4章 実機・実験&lt;br&gt;8セル SPU 回路図&lt;br&gt;ブラウザ実験室"]
   D --&gt; E["第5章 非線形素子&lt;br&gt;1T-1MTJ / CMOS p-bit&lt;br&gt;2相ブロック更新"]
-  E --&gt; F["第6章 応用と限界&lt;br&gt;何が計算できる?&lt;br&gt;Extropic / Normal"]
-  F --&gt; G["第7章 実装の現実&lt;br&gt;ミスマッチ・1/f&lt;br&gt;ADC・配線地獄"]
+  E --&gt; F["第6章 応用と限界&lt;br&gt;何が計算できる?&lt;br&gt;向き・不向き"]
+  F --&gt; G["第7章 2大方式解剖&lt;br&gt;Normal CN101 対&lt;br&gt;Extropic TSU/DTM"]
+  G --&gt; H["第8章 実装の現実&lt;br&gt;ミスマッチ・1/f&lt;br&gt;ADC・配線地獄"]
 </div></div>
 
 <hr class="section-divider">
-<h2 class="chapter-h2">各章メニュー（全 7 章 ＋ 付録）</h2>
+<h2 class="chapter-h2">各章メニュー（全 8 章 ＋ 付録）</h2>
 <div class="chap-grid">
 <a class="chap-card" href="ch01.html"><div class="chap-num">Chapter 01</div><div class="chap-name">第1章：回路の熱雑音と kT/C 雑音の基礎</div><div class="chap-sub">なぜ抵抗からノイズが出るのか。RC 回路の積分と熱力学の等分配則が一致する瞬間を見る</div></a>
 <a class="chap-card" href="ch02.html"><div class="chap-num">Chapter 02</div><div class="chap-name">第2章：なぜ今、熱力学計算なのか？</div><div class="chap-sub">デジタル CMOS が払い続ける「約10万倍の罰金」と、確率的 AI におけるマッチポンプの正体</div></a>
 <a class="chap-card" href="ch03.html"><div class="chap-num">Chapter 03</div><div class="chap-name">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</div><div class="chap-sub">kT/C で消えるはずの G を生き残らせるトリックと、1 mS の暗算で腑に落ちる半回路法</div></a>
 <a class="chap-card" href="ch04.html"><div class="chap-num">Chapter 04</div><div class="chap-name">第4章：実機 SPU 回路図とライブ実験室</div><div class="chap-sub">負の相関の作り方、条件数 κ の代償、Normal Computing の実機 8 セル基板、ブラウザ実験室</div></a>
 <a class="chap-card" href="ch05.html"><div class="chap-num">Chapter 05</div><div class="chap-name">第5章：p-bit（確率的ビット）と 2 相ブロック更新</div><div class="chap-sub">メタスタビリティの逆転利用、1T-1MTJ 論文実測図、同時クロック更新の罠と 2 相彩色</div></a>
-<a class="chap-card" href="ch06.html"><div class="chap-num">Chapter 06</div><div class="chap-name">第6章：結局何が計算できる？（応用・限界・動向）</div><div class="chap-sub">確率サンプリング専用コプロセッサの射程距離、向かない計算の境界、主要プレイヤーの現在地</div></a>
-<a class="chap-card" href="ch07.html"><div class="chap-num">Chapter 07</div><div class="chap-name">第7章：実シリコン実装の「4つの地獄」と対策</div><div class="chap-sub">ミスマッチ電力収支・1/f ノイズとクロストーク・ADC と精度の壁・配線地獄の処方箋</div></a>
-<a class="chap-card" href="appendix.html"><div class="chap-num">Appendix</div><div class="chap-name">📊 確認ドリル・参考文献・前提リスト</div><div class="chap-sub">回路設計者向け確認ドリル（全 4 問・解答付き）・一次論文一覧・厳密成立条件の早見表</div></a>
+<a class="chap-card" href="ch06.html"><div class="chap-num">Chapter 06</div><div class="chap-name">第6章：結局何が計算できる？（応用と限界）</div><div class="chap-sub">確率サンプリング専用コプロセッサの 5 大応用分野と、CPU / GPU に任せるべき計算の境界線</div></a>
+<a class="chap-card" href="ch07.html"><div class="chap-num">Chapter 07</div><div class="chap-name">第7章：Normal vs Extropic の方式を徹底比較</div><div class="chap-sub">デジタル格子ランダムウォーク（CN101）対 室温 CMOS 生熱雑音サンプリング（TSU・DTM）</div></a>
+<a class="chap-card" href="ch08.html"><div class="chap-num">Chapter 08</div><div class="chap-name">第8章：実シリコン実装の「4つの地獄」と対策</div><div class="chap-sub">ミスマッチ電力収支・1/f ノイズとクロストーク・ADC と精度の壁・配線地獄の処方箋</div></a>
+<a class="chap-card" href="appendix.html"><div class="chap-num">Appendix</div><div class="chap-name">📊 確認ドリル・参考文献・前提リスト</div><div class="chap-sub">回路設計者向け確認ドリル（全 5 問・解答付き）・一次論文一覧・厳密成立条件の早見表</div></a>
 </div>
 
     </main>

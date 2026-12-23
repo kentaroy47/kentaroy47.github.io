@@ -1,0 +1,92 @@
+<svg viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg">
+  <rect width="880" height="390" fill="#ffffff"/>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+    .mu { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+  </style>
+
+  <!-- Left Column: Normal Computing -->
+  <rect x="12" y="12" width="420" height="366" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="12" y="12" width="420" height="44" rx="12" fill="#eff6ff"/>
+  <rect x="12" y="42" width="420" height="14" fill="#eff6ff"/>
+  <text x="28" y="39" class="t" font-size="14.5" font-weight="800" fill="#1d4ed8">Normal Computing：SDE → デジタル格子ランダムウォーク</text>
+
+  <!-- Evolution banner -->
+  <rect x="28" y="66" width="160" height="38" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="108" y="83" text-anchor="middle" class="t" font-size="11" font-weight="700">初期実証：アナログ SPU</text>
+  <text x="108" y="97" text-anchor="middle" class="mu" font-size="10">RLC 8セル・トランス結合</text>
+
+  <line x1="188" y1="85" x2="218" y2="85" stroke="#2563eb" stroke-width="2"/>
+  <polygon points="222,85 214,81 214,89" fill="#2563eb"/>
+
+  <rect x="222" y="66" width="194" height="38" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="319" y="83" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#1d4ed8">商用初代：CN101（Carnot）</text>
+  <text x="319" y="97" text-anchor="middle" class="m" font-size="10" fill="#1e40af">標準デジタル CMOS ASIC</text>
+
+  <!-- Architecture pipeline -->
+  <rect x="28" y="120" width="388" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="42" y="140" class="t" font-size="12" font-weight="800" fill="#1d4ed8">① Lattice Random Walk（LRW）離散化</text>
+  <text x="42" y="158" class="mu" font-size="11">連続 SDE を重い FP 乗算なしで 1-bit / 2-bit（±1, 0）</text>
+  <text x="42" y="172" class="mu" font-size="11">の確率的ビットストリーム更新へ数学的に写像</text>
+
+  <line x1="222" y1="178" x2="222" y2="194" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="222,198 218,191 226,191" fill="#64748b"/>
+
+  <rect x="28" y="198" width="388" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="42" y="218" class="t" font-size="12" font-weight="800" fill="#1d4ed8">② 非同期マルチタイル ＋ 離散アキュムレータ</text>
+  <text x="42" y="236" class="mu" font-size="11">グローバル同期を廃し、独立ローカルクロックで各タイルが並列平衡化</text>
+  <text x="42" y="251" class="mu" font-size="11">（依存ステージも同時走行する Sequential Parallelism）</text>
+
+  <line x1="222" y1="260" x2="222" y2="276" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="222,280 218,273 226,273" fill="#64748b"/>
+
+  <rect x="28" y="280" width="388" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="42" y="299" class="t" font-size="11.5" font-weight="800" fill="#1d4ed8">③ 出力：時間平均 ＆ 複数チップ並列で精度スケール</text>
+  <text x="42" y="316" class="mu" font-size="10.8">VAE・Flow Matching・大規模線形代数・自由エネルギー計算</text>
+
+  <text x="222" y="348" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#1e3a8a">強み：標準デジタル EDA で量産容易・ADC/オフセット地獄を回避</text>
+  <text x="222" y="366" text-anchor="middle" class="mu" font-size="10.8">ターゲット：CN101 → CN201（サーバーラック統合・不確実性 AI）</text>
+
+  <!-- Right Column: Extropic -->
+  <rect x="448" y="12" width="420" height="366" rx="12" fill="#f8fafc" stroke="#0d9488" stroke-width="1.6"/>
+  <rect x="448" y="12" width="420" height="44" rx="12" fill="#f0fdfa"/>
+  <rect x="448" y="42" width="420" height="14" fill="#f0fdfa"/>
+  <text x="464" y="39" class="t" font-size="14.5" font-weight="800" fill="#0f766e">Extropic：室温 CMOS 生熱雑音サンプリング（TSU）</text>
+
+  <!-- Evolution banner -->
+  <rect x="464" y="66" width="150" height="38" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="539" y="83" text-anchor="middle" class="t" font-size="11" font-weight="700">2023 初期：超電導構想</text>
+  <text x="539" y="97" text-anchor="middle" class="mu" font-size="10">極低温・冷却コストが壁</text>
+
+  <line x1="614" y1="85" x2="644" y2="85" stroke="#0d9488" stroke-width="2"/>
+  <polygon points="648,85 640,81 640,89" fill="#0d9488"/>
+
+  <rect x="648" y="66" width="204" height="38" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="750" y="83" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#0f766e">現行路線：室温 CMOS TSU</text>
+  <text x="750" y="97" text-anchor="middle" class="m" font-size="10" fill="#115e59">X0 → XTR-0 → Z1（量産目標）</text>
+
+  <!-- Architecture pipeline -->
+  <rect x="464" y="120" width="388" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="478" y="140" class="t" font-size="12" font-weight="800" fill="#0f766e">① サブスレッショルド CMOS 物理熱雑音プリミティブ</text>
+  <text x="478" y="158" class="mu" font-size="11">通常トランジスタの生の熱雑音で揺らぐ p-bit / p-dit / p-mode</text>
+  <text x="478" y="172" class="mu" font-size="11">ゲート電圧で確率分布を直接チューニング（多ビット ADC 不要）</text>
+
+  <line x1="658" y1="178" x2="658" y2="194" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="658,198 654,191 662,191" fill="#64748b"/>
+
+  <rect x="464" y="198" width="388" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="478" y="218" class="t" font-size="12" font-weight="800" fill="#0f766e">② スパース格子 ＆ ブロック・ギブス並列サンプリング</text>
+  <text x="478" y="236" class="mu" font-size="11">数十万〜数百万個の確率セルを局所結合で高密度に配列</text>
+  <text x="478" y="251" class="mu" font-size="11">グラフ彩色による多相更新で詳細釣り合いを保持しつつ超並列化</text>
+
+  <line x1="658" y1="260" x2="658" y2="276" stroke="#64748b" stroke-width="1.6"/>
+  <polygon points="658,280 654,273 662,273" fill="#64748b"/>
+
+  <rect x="464" y="280" width="388" height="44" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="478" y="299" class="t" font-size="11.5" font-weight="800" fill="#0f766e">③ アルゴリズム協調：Denoising Thermodynamic Models</text>
+  <text x="478" y="316" class="mu" font-size="10.8">軽量 EBM を多段連結して拡散モデル様に段階デノイジング（THRML）</text>
+
+  <text x="658" y="348" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#115e59">強み：物理熱雑音を直接サンプリングに使う極限省電力ポテンシャル</text>
+  <text x="658" y="366" text-anchor="middle" class="mu" font-size="10.8">課題：素子ばらつき管理・スパース結合への新モデル（DTM）普及</text>
+</svg>

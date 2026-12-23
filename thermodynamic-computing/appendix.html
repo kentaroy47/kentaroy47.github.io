@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,15 +355,16 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link active" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>付録・演習</span></div><h2 id="appendix" class="chapter-h2">付録：確認ドリル・参考文献・理論前提チェックリスト</h2><p class="chapter-tagline">── 手を動かして定着させる 4 問、引用論文クレジット、設計者が確認すべき前提条件 ──</p><h3 class="chapter-h3">A.1 回路設計者のための確認ドリル（全 4 問）</h3><details class="drill-details"><summary>Q1. 室温 $300\,\text{K}$ で $10\,\text{k}\Omega$ と $1\,\text{pF}$ の直列 RC 回路がある。抵抗を $100\,\Omega$（$1/100$）に変えると、出力の全雑音電圧 $V_{\text{rms}}$ は何倍になるか？</summary><div class="drill-body"><p class="md-p"><strong>答え：1 倍（変わらない。$64.4\,\mu\text{V}_{\text{rms}}$ のまま）。</strong></p><p class="md-p">雑音密度 $4k_B T R$ は $1/100$ になるが、カットオフ周波数 $f_c = 1/(2\pi RC)$ と雑音等価帯域幅 $\Delta f_{\text{eq}} = 1/(4RC)$ が $100$ 倍に広がるため、積分値 $\langle V^2 \rangle = k_B T / C$ は不変となる（等分配則 $\langle \frac{1}{2}CV^2 \rangle = \frac{1}{2}k_B T$ からも明らか）。</p></div></details><details class="drill-details"><summary>Q2. 対称 2 ノード回路（接地 $G_0 = 1\,\text{mS}$、結合 $G_{12} = 2\,\text{mS}$、固定ノイズ源 $S_0$ 注入）で、ノード 1 とノード 2 の相関係数 $\rho$ はいくつか？</summary><div class="drill-body"><p class="md-p"><strong>答え：$\rho = G_{12} / (G_0 + G_{12}) = 2 / 3 \approx +0.667$。</strong></p><p class="md-p">半回路法より $\lambda_c = G_0 = 1\,\text{mS},\; \lambda_d = G_0 + 2G_{12} = 5\,\text{mS}$。よって $\langle \Delta V_1^2 \rangle \propto \frac{1}{2}(1 + 0.2) = 0.6$、$\langle \Delta V_1 \Delta V_2 \rangle \propto \frac{1}{2}(1 - 0.2) = 0.4$。相関係数 $\rho = 0.4 / 0.6 = +2/3$。一方、受動抵抗の熱雑音のみ（パターン A）なら $\rho = 0$ である。</p></div></details><details class="drill-details"><summary>Q3. <code>p-bit</code> の出力 $s_i \in \{-1, +1\}$ の時間平均が $\tanh(I_i / T_{\text{eff}})$ のとき、状態 $s_i = +1$ をとる確率はどんな式か？ また全素子を同一クロックで同時更新してはいけない理由は？</summary><div class="drill-body"><p class="md-p"><strong>答え：確率はシグモイド関数 $P(s_i = +1) = \dfrac{1 + \tanh(I_i/T_{\text{eff}})}{2} = \dfrac{1}{1 + \exp(-2I_i/T_{\text{eff}})}$。</strong></p><p class="md-p">同一クロックで隣接素子を同時更新すると、互いに 1 ステップ前の古い状態を見て $(+1,-1) \leftrightarrow (-1,+1)$ のピンポン発振を起こし詳細釣り合いが破綻するため、グラフ彩色による多相ブロック・ギブス更新（または $\tau_{\text{syn}} \ll \tau_{\text{pbit}}$ の非同期更新）が必要になる。</p></div></details><details class="drill-details"><summary>Q4. 線形熱力学回路で $O(N^3)$ のコレスキー分解が不要になる代わりに、物理回路側で厳しくなる 2 つの指標は何か？</summary><div class="drill-body"><p class="md-p"><strong>答え：① 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ による最遅緩和時間 $\tau_{\max} = C_0/\lambda_{\min}$ の増大と、② ダイナミックレンジ（最遅モードの大振幅によるヘッドルーム飽和、および最速モードを覆うノイズ源広帯域化 $f_{\text{noise}} \gg \lambda_{\max}/(2\pi C_0)$）。</strong></p></div></details><h3 class="chapter-h3">A.2 回路設計者のための理論前提チェックリスト</h3><div class="table-wrap"><table><thead><tr><th>モデル・回路</th><th>厳密に成立するための回路前提</th><th>破れたときに起きる現象</th></tr></thead><tbody><tr><td><strong>固定ノイズ $\mathbf{G}^{-1}$ 回路</strong></td><td>$S_0 \gg 4k_B T \gamma G_{\max}$、$f_{\text{noise}} \gg \frac{\lambda_{\max}}{2\pi C_0}$、$\mathbf{G}=\mathbf{G}^T \succ 0$</td><td>寄生 $k_B T/C$ フロアの混入、高周波モードの共分散歪み</td></tr><tr><td><strong>受動熱平衡 $\mathbf{C}^{-1}$ 回路</strong></td><td>全抵抗が同温度 $T$、DC 経路の正定値リーク抵抗 $\mathbf{G} \succ 0$</td><td>フローティングノードの DC ドリフト、温度勾配による誤差</td></tr><tr><td><strong>標本共分散の推定</strong></td><td>DC 平均を引いたゆらぎ $\Delta\mathbf{V} = \mathbf{V} - \langle\mathbf{V}\rangle$ を用いる</td><td>平均外積 $\langle\mathbf{V}\rangle\langle\mathbf{V}\rangle^T$ が混入して逆行列がズレる</td></tr><tr><td><strong><code>p-bit</code> ボルツマン網</strong></td><td>対称結合 $J_{ij}=J_{ji}$、多相ブロック更新（または $\tau_{\text{syn}}\ll\tau_{\text{pbit}}$）</td><td>詳細釣り合い破綻、隣接ノード間のピンポン発振</td></tr></tbody></table></div><h3 class="chapter-h3">A.3 参考文献・引用図版クレジット</h3><ol class="md-list"><li><strong>D. Melanson et al.</strong> (Normal Computing), "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025). DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>（図 3-3, 4-1, 4-2 を <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> に基づき無改変引用）</li><li><strong>M. Aifer et al.</strong>, "Thermodynamic linear algebra," <em>npj Unconventional Computing</em> <strong>1</strong>, 13 (2024). DOI: <a href="https://doi.org/10.1038/s44335-024-00014-0" target="_blank" rel="noopener">10.1038/s44335-024-00014-0</a></li><li><strong>J. Daniel et al.</strong>, "Experimental demonstration of an on-chip p-bit core based on stochastic magnetic tunnel junctions and 2D MoS<sub>2</sub> transistors," <em>Nature Communications</em> <strong>15</strong>, 4098 (2024). DOI: <a href="https://doi.org/10.1038/s41467-024-48152-0" target="_blank" rel="noopener">10.1038/s41467-024-48152-0</a>（図 5-1 を <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> に基づき無改変引用）</li><li><strong>K. Y. Camsari, R. Faria, B. M. Sutton &amp; S. Datta</strong>, "Stochastic p-Bits for Invertible Logic," <em>Physical Review X</em> <strong>7</strong>, 031014 (2017). DOI: <a href="https://doi.org/10.1103/PhysRevX.7.031014" target="_blank" rel="noopener">10.1103/PhysRevX.7.031014</a></li><li><strong>W. A. Borders, A. Z. Pervaiz, S. Fukami, K. Y. Camsari, H. Ohno &amp; S. Datta</strong>, "Integer factorization using stochastic magnetic tunnel junctions," <em>Nature</em> <strong>573</strong>, 390–393 (2019). DOI: <a href="https://doi.org/10.1038/s41586-019-1557-9" target="_blank" rel="noopener">10.1038/s41586-019-1557-9</a></li></ol><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch07.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第7章：実シリコン実装の「4つの地獄」と対策</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><div class="pager-spacer"></div></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>付録・演習</span></div><h2 id="appendix" class="chapter-h2">付録：確認ドリル・参考文献・理論前提チェックリスト</h2><p class="chapter-tagline">── 手を動かして定着させる 5 問、引用論文クレジット、設計者が確認すべき前提条件 ──</p><h3 class="chapter-h3">A.1 回路設計者のための確認ドリル（全 5 問）</h3><details class="drill-details"><summary>Q1. 室温 $300\,\text{K}$ で $10\,\text{k}\Omega$ と $1\,\text{pF}$ の直列 RC 回路がある。抵抗を $100\,\Omega$（$1/100$）に変えると、出力の全雑音電圧 $V_{\text{rms}}$ は何倍になるか？</summary><div class="drill-body"><p class="md-p"><strong>答え：1 倍（変わらない。$64.4\,\mu\text{V}_{\text{rms}}$ のまま）。</strong></p><p class="md-p">雑音密度 $4k_B T R$ は $1/100$ になるが、カットオフ周波数 $f_c = 1/(2\pi RC)$ と雑音等価帯域幅 $\Delta f_{\text{eq}} = 1/(4RC)$ が $100$ 倍に広がるため、積分値 $\langle V^2 \rangle = k_B T / C$ は不変となる（等分配則 $\langle \frac{1}{2}CV^2 \rangle = \frac{1}{2}k_B T$ からも明らか）。</p></div></details><details class="drill-details"><summary>Q2. 対称 2 ノード回路（接地 $G_0 = 1\,\text{mS}$、結合 $G_{12} = 2\,\text{mS}$、固定ノイズ源 $S_0$ 注入）で、ノード 1 とノード 2 の相関係数 $\rho$ はいくつか？</summary><div class="drill-body"><p class="md-p"><strong>答え：$\rho = G_{12} / (G_0 + G_{12}) = 2 / 3 \approx +0.667$。</strong></p><p class="md-p">半回路法より $\lambda_c = G_0 = 1\,\text{mS},\; \lambda_d = G_0 + 2G_{12} = 5\,\text{mS}$。よって $\langle \Delta V_1^2 \rangle \propto \frac{1}{2}(1 + 0.2) = 0.6$、$\langle \Delta V_1 \Delta V_2 \rangle \propto \frac{1}{2}(1 - 0.2) = 0.4$。相関係数 $\rho = 0.4 / 0.6 = +2/3$。一方、受動抵抗の熱雑音のみ（パターン A）なら $\rho = 0$ である。</p></div></details><details class="drill-details"><summary>Q3. <code>p-bit</code> の出力 $s_i \in \{-1, +1\}$ の時間平均が $\tanh(I_i / T_{\text{eff}})$ のとき、状態 $s_i = +1$ をとる確率はどんな式か？ また全素子を同一クロックで同時更新してはいけない理由は？</summary><div class="drill-body"><p class="md-p"><strong>答え：確率はシグモイド関数 $P(s_i = +1) = \dfrac{1 + \tanh(I_i/T_{\text{eff}})}{2} = \dfrac{1}{1 + \exp(-2I_i/T_{\text{eff}})}$。</strong></p><p class="md-p">同一クロックで隣接素子を同時更新すると、互いに 1 ステップ前の古い状態を見て $(+1,-1) \leftrightarrow (-1,+1)$ のピンポン発振を起こし詳細釣り合いが破綻するため、グラフ彩色による多相ブロック・ギブス更新（または $\tau_{\text{syn}} \ll \tau_{\text{pbit}}$ の非同期更新）が必要になる。</p></div></details><details class="drill-details"><summary>Q4. 線形熱力学回路で $O(N^3)$ のコレスキー分解が不要になる代わりに、物理回路側で厳しくなる 2 つの指標は何か？</summary><div class="drill-body"><p class="md-p"><strong>答え：① 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ による最遅緩和時間 $\tau_{\max} = C_0/\lambda_{\min}$ の増大と、② ダイナミックレンジ（最遅モードの大振幅によるヘッドルーム飽和、および最速モードを覆うノイズ源広帯域化 $f_{\text{noise}} \gg \lambda_{\max}/(2\pi C_0)$）。</strong></p></div></details><details class="drill-details"><summary>Q5. 同じ「室温・標準 CMOS」を採用した Normal Computing（<code>CN101</code>）と Extropic（<code>Z1</code> TSU）の決定的なハードウェア方式の違いは何か？</summary><div class="drill-body"><p class="md-p"><strong>答え：Normal の <code>CN101</code> は連続 SDE を 1/2-bit の格子ランダムウォーク（LRW）へ離散化し、非同期デジタル CMOS タイル＋離散アキュムレータで標準 EDA 量産性をとる方式。一方 Extropic の TSU は、サブスレッショルド CMOS トランジスタから湧く生の物理熱雑音を <code>p-bit / p-dit</code> の乱数源として直接使い、多段デノイジングモデル（DTM）をスパース格子で並列サンプリングする方式である。</strong></p></div></details><h3 class="chapter-h3">A.2 回路設計者のための理論前提チェックリスト</h3><div class="table-wrap"><table><thead><tr><th>モデル・回路</th><th>厳密に成立するための回路前提</th><th>破れたときに起きる現象</th></tr></thead><tbody><tr><td><strong>固定ノイズ $\mathbf{G}^{-1}$ 回路</strong></td><td>$S_0 \gg 4k_B T \gamma G_{\max}$、$f_{\text{noise}} \gg \frac{\lambda_{\max}}{2\pi C_0}$、$\mathbf{G}=\mathbf{G}^T \succ 0$</td><td>寄生 $k_B T/C$ フロアの混入、高周波モードの共分散歪み</td></tr><tr><td><strong>受動熱平衡 $\mathbf{C}^{-1}$ 回路</strong></td><td>全抵抗が同温度 $T$、DC 経路の正定値リーク抵抗 $\mathbf{G} \succ 0$</td><td>フローティングノードの DC ドリフト、温度勾配による誤差</td></tr><tr><td><strong>標本共分散の推定</strong></td><td>DC 平均を引いたゆらぎ $\Delta\mathbf{V} = \mathbf{V} - \langle\mathbf{V}\rangle$ を用いる</td><td>平均外積 $\langle\mathbf{V}\rangle\langle\mathbf{V}\rangle^T$ が混入して逆行列がズレる</td></tr><tr><td><strong><code>p-bit</code> ボルツマン網</strong></td><td>対称結合 $J_{ij}=J_{ji}$、多相ブロック更新（または $\tau_{\text{syn}}\ll\tau_{\text{pbit}}$）</td><td>詳細釣り合い破綻、隣接ノード間のピンポン発振</td></tr></tbody></table></div><h3 class="chapter-h3">A.3 参考文献・引用図版クレジット</h3><ol class="md-list"><li><strong>D. Melanson et al.</strong> (Normal Computing), "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025). DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>（図 3-3, 4-1, 4-2 を <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> に基づき無改変引用）</li><li><strong>M. Aifer et al.</strong>, "Thermodynamic linear algebra," <em>npj Unconventional Computing</em> <strong>1</strong>, 13 (2024). DOI: <a href="https://doi.org/10.1038/s44335-024-00014-0" target="_blank" rel="noopener">10.1038/s44335-024-00014-0</a></li><li><strong>J. Daniel et al.</strong>, "Experimental demonstration of an on-chip p-bit core based on stochastic magnetic tunnel junctions and 2D MoS<sub>2</sub> transistors," <em>Nature Communications</em> <strong>15</strong>, 4098 (2024). DOI: <a href="https://doi.org/10.1038/s41467-024-48152-0" target="_blank" rel="noopener">10.1038/s41467-024-48152-0</a>（図 5-1 を <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> に基づき無改変引用）</li><li><strong>K. Y. Camsari, R. Faria, B. M. Sutton &amp; S. Datta</strong>, "Stochastic p-Bits for Invertible Logic," <em>Physical Review X</em> <strong>7</strong>, 031014 (2017). DOI: <a href="https://doi.org/10.1103/PhysRevX.7.031014" target="_blank" rel="noopener">10.1103/PhysRevX.7.031014</a></li><li><strong>W. A. Borders, A. Z. Pervaiz, S. Fukami, K. Y. Camsari, H. Ohno &amp; S. Datta</strong>, "Integer factorization using stochastic magnetic tunnel junctions," <em>Nature</em> <strong>573</strong>, 390–393 (2019). DOI: <a href="https://doi.org/10.1038/s41586-019-1557-9" target="_blank" rel="noopener">10.1038/s41586-019-1557-9</a></li><li><strong>S. Duffield, M. Aifer, D. Melanson, Z. Belateche &amp; P. J. Coles</strong> (Normal Computing), "Lattice Random Walk Discretisations of Stochastic Differential Equations," <a href="https://arxiv.org/abs/2508.20883" target="_blank" rel="noopener">arXiv:2508.20883</a> (2025).</li><li><strong>L. Holdijk, M. Aifer, P. J. Coles, Z. Belateche et al.</strong> (Normal Computing), "CN101: A Digital Thermodynamic Computer for Generative AI," <a href="https://arxiv.org/abs/2608.00754" target="_blank" rel="noopener">arXiv:2608.00754</a> (2026).</li><li><strong>Extropic &amp; MIT Collaborators</strong>, "An efficient probabilistic hardware architecture for diffusion-like models" (Denoising Thermodynamic Models / DTCA), <a href="https://arxiv.org/abs/2510.23972" target="_blank" rel="noopener">arXiv:2510.23972</a> (2025).</li></ol><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch08.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第8章：実シリコン実装の「4つの地獄」と対策</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><div class="pager-spacer"></div></nav>
     </main>
   </div>
 

@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,15 +355,16 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 2 章</span></div><h2 id="ch02" class="chapter-h2">第2章：なぜ今、熱力学コンピューティングなのか？</h2><p class="chapter-tagline">── 0.32 fJ 対 ランドアワー限界、デジタル・量子・熱力学の住み分け ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「デジタル回路の消費電力を下げたいなら、電源電圧をもっと極端に、数 mV とかまで落とせばいいのにって思うことがあるんだお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「第 1 章の表を思い出してみろ。先端 CMOS の微小容量（1〜10 fF）では、室温の熱雑音だけで電圧が 1〜2 mV も揺れている。電源をそこまで下げたら、0 と 1 が熱で勝手にひっくり返ってしまうんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「あ、そうか。ノイズに負けないように高い電源電圧を張ってるんだおな。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その差を具体的な数字で比べてみよう。たとえば 1 fF のゲート容量を 0.8 V で 1 回充放電すると、捨てるエネルギーは次のように計算できる。」</div></div><div class="math-display">$$E_{\text{CMOS}} = \frac{1}{2} C V_{DD}^2 \approx 0.32\,\text{fJ} \qquad \text{vs.} \qquad E_{\text{Landauer}} = k_B T \ln 2 \approx 2.9 \times 10^{-6}\,\text{fJ}$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「うわ……物理の最小限界の <strong>約 10 万倍</strong> もエネルギーを捨ててるのかお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。デジタル回路は「絶対にビット反転しない」ことを保証するため、<strong>熱ゆらぎを押さえ込む高い罰金</strong> を毎クロック払っているんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「でも、ちゃんと正しく計算するには仕方ないコストじゃないのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「銀行の勘定系や OS ならな。ところが今データセンターの電力を食い潰している生成 AI（拡散モデルやベイズ推論）や最適化の中身は、<strong>確率分布からサンプリングする計算</strong> が主役なんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ちょっと待ってくれお。じゃあ今の GPU って、大電力を払ってせっかく熱雑音を潰したくせに、その上でわざわざ計算して擬似乱数を作り直してるってことかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「まさにマッチポンプだな。だったら自然の熱雑音（あるいは制御したノイズ）で勝手に確率分布へ落ち着く物理回路をそのまま使おう、というのが熱力学コンピューティングの発想だ。」</div></div><div class="table-wrap"><table><thead><tr><th>比較項目</th><th>デジタル（CPU / GPU）</th><th>量子コンピュータ</th><th>熱力学コンピュータ</th></tr></thead><tbody><tr><td><strong>基本単位</strong></td><td>Bit（0 / 1 固定）</td><td>Qubit（量子重ね合わせ）</td><td>連続ノード電圧 / <code>p-bit</code></td></tr><tr><td><strong>熱雑音の扱い</strong></td><td>最大の敵（高 $V_{DD}$ で抑圧）</td><td>致命的な敵（デコヒーレンス）</td><td><strong>計算エンジンそのもの</strong></td></tr><tr><td><strong>動作温度・製造</strong></td><td>室温 / 標準 CMOS</td><td>極低温（数 mK）が主流</td><td><strong>室温 / 標準 CMOS で製造可</strong></td></tr><tr><td><strong>得意分野</strong></td><td>汎用・高精度な決定論計算</td><td>量子化学・特定アルゴリズム</td><td><strong>生成 AI・確率推論・最適化</strong></td></tr></tbody></table></div><div class="callout callout-tip"><div class="callout-badge">POINT</div><p class="md-p">量子コンピュータのような極低温冷凍機が不要で、<strong>室温かつ既存の CMOS ファウンドリで作れる</strong>点が、産業界から実用ハードウェアとして注目される最大の理由だ。</p></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch01.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第1章：回路の熱雑音と kT/C 雑音の基礎</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch03.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 2 章</span></div><h2 id="ch02" class="chapter-h2">第2章：なぜ今、熱力学コンピューティングなのか？</h2><p class="chapter-tagline">── 0.32 fJ 対 ランドアワー限界、デジタル・量子・熱力学の住み分け ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「デジタル回路の消費電力を下げたいなら、電源電圧をもっと極端に、数 mV とかまで落とせばいいのにって思うことがあるんだお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「第 1 章の表を思い出してみろ。先端 CMOS の微小容量（1〜10 fF）では、室温の熱雑音だけで電圧が 1〜2 mV も揺れている。電源をそこまで下げたら、0 と 1 が熱で勝手にひっくり返ってしまうんだ。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「1 fF のゲート容量を 0.8 V で 1 回スイッチさせるエネルギーと、熱力学の最小限界（ランドアワー限界）の比較。」</div></div><div class="math-display">$$E_{\text{CMOS}} = \frac{1}{2} C V_{DD}^2 \approx 0.32\,\text{fJ} \qquad \text{vs.} \qquad E_{\text{Landauer}} = k_B T \ln 2 \approx 2.9 \times 10^{-6}\,\text{fJ}$$</div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「うわ……物理の最小限界の <strong>約 10 万倍</strong> もエネルギーを捨ててるのかお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。デジタル回路は「絶対にビット反転しない」ことを保証するため、<strong>熱ゆらぎを押さえ込む高い罰金</strong> を毎クロック払っているんだ。」</div></div><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「でもさ、GPU の中に軽い擬似乱数生成器（PRNG）を載せれば確率的な AI だって普通に回せるよね。わざわざ不安定な熱雑音回路にする意味あるの？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこが面白いところだな。今のデータセンターで一番電力を食っている生成 AI（拡散モデルやベイズ推論）や最適化は、計算のど真ん中が <strong>確率分布からのサンプリング</strong> なんだ。<br>大電力を払って熱雑音を完全に潰したくせに、その上で SRAM や HBM から重みを運び、わざわざ擬似乱数を作り直している。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ちょっと待ってくれお。それって、わざわざ冷やした部屋でストーブ焚いてるみたいなマッチポンプじゃないかお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「まさにそれだ。だったら自然の熱雑音（あるいは制御したノイズ）で勝手に確率分布へ落ち着く物理回路をそのまま使おう、というのが熱力学コンピューティングの発想だ。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「デジタル、量子、熱力学コンピュータの主要パラメータ比較。」</div></div><div class="table-wrap"><table><thead><tr><th>比較項目</th><th>デジタル（CPU / GPU）</th><th>量子コンピュータ</th><th>熱力学コンピュータ</th></tr></thead><tbody><tr><td><strong>基本単位</strong></td><td>Bit（0 / 1 固定）</td><td>Qubit（量子重ね合わせ）</td><td>連続ノード電圧 / <code>p-bit</code></td></tr><tr><td><strong>熱雑音の扱い</strong></td><td>最大の敵（高 $V_{DD}$ で抑圧）</td><td>致命的な敵（デコヒーレンス）</td><td><strong>計算エンジンそのもの</strong></td></tr><tr><td><strong>動作温度・製造</strong></td><td>室温 / 標準 CMOS</td><td>極低温（数 mK）が主流</td><td><strong>室温 / 標準 CMOS で製造可</strong></td></tr><tr><td><strong>得意分野</strong></td><td>汎用・高精度な決定論計算</td><td>量子化学・特定アルゴリズム</td><td><strong>生成 AI・確率推論・最適化</strong></td></tr></tbody></table></div><div class="callout callout-tip"><div class="callout-badge">POINT</div><p class="md-p">量子コンピュータのような極低温冷凍機が不要で、<strong>室温かつ既存の CMOS ファウンドリで作れる</strong>点が、産業界から実用ハードウェアとして注目される最大の理由だ。</p></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch01.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第1章：回路の熱雑音と kT/C 雑音の基礎</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch03.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a></nav>
     </main>
   </div>
 

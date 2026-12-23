@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>第7章：実シリコン実装の「4つの地獄」と対策 | やる夫で学ぶ Thermodynamic Computing</title>
+  <title>第7章：Normal vs Extropic の方式を徹底比較 | やる夫で学ぶ Thermodynamic Computing</title>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PH39LDXF6T"></script>
   <script>
@@ -31,6 +31,12 @@
       --yaranaio-bg: #eef2ff;
       --yaranaio-border: #4f46e5;
       --yaranaio-badge: #3730a3;
+      --nagato-bg: #f5f3ff;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #6d28d9;
+      --dekiruo-bg: #ecfdf5;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #047857;
       --inline-code-bg: #e2e8f0;
       --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
@@ -50,6 +56,12 @@
       --yaranaio-bg: #171d36;
       --yaranaio-border: #6366f1;
       --yaranaio-badge: #a5b4fc;
+      --nagato-bg: #1f1735;
+      --nagato-border: #8b5cf6;
+      --nagato-badge: #c4b5fd;
+      --dekiruo-bg: #0e241d;
+      --dekiruo-border: #10b981;
+      --dekiruo-badge: #6ee7b7;
       --inline-code-bg: #1e293b;
       --inline-code-fg: #fca5a5;
       --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
@@ -151,12 +163,14 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .cast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
     .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
-    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+    .cast-card.nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .cast-card.dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
+    .cast-title { font-weight: 800; font-size: 13.8px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
     .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
@@ -189,12 +203,15 @@
     .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
     .pager-spacer { visibility: hidden; }
 
+    /* Speech Cards: 4-character Yaruo-thread style */
     .dialogue {
       margin: 12px 0; border-radius: 11px; padding: 11px 16px;
       border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
     }
     .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
     .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dialogue-nagato { background: var(--nagato-bg); border-color: var(--nagato-border); }
+    .dialogue-dekiruo { background: var(--dekiruo-bg); border-color: var(--dekiruo-border); }
     .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
     .dlg-kaomoji {
       font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
@@ -204,6 +221,8 @@
     .dlg-name { font-size: 12.5px; font-weight: 800; }
     .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
     .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dialogue-nagato .dlg-name { color: var(--nagato-badge); }
+    .dialogue-dekiruo .dlg-name { color: var(--dekiruo-badge); }
     .dlg-bubble { font-size: 15px; line-height: 1.72; }
 
     .callout {
@@ -316,7 +335,7 @@
     <div class="topbar-left">
       <button id="menu-toggle" class="btn">☰ 目次</button>
       <a class="brand-link" href="index.html">
-        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全8章】</span>
       </a>
       <span class="edition-pill">CIRCUIT EDITION</span>
     </div>
@@ -336,15 +355,16 @@
 <a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
 <a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
 <a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2 相ブロック更新</a>
-<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
-<a class="toc-link active" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用と限界）</a>
+<a class="toc-link active" href="ch07.html">第7章：Normal vs Extropic の方式を徹底比較</a>
+<a class="toc-link" href="ch08.html">第8章：実シリコン実装の「4つの地獄」と対策</a>
 <a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・前提リスト</a>
 <hr class="sidebar-sep">
 <a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
 <a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
     </nav>
     <main class="content">
-<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 7 章</span></div><h2 id="ch07" class="chapter-h2">第7章：実シリコン実装の「4つの地獄」と現実解</h2><p class="chapter-tagline">── テープアウトしたら何が起きるか。アナログ／ミックスドシグナル設計者の現実チェック ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「理論も論文も面白かったけどさ、実務の回路設計者としては「先端 CMOS でテープアウトしたら地獄を見ないか？」って心配が 4 つ残ってるんだお。r」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「まさにそこが、ただの壊れたアナログ回路と使える熱力学チップの分かれ目だ。4 つ順番に現実解を確認しておこう。」</div></div><h3 class="chapter-h3">7.1 地獄 ①：kT/C ノイズ対 Vth ミスマッチの電力収支</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「第 1 章の表だと、10 fF の熱雑音なんてたった 0.64 mV だったよな。先端 CMOS のペアトランジスタの Vth ミスマッチは数 mV から数十 mV あるんだから、生の熱雑音じゃオフセットに埋もれて張り付いちゃわないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その通り。「熱雑音はタダだから消費電力ゼロ」なんて甘い話はない。実チップではちゃんと電力を払って次を組み合わせる。」</div></div><ul class="md-list"><li><strong>オフセット補償またはノイズ増幅</strong>：トリミング DAC でオフセットを校正するか、熱雑音を増幅して実効温度 $T_{\text{eff}}$ をオフセットより高く持ち上げる。</li><li><strong>オンチップ適応学習（Physics-aware training）</strong>：チップ固有のばらつきを固定バイアス $h_i$ として学習側で丸ごと吸収してしまう。</li><li><strong>それでも勝てる理由</strong>：GPU が SRAM から重みを読んで 16-bit 積和・PRNG・指数関数を回すのに比べ、物理ラッチ 1 発（数 $\text{fJ}$ 級）で確率更新が終わる桁違いの効率が残る。</li></ul><h3 class="chapter-h3">7.2 地獄 ②：1/f ノイズと電源・基板からのクロストーク</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「数式は「互いに無相関なホワイトノイズ」が前提だったよな。現実の MOSFET は低周波で <code>1/f</code> ノイズまみれだし、電源線や基板経由で隣のセルと勝手に相関したらボルツマン分布が壊れるお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その 2 つを放置すると計算結果がそのまま狂う。だからアナログ屋おなじみの泥臭い対策が計算精度を決めることになる。」</div></div><ul class="md-list"><li><strong>$1/f$ ノイズ（低周波ゆらぎ）対策</strong>：フリッカ雑音コーナーより上の高周波帯域で動かすか、チョッパ安定化で低周波オフセットごと逃がす。</li><li><strong>電源・基板クロストーク（勝手な相関）対策</strong>：全差動構成でコモン雑音を弾き、デカップリング容量に加えてガードリングや Deep N-well で基板を物理的に分離する。</li></ul><h3 class="chapter-h3">7.3 地獄 ③：ADC 読み出し電力と精度の壁</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「第 4 章の基板みたいに全ノードへ多ビット ADC を並べたら電力が持たないし、統計誤差がサンプル数の平方根でしか減らないなら、6 桁精度を出すのに日が暮れるお。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「回避策は明確に 2 つある。」</div></div><ul class="md-list"><li><strong><code>p-bit</code> 化</strong>：状態が最初から 1-bit デジタルなので、多ビット ADC を丸ごと消して単純なラッチ読出しだけで済ませる。</li><li><strong>ハイブリッド反復精錬</strong>：高精度が要る線形代数では熱力学コアを「超高速・低精度な前処理器」として使い、デジタル外ループで残差 $\mathbf{r} = \mathbf{b} - \mathbf{G}\mathbf{x}$ を補正する。</li></ul><h3 class="chapter-h3">7.4 地獄 ④：全結合の配線地獄とスパース化</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「8 ノードなら基板で全結合できても、何万ノードを全結合したら配線容量と IR ドロップで即死するおな。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「だから大規模シリコンでは全結合を諦め、2 次元格子や二部グラフのような <strong>スパース結合</strong> に割り切る。第 5 章の 2 相ブロック更新とも相性が良く、<code>THRML</code> のようにソフトウェア側からハードウェアの配線構造に合わせてモデルを組むのが主流だ。」</div></div><hr class="section-divider"><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ここまで聞いてやっと腹落ちしたお。要するに、これまで「ノイズを 0 に近づける」ために磨いてきたアナログ設計の技を、今度は「狙った統計量のノイズを作る」ために逆転利用する世界なんだおな。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「いいまとめだ。極低温の量子チップと違って、室温の標準 CMOS とミックスドシグナル設計のノウハウがそのまま主戦場になる。回路屋にとって、これからなかなか面白い分野になるはずだ。」</div></div><div class="callout callout-tip"><div class="callout-badge">SUMMARY / 全 7 章の 5 行まとめ</div><ul class="md-list"><li>回路の $k_B T / C$ 雑音は、キャパシタが室温の熱平衡で 1 次元ガウス分布 $\mathcal{N}(0, k_B T/C)$ を自然にサンプリングしている姿そのもの。</li><li>ノイズ付き RC / $g_m$-C 網に外部固定ノイズ源 $S_0$ を入れると $G$ が約分されず、共分散に $\frac{S_0}{4C_0}\mathbf{G}^{-1}$ が出る（半回路法で一発理解）。</li><li>多峰性の複雑な分布には非線形素子が必要で、メタスタビリティや <code>1T-1MTJ</code> による 1-bit 確率素子 <code>p-bit</code> ＋ 2 相ブロック更新が有力解。</li><li>得意分野は「確率サンプリング・最適化・ベイズ線形代数」であり、汎用 CPU や現行 LLM の密行列積の単純置き換えではない。</li><li>実用化の勝負どころは $V_{th}$ ミスマッチ・$1/f$ ノイズ・条件数 $\kappa$・スパース結合という、アナログ／ミックスドシグナル設計のど真ん中にある。</li></ul></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch06.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第6章：結局何が計算できる？（応用・限界・動向）</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="appendix.html"><span class="pager-dir">次のページ →</span><span class="pager-title">📊 確認ドリル・参考文献・前提リスト</span></a></nav>
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 7 章</span></div><h2 id="ch07" class="chapter-h2">第7章：Normal Computing vs Extropic — 2 大勢力の方式を徹底解剖</h2><p class="chapter-tagline">── 同じ「室温・標準 CMOS」でも設計思想は真逆。両社の回路とアルゴリズムを解剖する ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ニュースでよく名前が出る <strong>Normal Computing</strong> と <strong>Extropic</strong> って、どっちも熱力学コンピューティングの会社だよな。中身は似たようなチップなのかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「いや、実は <strong>設計思想が真っ二つに分かれている</strong>。どちらも「室温・標準 CMOS」へ着地した点は共通だが、熱雑音や確率性を回路に落とすやり方が全く違うんだ。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/fig_05_normal_vs_extropic.svg"><img src="assets/fig_05_normal_vs_extropic.svg" alt="Normal Computing (CN101 / LRW) と Extropic (TSU / DTM) のアーキテクチャ比較図" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 7-1【2 大アーキテクチャ比較】：左＝Normal Computing（アナログ SPU 実証から、標準デジタル CMOS 上の格子ランダムウォーク <code>CN101</code> へ進化）。右＝Extropic（超電導構想から室温サブスレッショルド CMOS の生熱雑音 TSU <code>X0/XTR-0/Z1</code> ＋多段デノイジング DTM へピボット）。</figcaption></figure><h3 class="chapter-h3">7.1 Normal Computing の方式：アナログ SPU から「デジタル熱力学 CN101」へ</h3><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「ちょっと待って。第 3〜4 章で見た Normal Computing の試作機って、RLC とトランスと ADC で組んだアナログ基板だったよね。商用チップ <code>CN101</code> もアナログ回路なの？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そこが一番のサプライズだ。Normal Computing は 2025 年にテープアウトした初代商用 ASIC <code>CN101</code>（Carnot アーキテクチャ）で、量産スケーラビリティをとって <strong>完全な標準デジタル CMOS</strong> へ大きく舵を切ったんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「えっ、デジタル CMOS なのに「熱力学」なのかお？ 普通の GPU と何が違うんだお？」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「鍵は <strong>Lattice Random Walk（LRW：格子ランダムウォーク）離散化</strong>。連続の確率微分方程式（SDE）を、重い浮動小数点演算なしで 1-bit / 2-bit の確率ビットストリーム更新へ写像する（arXiv:2508.20883）。」</div></div><ul class="md-list"><li><strong>1-bit / 2-bit ストリーム ＋ 離散アキュムレータ</strong>：FP16 / FP32 乗算や重いガウス乱数器を使わず、$\{-1, 0, +1\}$ の単純な歩幅を離散アキュムレータ（カウンタ）へ積み上げるだけで、従来の Euler-Maruyama 法と同等の SDE 収束を保証する。</li><li><strong>非同期マルチタイル（Asynchronous Tiles）</strong>：チップ全体を 1 本の巨大クロックで縛らず、独立ローカルクロックのタイル群が非同期に平衡化を回す。依存関係のある処理段も同時に走らせる（Sequential Parallelism）。</li><li><strong>精度の制御ノブ ＝ 実行時間 ＆ 並列チップ数</strong>：答えは平衡軌跡の時間平均として得るため、精度を上げたければ長く回すか独立チップを並列に足せばよい。</li><li><strong>標準デジタル EDA で量産可能</strong>：アナログ特有のオフセット地獄や多ビット ADC ボトルネックを回避し、<code>CN101</code> 実機で VAE・Flow Matching（MNIST / マルチチップ CIFAR-10）・大規模線形代数・分子動力学の自由エネルギー推定を実証した（arXiv:2608.00754）。</li></ul><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「なるほど、これはデジタル VLSI 屋から見るとすごく賢い現実解だね。物理の「平衡化アルゴリズム」の旨味だけを抽出して、既存の標準セル設計フローと先端プロセスにそのまま乗せたわけだ。」</div></div><h3 class="chapter-h3">7.2 Extropic の方式：室温 CMOS 生熱雑音 TSU と多段デノイジング（DTM）</h3><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「じゃあ一方の <strong>Extropic</strong> はどう違うんだお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「Extropic は 2023 年当初、極低温の超電導回路を掲げて話題になったが、データセンターでの実用性から室温の標準 CMOS へピボットした。そして Normal と違い、こちらは <strong>トランジスタ自身から湧く生の物理熱雑音を直接サンプリングに使う</strong> 真正面のアプローチだ。」</div></div><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「ハードウェアのコアは <strong>TSU（Thermodynamic Sampling Unit）</strong>。試作チップ <code>X0</code>、開発プラットフォーム <code>XTR-0</code> を経て、数十万〜数百万セル規模の量産目標 <code>Z1</code> と JAX ライブラリ <code>THRML</code> を展開。」</div></div><ul class="md-list"><li><strong>サブスレッショルド CMOS 確率プリミティブ</strong>：普通のトランジスタを低電圧・微小電流領域で動かし、周囲の熱雑音で 0 / 1 に揺らぐ <code>p-bit</code>（さらに多値整数の <code>p-dit</code>、連続の <code>p-mode</code>）を構成。ゲート電圧のバイアスだけで出力確率分布を直接チューニングする。</li><li><strong>1-bit 出力 ＋ スパース格子ブロック更新</strong>：出力が最初からデジタル値なので多ビット高速 ADC が不要。第 5 章で見た 2 相／多相クロックのブロック・ギブス更新で、数十万セルを同時にサンプリングする。</li></ul><div class="dialogue dialogue-dekiruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　･∀･）</span><span class="dlg-name">できる夫</span></div><div class="dlg-bubble">「ちょっと待って。昔のエネルギーベースモデル（EBM）って、複雑な画像なんかを学習させようとするとエネルギー地形が険しくなりすぎて、サンプリングが全然混ざらない弱点があったよね？ ハードが速くても詰まないの？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「まさにその壁を破るために Extropic と MIT の研究チームが提案したのが、<strong>Denoising Thermodynamic Models（DTM / DTCA、arXiv:2510.23972）</strong> だ。」</div></div><div class="callout callout-tip"><div class="callout-badge">KEY IDEA / 多段デノイジング（DTM）とは？</div><p class="md-p"><strong>1 発の巨大 EBM を諦め、軽い EBM を拡散モデルのように多段連結する</strong><br>複雑なデータ分布を 1 個の EBM に丸ごと押し込むのではなく、扱いやすい軽量・スパースな EBM（TSU）を何段も直列に繋ぎ、完全なノイズから少しずつデータを復元（デノイジング）していく。現代の拡散モデルの強みと、TSU の超低電力サンプリングを融合させる HW / SW 協調設計だ。</p></div><h3 class="chapter-h3">7.3 Normal vs Extropic ＋ スピントロニクス（3 方式の総比較）</h3><div class="dialogue dialogue-nagato"><div class="dlg-avatar"><span class="dlg-kaomoji">川 ﾟ -ﾟ)</span><span class="dlg-name">長門有希</span></div><div class="dlg-bubble">「業界の主要 3 アプローチを回路・アルゴリズム・量産性の 6 軸で比較する。」</div></div><div class="table-wrap"><table><thead><tr><th>比較軸</th><th>Normal Computing（<code>CN101</code>）</th><th>Extropic（<code>X0</code> → <code>Z1</code> TSU）</th><th>東北大 × Purdue 等（<code>1T-1MTJ</code>）</th></tr></thead><tbody><tr><td><strong>ノイズ・確率の源</strong></td><td>デジタル確率ビットストリーム（LRW）</td><td>サブスレッショルド CMOS の生熱雑音</td><td>低障壁 MTJ（$E_B \approx 14 k_B T$）の磁化反転</td></tr><tr><td><strong>基本ハードウェア</strong></td><td>非同期デジタル CMOS タイル＋アキュムレータ</td><td>室温 CMOS <code>p-bit / p-dit / p-mode</code> 格子</td><td><code>1T-1MTJ</code>＋CMOS インバータのハイブリッド</td></tr><tr><td><strong>数理モデル</strong></td><td>連続 SDE の格子ランダムウォーク離散化</td><td>多段 EBM（DTM）＋ ブロック・ギブス</td><td>イジング・ボルツマンマシン／可逆論理</td></tr><tr><td><strong>ADC の必要性</strong></td><td><strong>不要</strong>（完全デジタル出力）</td><td><strong>不要</strong>（<code>p-bit</code> は 1-bit デジタル出力）</td><td><strong>不要</strong>（インバータ整形で 1-bit 出力）</td></tr><tr><td><strong>主なターゲット</strong></td><td>Flow Matching・VAE・線形代数・科学計算</td><td>拡散系生成 AI（DTM）・ハイパーグラフ推論</td><td>超小型エッジ最適化・因数分解・高速物理乱数</td></tr><tr><td><strong>最大の技術的勝負所</strong></td><td>デジタル化しても GPU 対比で圧倒的電力差を出せるか</td><td>CMOS 素子ばらつき管理と DTM エコシステム普及</td><td>TMR 比の限界・MTJ 障壁ばらつき・量産集積</td></tr></tbody></table></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「なるほど、並べて比べると一発でわかるお。Normal は「標準デジタル CMOS で確実にスケールさせる堅実路線」、Extropic は「CMOS の生熱雑音＋多段 DTM で極限効率を取りに行く挑戦路線」、そして東北大たちは「スピン素子そのものの物理で極小面積を狙う路線」なんだおな。」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「その通り。どの路線を選んでも、実シリコンへ落としたときに避けて通れない「4 つの地獄」がある。最終章の第 8 章で、回路屋の本音ベースでそこを点検して締めよう。」</div></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch06.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第6章：結局何が計算できる？（応用と限界）</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch08.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第8章：実シリコン実装の「4つの地獄」と対策</span></a></nav>
     </main>
   </div>
 
