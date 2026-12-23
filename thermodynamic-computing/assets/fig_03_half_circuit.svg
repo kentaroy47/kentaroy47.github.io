@@ -1,0 +1,97 @@
+<svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="880" height="360" fill="#ffffff"/>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+    .mu { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+  </style>
+  <!-- Top Left: 2-node schematic -->
+  <rect x="12" y="12" width="540" height="178" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="36" class="t" font-size="13.5" font-weight="800">対称 2ノード結合回路（等振幅・無相関ノイズ i_n1, i_n2 を注入）</text>
+
+  <line x1="82" y1="78" x2="220" y2="78" stroke="#0f172a" stroke-width="2"/>
+  <rect x="220" y="66" width="110" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="275" y="83" text-anchor="middle" class="m" font-size="12" font-weight="700" fill="#b45309">G_12</text>
+  <line x1="330" y1="78" x2="470" y2="78" stroke="#0f172a" stroke-width="2"/>
+
+  <circle cx="150" cy="78" r="4" fill="#2563eb"/>
+  <text x="150" y="61" text-anchor="middle" class="m" font-size="13" font-weight="700" fill="#1d4ed8">V₁</text>
+  <circle cx="400" cy="78" r="4" fill="#0d9488"/>
+  <text x="400" y="61" text-anchor="middle" class="m" font-size="13" font-weight="700" fill="#0f766e">V₂</text>
+
+  <line x1="82" y1="78" x2="82" y2="99" stroke="#0f172a" stroke-width="1.7"/>
+  <circle cx="82" cy="117" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="82" y1="127" x2="82" y2="107" stroke="#2563eb" stroke-width="1.8"/>
+  <polygon points="82,103 78,111 86,111" fill="#2563eb"/>
+  <text x="52" y="121" text-anchor="end" class="m" font-size="11.5" fill="#1d4ed8" font-weight="700">i_n1</text>
+  <line x1="82" y1="134" x2="82" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="140" y1="78" x2="140" y2="98" stroke="#0f172a" stroke-width="1.7"/>
+  <rect x="128" y="98" width="24" height="38" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+  <text x="140" y="121" text-anchor="middle" class="m" font-size="10.5" font-weight="700">G₀</text>
+  <line x1="140" y1="136" x2="140" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="190" y1="78" x2="190" y2="110" stroke="#0f172a" stroke-width="1.7"/>
+  <line x1="177" y1="110" x2="203" y2="110" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="177" y1="121" x2="203" y2="121" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="208" y="120" class="m" font-size="10.5" font-weight="700">C₀</text>
+  <line x1="190" y1="121" x2="190" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="66" y1="156" x2="206" y2="156" stroke="#0f172a" stroke-width="1.9"/>
+  <line x1="124" y1="162" x2="154" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="132" y1="168" x2="146" y2="168" stroke="#0f172a" stroke-width="1.4"/>
+
+  <line x1="362" y1="78" x2="362" y2="110" stroke="#0f172a" stroke-width="1.7"/>
+  <line x1="349" y1="110" x2="375" y2="110" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="349" y1="121" x2="375" y2="121" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="344" y="120" text-anchor="end" class="m" font-size="10.5" font-weight="700">C₀</text>
+  <line x1="362" y1="121" x2="362" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="412" y1="78" x2="412" y2="98" stroke="#0f172a" stroke-width="1.7"/>
+  <rect x="400" y="98" width="24" height="38" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+  <text x="412" y="121" text-anchor="middle" class="m" font-size="10.5" font-weight="700">G₀</text>
+  <line x1="412" y1="136" x2="412" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="470" y1="78" x2="470" y2="99" stroke="#0f172a" stroke-width="1.7"/>
+  <circle cx="470" cy="117" r="17" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="470" y1="127" x2="470" y2="107" stroke="#0d9488" stroke-width="1.8"/>
+  <polygon points="470,103 466,111 474,111" fill="#0d9488"/>
+  <text x="494" y="121" class="m" font-size="11.5" fill="#0f766e" font-weight="700">i_n2</text>
+  <line x1="470" y1="134" x2="470" y2="156" stroke="#0f172a" stroke-width="1.7"/>
+
+  <line x1="346" y1="156" x2="486" y2="156" stroke="#0f172a" stroke-width="1.9"/>
+  <line x1="397" y1="162" x2="427" y2="162" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="405" y1="168" x2="419" y2="168" stroke="#0f172a" stroke-width="1.4"/>
+
+  <!-- Top Right: Cross-coupling -->
+  <rect x="566" y="12" width="302" height="178" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="582" y="36" class="t" font-size="13" font-weight="800">負の相関を作る：全差動たすき掛け</text>
+  <text x="582" y="54" class="mu" font-size="11">正の抵抗でもクロスカップルで +G_12 を実現</text>
+  <circle cx="614" cy="86" r="4.5" fill="#2563eb"/><text x="586" y="90" class="m" font-size="11.5" fill="#1d4ed8" font-weight="700">V₁⁺</text>
+  <circle cx="614" cy="148" r="4.5" fill="#2563eb"/><text x="586" y="152" class="m" font-size="11.5" fill="#1d4ed8" font-weight="700">V₁⁻</text>
+  <circle cx="816" cy="86" r="4.5" fill="#0d9488"/><text x="826" y="90" class="m" font-size="11.5" fill="#0f766e" font-weight="700">V₂⁺</text>
+  <circle cx="816" cy="148" r="4.5" fill="#0d9488"/><text x="826" y="152" class="m" font-size="11.5" fill="#0f766e" font-weight="700">V₂⁻</text>
+  <line x1="618" y1="86" x2="812" y2="148" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="618" y1="148" x2="812" y2="86" stroke="#dc2626" stroke-width="2.2"/>
+  <rect x="692" y="106" width="48" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="716" y="121" text-anchor="middle" class="m" font-size="11" fill="#b91c1c" font-weight="700">+G_c</text>
+  <text x="717" y="176" text-anchor="middle" class="mu" font-size="11">※非優対角 SPD 行列には能動 g_m セルを使用</text>
+
+  <!-- Bottom Left: Common Mode -->
+  <rect x="12" y="204" width="420" height="144" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="28" y="228" class="t" font-size="13.5" font-weight="800" fill="#1d4ed8">① コモンモード半回路：V_c = (V₁ + V₂) / √2</text>
+  <text x="28" y="250" class="t" font-size="12">同相ゆらぎ → 中央の G₁₂ に電流ゼロ（開放扱い！）</text>
+  <rect x="28" y="264" width="388" height="70" rx="8" fill="#eff6ff"/>
+  <text x="44" y="286" class="m" font-size="12" font-weight="700">実効コンダクタンス： λ_c = G₀</text>
+  <text x="44" y="308" class="m" font-size="12" fill="#1d4ed8" font-weight="700">分散： &lt;V_c²&gt; = S₀ / (4 C₀ · G₀)</text>
+  <text x="44" y="326" class="mu" font-size="11">※大きいまま残る（V₁ と V₂ が一緒に揺れやすい）</text>
+
+  <!-- Bottom Right: Diff Mode -->
+  <rect x="448" y="204" width="420" height="144" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="464" y="228" class="t" font-size="13.5" font-weight="800" fill="#0f766e">② 差動モード半回路：V_d = (V₁ - V₂) / √2</text>
+  <text x="464" y="250" class="t" font-size="12">逆相ゆらぎ → G₁₂ の中央が仮想接地（2G₁₂ が並列に！）</text>
+  <rect x="464" y="264" width="388" height="70" rx="8" fill="#f0fdfa"/>
+  <text x="480" y="286" class="m" font-size="12" font-weight="700">実効コンダクタンス： λ_d = G₀ + 2 G₁₂</text>
+  <text x="480" y="308" class="m" font-size="12" fill="#0f766e" font-weight="700">分散： &lt;V_d²&gt; = S₀ / (4 C₀ · (G₀ + 2 G₁₂))</text>
+  <text x="480" y="326" class="mu" font-size="11">※強く抑え込まれる → 結果として V₁, V₂ に正の相関！</text>
+</svg>

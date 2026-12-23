@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章：なぜ今、熱力学計算なのか？ | やる夫で学ぶ Thermodynamic Computing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --yaruo-bg: #fffbeb;
+      --yaruo-border: #f59e0b;
+      --yaruo-badge: #b45309;
+      --yaranaio-bg: #eef2ff;
+      --yaranaio-border: #4f46e5;
+      --yaranaio-badge: #3730a3;
+      --inline-code-bg: #e2e8f0;
+      --inline-code-fg: #b91c1c;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --yaruo-bg: #292013;
+      --yaruo-border: #d97706;
+      --yaruo-badge: #fbbf24;
+      --yaranaio-bg: #171d36;
+      --yaranaio-border: #6366f1;
+      --yaranaio-badge: #a5b4fc;
+      --inline-code-bg: #1e293b;
+      --inline-code-fg: #fca5a5;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+      z-index: 1000; transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 500;
+      height: 54px; padding: 0 18px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-link {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text); min-width: 0;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.88; }
+    .brand {
+      font-weight: 800; font-size: 14.5px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .edition-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5.5px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    #menu-toggle { display: none; }
+
+    .layout {
+      max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px;
+      padding: 24px 24px 80px;
+    }
+    .sidebar {
+      position: sticky; top: 74px; max-height: calc(100vh - 94px);
+      overflow-y: auto; padding: 16px 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .sidebar-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
+    }
+    .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
+    .toc-link {
+      display: block; padding: 6px 10px; margin: 2px 0;
+      border-radius: 8px; text-decoration: none;
+      color: var(--text-muted); font-size: 12.6px; line-height: 1.4;
+      border-left: 3px solid transparent; transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+    .toc-link.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-left-color: var(--accent); font-weight: 700;
+    }
+
+    .content {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 34px 44px 52px;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .breadcrumb {
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 27px; line-height: 1.3; margin: 0 0 8px;
+      background: linear-gradient(120deg, #1d4ed8, #0f766e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .doc-title {
+      background: linear-gradient(120deg, #60a5fa, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
+    .chapter-h2 {
+      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
+    }
+    .all-page .chapter-h2 { margin-top: 44px; }
+    .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
+    .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    .md-p { margin: 12px 0; }
+    .md-list { margin: 10px 0 16px; padding-left: 24px; }
+    .md-list li { margin: 6px 0; }
+    code {
+      background: var(--inline-code-bg); color: var(--inline-code-fg);
+      padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Cover Cast & Chapter Cards */
+    .cast-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
+    .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
+    .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
+
+    .chap-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin: 16px 0 24px;
+    }
+    .chap-card {
+      display: block; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.16s ease;
+    }
+    .chap-card:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: var(--shadow); text-decoration: none;
+    }
+    .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+    .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Prev / Next Chapter Footer */
+    .pager {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .pager-card {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 13px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.15s;
+    }
+    .pager-card:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pager-next { text-align: right; }
+    .pager-home { align-items: center; padding: 13px 18px; font-weight: 700; font-size: 13px; }
+    .pager-dir { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; }
+    .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .pager-spacer { visibility: hidden; }
+
+    /* Speech Cards: Yaruo-thread style */
+    .dialogue {
+      margin: 12px 0; border-radius: 11px; padding: 11px 16px;
+      border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+    }
+    .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .dlg-kaomoji {
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 700; font-size: 13px; padding: 1px 7px;
+      border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dlg-name { font-size: 12.5px; font-weight: 800; }
+    .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
+    .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dlg-bubble { font-size: 15px; line-height: 1.72; }
+
+    .callout {
+      margin: 18px 0; padding: 14px 18px; border-radius: 10px;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .callout-tip { border-left-color: #0d9488; background: #f0fdfa; }
+    .callout-tip .callout-badge { color: #0f766e; }
+    [data-theme="dark"] .callout-tip { background: #042f2e; border-left-color: #2dd4bf; }
+    [data-theme="dark"] .callout-tip .callout-badge { color: #5eead4; }
+
+    .mermaid-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
+    }
+
+    .math-display {
+      overflow-x: auto; padding: 12px 16px; margin: 16px 0;
+      background: var(--surface-2); border-radius: 10px; text-align: center;
+    }
+    .katex { font-size: 1.04em; }
+
+    .fig-card {
+      margin: 22px 0; padding: 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .fig-img-wrap {
+      position: relative; cursor: zoom-in; background: #ffffff;
+      border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+      text-align: center; padding: 6px;
+    }
+    .fig-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; transition: transform 0.2s ease; }
+    .fig-img-wrap.narrow img { max-width: 660px; }
+    .fig-img-wrap:hover img { transform: scale(1.008); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .fig-img-wrap:hover .zoom-hint { opacity: 1; }
+    .fig-card figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .drill-details {
+      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); overflow: hidden;
+    }
+    .drill-details summary {
+      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
+      background: var(--accent-soft); color: var(--accent); user-select: none;
+    }
+    .drill-body { padding: 14px 20px 16px; background: var(--surface); }
+
+    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
+    .sim-box {
+      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .sim-title { font-weight: 800; font-size: 14.5px; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+    .mode-btn {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
+    .sim-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .ctrl-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .sim-sample-count { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+    .sim-canvases { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .canvas-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .canvas-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    canvas.sim-canvas { width: 100%; height: 230px; display: block; border-radius: 6px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-top: 12px; }
+    .mat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .mat-card-title { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .mat-table { width: 100%; border: none; margin: 0; }
+    .mat-table td { border: none; padding: 2px 4px; text-align: right; font-weight: 700; }
+    .mat-table td.lbl { text-align: left; color: var(--text-muted); font-weight: 400; }
+    .mat-theory { color: var(--accent); }
+    .mat-good { color: #0d9488; }
+    [data-theme="dark"] .mat-good { color: #2dd4bf; }
+
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(2, 6, 23, 0.92); padding: 28px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
+    #lightbox-cap { color: #e2e8f0; font-size: 13.5px; max-width: 980px; text-align: center; line-height: 1.6; }
+    #lightbox-cap a { color: #93c5fd; }
+    #lightbox-cap code { background: #1e293b; color: #fca5a5; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+      .content { padding: 22px 16px 40px; }
+      #menu-toggle { display: inline-flex; }
+      .sidebar {
+        display: none; position: fixed; top: 54px; left: 0; right: 0;
+        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
+      }
+      .sidebar.open { display: block; }
+      .edition-pill, .hide-sm { display: none !important; }
+      .dialogue { padding: 11px 13px; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-next { text-align: left; }
+      .sim-canvases { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body class="">
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="btn">☰ 目次</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+      </a>
+      <span class="edition-pill">CIRCUIT EDITION</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn hide-sm" href="ch04.html#simulator">⚡ 実験室</a>
+      <a class="btn hide-sm" href="all.html">📄 全章表示</a>
+      <button id="theme-toggle" class="btn" title="ダーク／ライト切替">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="目次">
+      <div class="sidebar-title">Chapters / 章別目次</div>
+<a class="toc-link" href="index.html">🏠 表紙・全体ロードマップ</a>
+<a class="toc-link" href="ch01.html">第1章：回路の熱雑音と kT/C 雑音の基礎</a>
+<a class="toc-link active" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
+<a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
+<a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
+<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<hr class="sidebar-sep">
+<a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
+<a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
+    </nav>
+    <main class="content">
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 2 章</span></div><h2 id="ch02" class="chapter-h2">第2章：なぜ今、熱力学コンピューティングなのか？</h2><p class="chapter-tagline">── 熱に逆らうデジタルの罰金と、確率的 AI におけるマッチポンプの解消 ──</p><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「第1章で <code>k_B T / C</code> の正体を見たところで、現代のデジタル CMOS がなぜあんなに電力を食うか考えてみよう。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「クロックごとに容量 $C$ を充放電して $P = \alpha C V_{DD}^2 f$ で熱を捨ててるからだお。なんで $V_{DD}$ を数 <code>mV</code> まで下げられないかって言うと……」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「さっき計算した通り微小ノードじゃ熱雑音が <code>mV</code> オーダーで暴れてるから、下げすぎると 0 と 1 が勝手にひっくり返るからだお！」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「そう。だからデジタル回路はエネルギー障壁を熱エネルギー（室温で $k_B T \approx 26\text{ meV}$、ランドアワー限界 $k_B T \ln 2 \approx 2.9 \times 10^{-21}\text{ J}$）の数万〜数百万倍に高くして、<strong>「熱ゆらぎに逆らう罰金」</strong>を毎クロック払っている。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「でもそれってコンピュータなら当たり前じゃないかお？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「決定論の事務計算ならな。ところが今データセンターの電力を食い潰している <strong>生成 AI（拡散モデル、エネルギーベースモデル、ベイズ推論）や組み合わせ最適化</strong> のど真ん中にあるのは、<strong>「確率分布からサンプリングする計算」</strong>なんだ。」</div></div><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（ ゜Д゜）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「あ……！！ デジタル GPU って、わざわざ大電力を払って熱雑音を完全に潰したくせに、その上で<strong>「膨大な演算をして擬似乱数（PRNG）を作り直して」</strong>確率的 AI を回してるのかお！？」</div></div><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「まさにマッチポンプだ。だったら発想を逆転して、<strong>自然の熱雑音（または制御した実効温度 $T_{\text{eff}}$）で勝手にボルツマン分布へ落ち着く物理回路そのものを確率サンプラにしよう</strong>、というのが熱力学コンピューティングだ。」</div></div><div class="table-wrap"><table><thead><tr><th>比較項目</th><th>デジタル（CPU / GPU）</th><th>量子コンピュータ</th><th>熱力学コンピュータ</th></tr></thead><tbody><tr><td><strong>基本単位</strong></td><td>Bit（0 または 1 に固定）</td><td>Qubit（複素振幅の重ね合わせ）</td><td>連続ノード電圧 / <code>p-bit</code>（確率的に揺らぐ 1-bit）</td></tr><tr><td><strong>熱雑音の扱い</strong></td><td><strong>最大の敵</strong>（高 $V_{DD}$ で封じ込める）</td><td><strong>致命的な敵</strong>（デコヒーレンス）</td><td><strong>計算エンジンそのもの</strong>（並列エントロピー源）</td></tr><tr><td><strong>動作温度・製造</strong></td><td>室温 / 標準 CMOS</td><td>極低温（数 <code>mK</code>）が主流</td><td><strong>室温 / 標準 CMOS プロセスで製造可能</strong></td></tr><tr><td><strong>得意分野</strong></td><td>汎用・高精度な決定論計算</td><td>量子化学・特定アルゴリズム</td><td><strong>生成 AI・確率推論・サンプリング・最適化</strong></td></tr></tbody></table></div><div class="callout callout-tip"><div class="callout-badge">POINT</div><p class="md-p">量子コンピュータのような極低温冷凍機（数 <code>mK</code>）が不要で、<strong>室温・既存 CMOS ファウンドリで作れる</strong>点が、産業界（Extropic や Normal Computing 等）から急速に注目を集める最大の理由だ。</p></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch01.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第1章：回路の熱雑音と kT/C 雑音の基礎</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch03.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a></nav>
+    </main>
+  </div>
+
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-cap"></div>
+  </div>
+  <script>
+    const root = document.documentElement;
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('thermo-theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('thermo-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile TOC toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Reading progress (& ScrollSpy on all.html)
+    const bar = document.getElementById('progress-bar');
+    const isAllPage = document.body.classList.contains('all-page');
+    const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
+    const tocLinks = isAllPage ? Array.from(document.querySelectorAll('.toc-link[href^="#"]')) : [];
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0) + '%';
+      if (isAllPage && headings.length) {
+        let cur = headings[0]?.id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 110) cur = h.id;
+        }
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      }
+    }, { passive: true });
+
+    // KaTeX auto-render (safe across DOMContentLoaded & load)
+    (function () {
+      let rendered = false;
+      function tryRenderMath() {
+        if (rendered || typeof renderMathInElement !== 'function') return;
+        rendered = true;
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      window.addEventListener('DOMContentLoaded', tryRenderMath);
+      window.addEventListener('load', tryRenderMath);
+    })();
+
+    // Lightbox (copies KaTeX-rendered figcaption HTML)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-cap');
+    document.querySelectorAll('.fig-img-wrap').forEach(wrap => {
+      wrap.addEventListener('click', () => {
+        lbImg.src = wrap.dataset.zoomSrc;
+        const figcap = wrap.closest('figure')?.querySelector('figcaption');
+        lbCap.innerHTML = figcap ? figcap.innerHTML : '';
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', e => { if (e.target.tagName !== 'A') lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg viewBox="0 0 880 335" xmlns="http://www.w3.org/2000/svg">
+  <rect width="880" height="335" fill="#ffffff"/>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+  </style>
+  <!-- Left Card -->
+  <rect x="12" y="12" width="420" height="311" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="38" class="t" font-size="14" font-weight="800">パターンA：抵抗自身の熱雑音のみ（受動熱平衡）</text>
+  <text x="28" y="58" class="m" font-size="12" fill="#1d4ed8" font-weight="700">S_I = 4 k_B T G （G に比例してノイズも増える）</text>
+
+  <line x1="60" y1="228" x2="404" y2="228" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="60" y1="228" x2="60" y2="82" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="382" y="246" class="m" font-size="11">f</text>
+  <text x="20" y="96" class="m" font-size="11">S_V(f)</text>
+
+  <rect x="60" y="118" width="112" height="110" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="68" y="110" class="m" font-size="11" fill="#1d4ed8" font-weight="700">G のとき：高さ H × 幅 W</text>
+
+  <rect x="60" y="173" width="224" height="55" fill="rgba(13,148,136,0.18)" stroke="#0d9488" stroke-width="2.2"/>
+  <text x="180" y="165" class="m" font-size="11" fill="#0f766e" font-weight="700">2G にすると：高さ 1/2 × 幅 2倍</text>
+
+  <line x1="172" y1="224" x2="172" y2="234" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="158" y="248" class="m" font-size="10.5" fill="#1d4ed8">W</text>
+  <line x1="284" y1="224" x2="284" y2="234" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="274" y="248" class="m" font-size="10.5" fill="#0f766e">2W</text>
+
+  <rect x="28" y="262" width="388" height="46" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2"/>
+  <text x="222" y="281" text-anchor="middle" class="t" font-size="12" font-weight="700">面積（分散）は完全に一定！ G が約分されて消える</text>
+  <text x="222" y="299" text-anchor="middle" class="m" font-size="12" fill="#0f766e" font-weight="700">&lt;V²&gt; = (4 k_B T G) / (4 G C_0) = k_B T / C_0</text>
+
+  <!-- Right Card -->
+  <rect x="448" y="12" width="420" height="311" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="464" y="38" class="t" font-size="14" font-weight="800">パターンB：外部から固定ノイズ源 S_0 を注入</text>
+  <text x="464" y="58" class="m" font-size="12" fill="#b45309" font-weight="700">S_I = S_0 = const. （G と独立に固定！）</text>
+
+  <line x1="496" y1="228" x2="840" y2="228" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="496" y1="228" x2="496" y2="82" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="818" y="246" class="m" font-size="11">f</text>
+  <text x="456" y="96" class="m" font-size="11">S_V(f)</text>
+
+  <rect x="496" y="108" width="112" height="120" fill="rgba(37,99,235,0.16)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="504" y="100" class="m" font-size="11" fill="#1d4ed8" font-weight="700">G のとき：高さ H × 幅 W</text>
+
+  <rect x="496" y="198" width="224" height="30" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="2.2"/>
+  <text x="616" y="188" class="m" font-size="11" fill="#b45309" font-weight="700">2G にすると：高さ 1/4 × 幅 2倍</text>
+
+  <line x1="608" y1="224" x2="608" y2="234" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="594" y="248" class="m" font-size="10.5" fill="#1d4ed8">W</text>
+  <line x1="720" y1="224" x2="720" y2="234" stroke="#d97706" stroke-width="1.5"/>
+  <text x="710" y="248" class="m" font-size="10.5" fill="#b45309">2W</text>
+
+  <rect x="464" y="262" width="388" height="46" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="658" y="281" text-anchor="middle" class="t" font-size="12" font-weight="700">面積（分散）がちょうど 1/2 になる！ 1/G が生き残る</text>
+  <text x="658" y="299" text-anchor="middle" class="m" font-size="12" fill="#b45309" font-weight="700">&lt;V²&gt; = S_0 / (4 G C_0)  ∝  G⁻¹</text>
+</svg>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📊 確認ドリル・参考文献・レビュー履歴 | やる夫で学ぶ Thermodynamic Computing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --yaruo-bg: #fffbeb;
+      --yaruo-border: #f59e0b;
+      --yaruo-badge: #b45309;
+      --yaranaio-bg: #eef2ff;
+      --yaranaio-border: #4f46e5;
+      --yaranaio-badge: #3730a3;
+      --inline-code-bg: #e2e8f0;
+      --inline-code-fg: #b91c1c;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --yaruo-bg: #292013;
+      --yaruo-border: #d97706;
+      --yaruo-badge: #fbbf24;
+      --yaranaio-bg: #171d36;
+      --yaranaio-border: #6366f1;
+      --yaranaio-badge: #a5b4fc;
+      --inline-code-bg: #1e293b;
+      --inline-code-fg: #fca5a5;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+      z-index: 1000; transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 500;
+      height: 54px; padding: 0 18px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-link {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text); min-width: 0;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.88; }
+    .brand {
+      font-weight: 800; font-size: 14.5px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .edition-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5.5px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    #menu-toggle { display: none; }
+
+    .layout {
+      max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px;
+      padding: 24px 24px 80px;
+    }
+    .sidebar {
+      position: sticky; top: 74px; max-height: calc(100vh - 94px);
+      overflow-y: auto; padding: 16px 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .sidebar-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
+    }
+    .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
+    .toc-link {
+      display: block; padding: 6px 10px; margin: 2px 0;
+      border-radius: 8px; text-decoration: none;
+      color: var(--text-muted); font-size: 12.6px; line-height: 1.4;
+      border-left: 3px solid transparent; transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+    .toc-link.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-left-color: var(--accent); font-weight: 700;
+    }
+
+    .content {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 34px 44px 52px;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .breadcrumb {
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 27px; line-height: 1.3; margin: 0 0 8px;
+      background: linear-gradient(120deg, #1d4ed8, #0f766e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .doc-title {
+      background: linear-gradient(120deg, #60a5fa, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
+    .chapter-h2 {
+      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
+    }
+    .all-page .chapter-h2 { margin-top: 44px; }
+    .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
+    .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    .md-p { margin: 12px 0; }
+    .md-list { margin: 10px 0 16px; padding-left: 24px; }
+    .md-list li { margin: 6px 0; }
+    code {
+      background: var(--inline-code-bg); color: var(--inline-code-fg);
+      padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Cover Cast & Chapter Cards */
+    .cast-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
+    .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
+    .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
+
+    .chap-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin: 16px 0 24px;
+    }
+    .chap-card {
+      display: block; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.16s ease;
+    }
+    .chap-card:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: var(--shadow); text-decoration: none;
+    }
+    .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+    .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Prev / Next Chapter Footer */
+    .pager {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .pager-card {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 13px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.15s;
+    }
+    .pager-card:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pager-next { text-align: right; }
+    .pager-home { align-items: center; padding: 13px 18px; font-weight: 700; font-size: 13px; }
+    .pager-dir { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; }
+    .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .pager-spacer { visibility: hidden; }
+
+    /* Speech Cards: Yaruo-thread style */
+    .dialogue {
+      margin: 12px 0; border-radius: 11px; padding: 11px 16px;
+      border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+    }
+    .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .dlg-kaomoji {
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 700; font-size: 13px; padding: 1px 7px;
+      border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dlg-name { font-size: 12.5px; font-weight: 800; }
+    .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
+    .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dlg-bubble { font-size: 15px; line-height: 1.72; }
+
+    .callout {
+      margin: 18px 0; padding: 14px 18px; border-radius: 10px;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .callout-tip { border-left-color: #0d9488; background: #f0fdfa; }
+    .callout-tip .callout-badge { color: #0f766e; }
+    [data-theme="dark"] .callout-tip { background: #042f2e; border-left-color: #2dd4bf; }
+    [data-theme="dark"] .callout-tip .callout-badge { color: #5eead4; }
+
+    .mermaid-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
+    }
+
+    .math-display {
+      overflow-x: auto; padding: 12px 16px; margin: 16px 0;
+      background: var(--surface-2); border-radius: 10px; text-align: center;
+    }
+    .katex { font-size: 1.04em; }
+
+    .fig-card {
+      margin: 22px 0; padding: 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .fig-img-wrap {
+      position: relative; cursor: zoom-in; background: #ffffff;
+      border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+      text-align: center; padding: 6px;
+    }
+    .fig-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; transition: transform 0.2s ease; }
+    .fig-img-wrap.narrow img { max-width: 660px; }
+    .fig-img-wrap:hover img { transform: scale(1.008); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .fig-img-wrap:hover .zoom-hint { opacity: 1; }
+    .fig-card figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .drill-details {
+      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); overflow: hidden;
+    }
+    .drill-details summary {
+      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
+      background: var(--accent-soft); color: var(--accent); user-select: none;
+    }
+    .drill-body { padding: 14px 20px 16px; background: var(--surface); }
+
+    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
+    .sim-box {
+      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .sim-title { font-weight: 800; font-size: 14.5px; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+    .mode-btn {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
+    .sim-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .ctrl-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .sim-sample-count { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+    .sim-canvases { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .canvas-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .canvas-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    canvas.sim-canvas { width: 100%; height: 230px; display: block; border-radius: 6px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-top: 12px; }
+    .mat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .mat-card-title { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .mat-table { width: 100%; border: none; margin: 0; }
+    .mat-table td { border: none; padding: 2px 4px; text-align: right; font-weight: 700; }
+    .mat-table td.lbl { text-align: left; color: var(--text-muted); font-weight: 400; }
+    .mat-theory { color: var(--accent); }
+    .mat-good { color: #0d9488; }
+    [data-theme="dark"] .mat-good { color: #2dd4bf; }
+
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(2, 6, 23, 0.92); padding: 28px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
+    #lightbox-cap { color: #e2e8f0; font-size: 13.5px; max-width: 980px; text-align: center; line-height: 1.6; }
+    #lightbox-cap a { color: #93c5fd; }
+    #lightbox-cap code { background: #1e293b; color: #fca5a5; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+      .content { padding: 22px 16px 40px; }
+      #menu-toggle { display: inline-flex; }
+      .sidebar {
+        display: none; position: fixed; top: 54px; left: 0; right: 0;
+        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
+      }
+      .sidebar.open { display: block; }
+      .edition-pill, .hide-sm { display: none !important; }
+      .dialogue { padding: 11px 13px; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-next { text-align: left; }
+      .sim-canvases { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body class="">
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="btn">☰ 目次</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+      </a>
+      <span class="edition-pill">CIRCUIT EDITION</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn hide-sm" href="ch04.html#simulator">⚡ 実験室</a>
+      <a class="btn hide-sm" href="all.html">📄 全章表示</a>
+      <button id="theme-toggle" class="btn" title="ダーク／ライト切替">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="目次">
+      <div class="sidebar-title">Chapters / 章別目次</div>
+<a class="toc-link" href="index.html">🏠 表紙・全体ロードマップ</a>
+<a class="toc-link" href="ch01.html">第1章：回路の熱雑音と kT/C 雑音の基礎</a>
+<a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
+<a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
+<a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
+<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link active" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<hr class="sidebar-sep">
+<a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
+<a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
+    </nav>
+    <main class="content">
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>付録・演習</span></div><h2 id="appendix" class="chapter-h2">付録：確認ドリル・参考文献・Carbon レビュー履歴</h2><p class="chapter-tagline">── 手を動かして定着させる実戦クイズ、一次論文クレジット、技術レビュー記録 ──</p><h3 class="chapter-h3">A.1 回路設計者のための確認ドリル（全 4 問）</h3><details class="drill-details"><summary>Q1. 室温 300 K で 10 kΩ の抵抗と 1 pF のキャパシタを直列接続した RC 回路がある。抵抗を 100 Ω（1/100）に交換すると、出力の全雑音電圧 V_rms は何倍になるか？</summary><div class="drill-body"><p class="md-p"><strong>答え：1 倍（変わらない。$64.4\,\mu\text{V}_{\text{rms}}$ のまま）。</strong></p><p class="md-p">雑音密度 $4k_B T R$ は $1/100$ になるが、カットオフ周波数 $f_c = 1/(2\pi RC)$ と雑音等価帯域幅 $\Delta f_{\text{eq}} = 1/(4RC)$ が $100$ 倍に広がるため、積分値 $\langle V^2 \rangle = k_B T / C$ は不変となる（等分配則 $\langle \frac{1}{2}CV^2 \rangle = \frac{1}{2}k_B T$ からも明らか）。</p></div></details><details class="drill-details"><summary>Q2. 対称 2 ノード回路（接地 G_0 = 1 mS、結合 G_12 = 2 mS、固定ノイズ電流源 S_0 注入）で、ノード1とノード2の相関係数 ρ はいくつか？</summary><div class="drill-body"><p class="md-p"><strong>答え：$\rho = +G_{12} / (G_0 + G_{12}) = 2 / 3 \approx +0.667$。</strong></p><p class="md-p">半回路法より $\lambda_c = G_0 = 1\text{ mS},\; \lambda_d = G_0 + 2G_{12} = 5\text{ mS}$。よって $\langle V_1^2 \rangle \propto \frac{1}{2}(1 + 0.2) = 0.6$、$\langle V_1 V_2 \rangle \propto \frac{1}{2}(1 - 0.2) = 0.4$。相関係数 $\rho = 0.4 / 0.6 = +2/3$。一方、受動抵抗の熱雑音のみ（パターンA）なら $\rho = 0$ である。</p></div></details><details class="drill-details"><summary>Q3. p-bit の出力 s_i ∈ {-1, +1} の期待値が tanh(I_i / T_eff) のとき、状態 s_i = +1 をとる確率（デューティ比）はどんな式か？ また、全 p-bit を同一クロックで同時更新してはいけない理由は？</summary><div class="drill-body"><p class="md-p"><strong>答え：確率はシグモイド関数 $P(s_i = +1) = \dfrac{1 + \tanh(I_i/T_{\text{eff}})}{2} = \dfrac{1}{1 + \exp(-2I_i/T_{\text{eff}})}$。</strong></p><p class="md-p">同一クロックで隣接 p-bit を同時更新すると、互いに 1 ステップ前の古い状態を参照して $(+1,-1) \leftrightarrow (-1,+1)$ のようなピンポン発振を起こし詳細釣り合いが破綻するため、グラフ彩色による多相ブロック・ギブス更新（または $\tau_{\text{syn}} \ll \tau_{\text{pbit}}$ の非同期更新）が必要になる。</p></div></details><details class="drill-details"><summary>Q4. 線形熱力学回路で行列サイズ N に対して O(N³) のコレスキー分解が不要になる代わりに、物理回路側で厳しくなる 2 つの指標は何か？</summary><div class="drill-body"><p class="md-p"><strong>答え：① 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ による最遅緩和時間 $\tau_{\max} = C_0/\lambda_{\min}$ の増大と、② ダイナミックレンジ（最遅モードの大振幅によるヘッドルーム飽和、および最速モードを覆うノイズ源広帯域化 $f_{\text{noise}} \gg \lambda_{\max}/(2\pi C_0)$）。</strong></p></div></details><h3 class="chapter-h3">A.2 参考文献・引用図版クレジット</h3><ol class="md-list"><li><strong>D. Melanson et al.</strong> (Normal Computing), "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025). DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>（図 3-3, 4-1, 4-2 を <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> に基づき無改変引用）</li><li><strong>M. Aifer et al.</strong>, "Thermodynamic linear algebra," <em>npj Unconventional Computing</em> <strong>1</strong>, 13 (2024). DOI: <a href="https://doi.org/10.1038/s44335-024-00014-0" target="_blank" rel="noopener">10.1038/s44335-024-00014-0</a></li><li><strong>J. Daniel et al.</strong>, "Experimental demonstration of an on-chip p-bit core based on stochastic magnetic tunnel junctions and 2D MoS<sub>2</sub> transistors," <em>Nature Communications</em> <strong>15</strong>, 4098 (2024). DOI: <a href="https://doi.org/10.1038/s41467-024-48152-0" target="_blank" rel="noopener">10.1038/s41467-024-48152-0</a>（図 5-1 を <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> に基づき無改変引用）</li><li><strong>K. Y. Camsari, R. Faria, B. M. Sutton &amp; S. Datta</strong>, "Stochastic p-Bits for Invertible Logic," <em>Physical Review X</em> <strong>7</strong>, 031014 (2017). DOI: <a href="https://doi.org/10.1103/PhysRevX.7.031014" target="_blank" rel="noopener">10.1103/PhysRevX.7.031014</a></li><li><strong>W. A. Borders, A. Z. Pervaiz, S. Fukami, K. Y. Camsari, H. Ohno &amp; S. Datta</strong>, "Integer factorization using stochastic magnetic tunnel junctions," <em>Nature</em> <strong>573</strong>, 390–393 (2019). DOI: <a href="https://doi.org/10.1038/s41586-019-1557-9" target="_blank" rel="noopener">10.1038/s41586-019-1557-9</a></li></ol><h3 class="chapter-h3">A.3 Gemini Carbon 技術レビューによる検証・修正履歴</h3><div class="callout"><div class="callout-badge">CARBON REVIEW NOTES</div><ul class="md-list"><li><strong>数式・物理の厳密化</strong>：p-bit の確率（デューティ比）を $\sigma(2I_i/T_{\text{eff}})$、期待値を $\tanh(I_i/T_{\text{eff}})$ として厳密に区別し、イジング変数 $s_i \in \{-1, +1\}$、対称結合 $J_{ij}=J_{ji}$、入力場 $I_i = \sum_{j\neq i}J_{ij}s_j + h_i$ を統一。標本共分散も $\Delta\mathbf{V}=\mathbf{V}-\langle\mathbf{V}\rangle$ で正確に定義。</li><li><strong>回路設計者の盲点補強</strong>：正の抵抗のみでの非対角負値・優対角制約に対する全差動たすき掛け／トランス極性切替／能動 $g_m$ セル、ノイズ帯域 $f_{\text{noise}}$ と条件数 $\kappa(\mathbf{G})$ のトレードオフ、p-bit 同時更新のピンポン発振を防ぐ 2 相ブロック・ギブス更新を追加。</li><li><strong>最新動向の正確化</strong>：Normal Computing の初期アナログ SPU と非同期デジタル CMOS 版 <code>CN101</code> ASIC の区別、Extropic の超電導からのピボットと <code>X0 / XTR-0 / Z1 / THRML</code> の段階区別、東北大（大野・深見）と Datta・Camsari らの先駆業績を反映。</li></ul></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch07.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第7章：実シリコン実装の「4つの地獄」と対策</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><div class="pager-spacer"></div></nav>
+    </main>
+  </div>
+
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-cap"></div>
+  </div>
+  <script>
+    const root = document.documentElement;
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('thermo-theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('thermo-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile TOC toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Reading progress (& ScrollSpy on all.html)
+    const bar = document.getElementById('progress-bar');
+    const isAllPage = document.body.classList.contains('all-page');
+    const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
+    const tocLinks = isAllPage ? Array.from(document.querySelectorAll('.toc-link[href^="#"]')) : [];
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0) + '%';
+      if (isAllPage && headings.length) {
+        let cur = headings[0]?.id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 110) cur = h.id;
+        }
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      }
+    }, { passive: true });
+
+    // KaTeX auto-render (safe across DOMContentLoaded & load)
+    (function () {
+      let rendered = false;
+      function tryRenderMath() {
+        if (rendered || typeof renderMathInElement !== 'function') return;
+        rendered = true;
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      window.addEventListener('DOMContentLoaded', tryRenderMath);
+      window.addEventListener('load', tryRenderMath);
+    })();
+
+    // Lightbox (copies KaTeX-rendered figcaption HTML)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-cap');
+    document.querySelectorAll('.fig-img-wrap').forEach(wrap => {
+      wrap.addEventListener('click', () => {
+        lbImg.src = wrap.dataset.zoomSrc;
+        const figcap = wrap.closest('figure')?.querySelector('figcaption');
+        lbCap.innerHTML = figcap ? figcap.innerHTML : '';
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', e => { if (e.target.tagName !== 'A') lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  </script>
+</body>
+</html>

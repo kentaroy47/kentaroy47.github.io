@@ -1,0 +1,93 @@
+<svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg">
+  <rect width="880" height="340" fill="#ffffff"/>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+    .mu { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+  </style>
+  <!-- Left Card -->
+  <rect x="12" y="12" width="424" height="316" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="38" class="t" font-size="13.5" font-weight="800">p-bit のブロック構成（CMOS 型 / 1T-1MTJ 型）</text>
+
+  <rect x="28" y="56" width="114" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="85" y="80" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#1d4ed8">シナプス加算</text>
+  <text x="85" y="100" text-anchor="middle" class="m" font-size="11">I_i = Σ J_ij s_j + h_i</text>
+
+  <line x1="142" y1="86" x2="174" y2="86" stroke="#0f172a" stroke-width="1.8"/>
+  <polygon points="178,86 170,82 170,90" fill="#0f172a"/>
+
+  <rect x="178" y="52" width="146" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="251" y="75" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#b45309">熱雑音 ＋ 非線形比較</text>
+  <text x="251" y="94" text-anchor="middle" class="t" font-size="10.5">CMOS: メタステーブルラッチ</text>
+  <text x="251" y="109" text-anchor="middle" class="t" font-size="10.5">MTJ: 1T-1MTJ 分圧 ＋ Inv</text>
+
+  <line x1="324" y1="86" x2="352" y2="86" stroke="#0f172a" stroke-width="1.8"/>
+  <polygon points="356,86 348,82 348,90" fill="#0f172a"/>
+
+  <rect x="356" y="60" width="66" height="52" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="389" y="83" text-anchor="middle" class="m" font-size="12.5" font-weight="800" fill="#0f766e">s_i</text>
+  <text x="389" y="100" text-anchor="middle" class="m" font-size="10">{-1, +1}</text>
+
+  <!-- Sigmoid plot -->
+  <line x1="60" y1="268" x2="404" y2="268" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="232" y1="280" x2="232" y2="148" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="60" y1="162" x2="404" y2="162" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="60" y1="215" x2="404" y2="215" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="52" y="166" text-anchor="end" class="m" font-size="10.5">1.0</text>
+  <text x="52" y="219" text-anchor="end" class="m" font-size="10.5">0.5</text>
+  <text x="52" y="272" text-anchor="end" class="m" font-size="10.5">0.0</text>
+  <text x="404" y="286" text-anchor="end" class="m" font-size="11">入力場 I_i</text>
+  <text x="232" y="142" text-anchor="middle" class="t" font-size="11.5" font-weight="700">P(s_i = +1) = σ(2 I_i / T_eff)（デューティ比）</text>
+
+  <path d="M 68 265 C 150 264, 194 256, 232 215 C 270 174, 314 166, 396 164" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+  <circle cx="232" cy="215" r="4.8" fill="#d97706"/>
+  <text x="244" y="231" class="t" font-size="11" fill="#b45309" font-weight="700">I_i = 0 で 50%（コイントス）</text>
+  <text x="224" y="309" text-anchor="middle" class="mu" font-size="11">※出力が最初から 1-bit デジタルなので、多ビット高速 ADC が不要！</text>
+
+  <!-- Right Card -->
+  <rect x="450" y="12" width="418" height="316" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="466" y="38" class="t" font-size="13.5" font-weight="800">同時更新の罠を防ぐ：2相クロック・ブロックギブス</text>
+  <text x="466" y="58" class="mu" font-size="11.5">隣接ノード同士が同じクロックで同時更新するとピンポン発振する</text>
+
+  <g stroke="#94a3b8" stroke-width="1.7">
+    <line x1="512" y1="94" x2="662" y2="94"/>
+    <line x1="512" y1="144" x2="662" y2="144"/>
+    <line x1="512" y1="194" x2="662" y2="194"/>
+    <line x1="512" y1="244" x2="662" y2="244"/>
+    <line x1="512" y1="94" x2="512" y2="244"/>
+    <line x1="562" y1="94" x2="562" y2="244"/>
+    <line x1="612" y1="94" x2="612" y2="244"/>
+    <line x1="662" y1="94" x2="662" y2="244"/>
+  </g>
+  <circle cx="512" cy="94" r="14" fill="#dc2626"/><text x="512" y="98" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="562" cy="94" r="14" fill="#2563eb"/><text x="562" y="98" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="612" cy="94" r="14" fill="#dc2626"/><text x="612" y="98" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="662" cy="94" r="14" fill="#2563eb"/><text x="662" y="98" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+
+  <circle cx="512" cy="144" r="14" fill="#2563eb"/><text x="512" y="148" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="562" cy="144" r="14" fill="#dc2626"/><text x="562" y="148" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="612" cy="144" r="14" fill="#2563eb"/><text x="612" y="148" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="662" cy="144" r="14" fill="#dc2626"/><text x="662" y="148" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+
+  <circle cx="512" cy="194" r="14" fill="#dc2626"/><text x="512" y="198" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="562" cy="194" r="14" fill="#2563eb"/><text x="562" y="198" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="612" cy="194" r="14" fill="#dc2626"/><text x="612" y="198" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="662" cy="194" r="14" fill="#2563eb"/><text x="662" y="198" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+
+  <circle cx="512" cy="244" r="14" fill="#2563eb"/><text x="512" y="248" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="562" cy="244" r="14" fill="#dc2626"/><text x="562" y="248" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+  <circle cx="612" cy="244" r="14" fill="#2563eb"/><text x="612" y="248" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ2</text>
+  <circle cx="662" cy="244" r="14" fill="#dc2626"/><text x="662" y="248" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">φ1</text>
+
+  <text x="702" y="100" class="m" font-size="11.5" fill="#dc2626" font-weight="700">CLK φ1</text>
+  <polyline points="702,130 720,130 720,110 762,110 762,130 804,130 804,110 846,110" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="702" y="168" class="m" font-size="11.5" fill="#2563eb" font-weight="700">CLK φ2</text>
+  <polyline points="702,198 762,198 762,178 804,178 804,198 846,198" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+
+  <rect x="700" y="214" width="152" height="46" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="776" y="233" text-anchor="middle" class="t" font-size="11" font-weight="700">同色は互いに非隣接</text>
+  <text x="776" y="250" text-anchor="middle" class="t" font-size="11">→ 一斉並列更新 OK！</text>
+
+  <text x="659" y="292" text-anchor="middle" class="mu" font-size="11">非同期連続系なら τ_syn ≪ τ_pbit、同期CMOSなら</text>
+  <text x="659" y="310" text-anchor="middle" class="mu" font-size="11">グラフ彩色＋多相クロックで詳細釣り合いを厳密に保持</text>
+</svg>

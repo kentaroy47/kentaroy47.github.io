@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4章：実機 SPU 回路図とライブ実験室 | やる夫で学ぶ Thermodynamic Computing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --yaruo-bg: #fffbeb;
+      --yaruo-border: #f59e0b;
+      --yaruo-badge: #b45309;
+      --yaranaio-bg: #eef2ff;
+      --yaranaio-border: #4f46e5;
+      --yaranaio-badge: #3730a3;
+      --inline-code-bg: #e2e8f0;
+      --inline-code-fg: #b91c1c;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --yaruo-bg: #292013;
+      --yaruo-border: #d97706;
+      --yaruo-badge: #fbbf24;
+      --yaranaio-bg: #171d36;
+      --yaranaio-border: #6366f1;
+      --yaranaio-badge: #a5b4fc;
+      --inline-code-bg: #1e293b;
+      --inline-code-fg: #fca5a5;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.78;
+      font-size: 15.5px;
+    }
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+      z-index: 1000; transition: width 0.08s linear;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 500;
+      height: 54px; padding: 0 18px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-link {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text); min-width: 0;
+    }
+    .brand-link:hover { text-decoration: none; opacity: 0.88; }
+    .brand {
+      font-weight: 800; font-size: 14.5px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .edition-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5.5px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    #menu-toggle { display: none; }
+
+    .layout {
+      max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px;
+      padding: 24px 24px 80px;
+    }
+    .sidebar {
+      position: sticky; top: 74px; max-height: calc(100vh - 94px);
+      overflow-y: auto; padding: 16px 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .sidebar-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
+    }
+    .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
+    .toc-link {
+      display: block; padding: 6px 10px; margin: 2px 0;
+      border-radius: 8px; text-decoration: none;
+      color: var(--text-muted); font-size: 12.6px; line-height: 1.4;
+      border-left: 3px solid transparent; transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+    .toc-link.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-left-color: var(--accent); font-weight: 700;
+    }
+
+    .content {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 34px 44px 52px;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .breadcrumb {
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 27px; line-height: 1.3; margin: 0 0 8px;
+      background: linear-gradient(120deg, #1d4ed8, #0f766e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .doc-title {
+      background: linear-gradient(120deg, #60a5fa, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
+    .chapter-h2 {
+      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
+    }
+    .all-page .chapter-h2 { margin-top: 44px; }
+    .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
+    .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    .md-p { margin: 12px 0; }
+    .md-list { margin: 10px 0 16px; padding-left: 24px; }
+    .md-list li { margin: 6px 0; }
+    code {
+      background: var(--inline-code-bg); color: var(--inline-code-fg);
+      padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Cover Cast & Chapter Cards */
+    .cast-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
+    .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
+    .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
+
+    .chap-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin: 16px 0 24px;
+    }
+    .chap-card {
+      display: block; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.16s ease;
+    }
+    .chap-card:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: var(--shadow); text-decoration: none;
+    }
+    .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+    .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Prev / Next Chapter Footer */
+    .pager {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .pager-card {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 13px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.15s;
+    }
+    .pager-card:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pager-next { text-align: right; }
+    .pager-home { align-items: center; padding: 13px 18px; font-weight: 700; font-size: 13px; }
+    .pager-dir { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; }
+    .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .pager-spacer { visibility: hidden; }
+
+    /* Speech Cards: Yaruo-thread style */
+    .dialogue {
+      margin: 12px 0; border-radius: 11px; padding: 11px 16px;
+      border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+    }
+    .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .dlg-kaomoji {
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 700; font-size: 13px; padding: 1px 7px;
+      border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dlg-name { font-size: 12.5px; font-weight: 800; }
+    .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
+    .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dlg-bubble { font-size: 15px; line-height: 1.72; }
+
+    .callout {
+      margin: 18px 0; padding: 14px 18px; border-radius: 10px;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .callout-tip { border-left-color: #0d9488; background: #f0fdfa; }
+    .callout-tip .callout-badge { color: #0f766e; }
+    [data-theme="dark"] .callout-tip { background: #042f2e; border-left-color: #2dd4bf; }
+    [data-theme="dark"] .callout-tip .callout-badge { color: #5eead4; }
+
+    .mermaid-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
+    }
+
+    .math-display {
+      overflow-x: auto; padding: 12px 16px; margin: 16px 0;
+      background: var(--surface-2); border-radius: 10px; text-align: center;
+    }
+    .katex { font-size: 1.04em; }
+
+    .fig-card {
+      margin: 22px 0; padding: 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .fig-img-wrap {
+      position: relative; cursor: zoom-in; background: #ffffff;
+      border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+      text-align: center; padding: 6px;
+    }
+    .fig-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; transition: transform 0.2s ease; }
+    .fig-img-wrap.narrow img { max-width: 660px; }
+    .fig-img-wrap:hover img { transform: scale(1.008); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .fig-img-wrap:hover .zoom-hint { opacity: 1; }
+    .fig-card figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .drill-details {
+      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); overflow: hidden;
+    }
+    .drill-details summary {
+      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
+      background: var(--accent-soft); color: var(--accent); user-select: none;
+    }
+    .drill-body { padding: 14px 20px 16px; background: var(--surface); }
+
+    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
+    .sim-box {
+      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .sim-title { font-weight: 800; font-size: 14.5px; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+    .mode-btn {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active { background: var(--accent); color: #fff; }
+    .sim-controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
+    .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .ctrl-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .sim-sample-count { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+    .sim-canvases { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .canvas-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .canvas-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    canvas.sim-canvas { width: 100%; height: 230px; display: block; border-radius: 6px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-top: 12px; }
+    .mat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .mat-card-title { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .mat-table { width: 100%; border: none; margin: 0; }
+    .mat-table td { border: none; padding: 2px 4px; text-align: right; font-weight: 700; }
+    .mat-table td.lbl { text-align: left; color: var(--text-muted); font-weight: 400; }
+    .mat-theory { color: var(--accent); }
+    .mat-good { color: #0d9488; }
+    [data-theme="dark"] .mat-good { color: #2dd4bf; }
+
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(2, 6, 23, 0.92); padding: 28px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
+    #lightbox-cap { color: #e2e8f0; font-size: 13.5px; max-width: 980px; text-align: center; line-height: 1.6; }
+    #lightbox-cap a { color: #93c5fd; }
+    #lightbox-cap code { background: #1e293b; color: #fca5a5; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+      .content { padding: 22px 16px 40px; }
+      #menu-toggle { display: inline-flex; }
+      .sidebar {
+        display: none; position: fixed; top: 54px; left: 0; right: 0;
+        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
+      }
+      .sidebar.open { display: block; }
+      .edition-pill, .hide-sm { display: none !important; }
+      .dialogue { padding: 11px 13px; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-next { text-align: left; }
+      .sim-canvases { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body class="">
+  <div id="progress-bar"></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="btn">☰ 目次</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+      </a>
+      <span class="edition-pill">CIRCUIT EDITION</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn hide-sm" href="ch04.html#simulator">⚡ 実験室</a>
+      <a class="btn hide-sm" href="all.html">📄 全章表示</a>
+      <button id="theme-toggle" class="btn" title="ダーク／ライト切替">🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="目次">
+      <div class="sidebar-title">Chapters / 章別目次</div>
+<a class="toc-link" href="index.html">🏠 表紙・全体ロードマップ</a>
+<a class="toc-link" href="ch01.html">第1章：回路の熱雑音と kT/C 雑音の基礎</a>
+<a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
+<a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
+<a class="toc-link active" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
+<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<hr class="sidebar-sep">
+<a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
+<a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
+    </nav>
+    <main class="content">
+<div class="breadcrumb"><a href="index.html">表紙・目次</a> <span>/</span> <span>第 4 章</span></div><h2 id="ch04" class="chapter-h2">第4章：符号制約・条件数・実機 SPU 回路図とライブ実験室</h2><p class="chapter-tagline">── 回路設計者の 3 つの物理チェック、実機 8 セル SPU 基板、そしてブラウザ上で G⁻¹ を体感 ──</p><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（；＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「ちょっと待ったお！ どんな対称正定値行列でも解けるって言うけど、回路屋として <strong>3 つ気になる点</strong> があるお！」</div></div><ol class="md-list"><li>正の抵抗だけじゃ非対角は必ず $-G_{12} \le 0$（正の相関だけ）だし、優対角行列しか作れないんじゃないか？</li><li>ノイズ源の帯域 $f_{\text{noise}}$ が有限だと高周波で落ちないか？</li><li>「RC 時定数だけ待てば $O(N^3)$ のコレスキー分解が要らない！」って上手すぎる話の代償は何だ？</li></ol><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「どれもド直球のプロのツッコミだ。物理計算にはちゃんと<strong>物理側のトレードオフ</strong>がある。」</div></div><div class="callout"><div class="callout-badge">ANALOG REALITY / 3 つの物理制約と回路的解決策</div><ul class="md-list"><li><strong>① 任意の符号＆非優対角行列</strong>：各ノードを<strong>全差動 $(V_i^+, V_i^-)$ にして抵抗・容量をたすき掛け</strong>するか、下の実機 SPU のように<strong>トランス＋極性切替スイッチ</strong>で負の相関を作れる。受動素子だけでは作れない非優対角な対称正定値行列には、自己負荷を足さない<strong>能動 $g_m$ セル</strong>が不可欠（代償として発振安定性・位相余裕が制約になる）。</li><li><strong>② ノイズ帯域の有限性</strong>：ノイズ源にカットオフ $f_{\text{noise}}$ があると共分散は $\propto (\mathbf{G} + \frac{1}{2\pi C_0 f_{\text{noise}}}\mathbf{G}^2)^{-1}$ に歪むため、最速モードに対し $f_{\text{noise}} \gg \frac{\lambda_{\max}}{2\pi C_0}$ と $C_0 \gg C_{\text{par}}$ が必須。</li><li><strong>③ $O(N^3)$ が消える代償 ＝ 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ とヘッドルーム</strong>：独立サンプル間隔を決めるのは最遅モード $\tau_{\max} = C_0/\lambda_{\min} = \kappa(\mathbf{G})\,\tau_{\min}$。悪条件行列ほど緩和時間が伸び、かつ遅いモードの振幅 $\sqrt{S_0/(4C_0\lambda_{\min})}$ が膨らんで $V_{DD}$ ヘッドルームを飽和させる。</li></ul></div><h3 class="chapter-h3">4.1 実機ハードウェア：Normal Computing の 8 セル全結合 SPU 基板＆回路図</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「机上の空論じゃなく、Normal Computing は実際に 8 セル全結合の試作ボード（<code>Normalizer 0.0</code>）を作って <em>Nature Communications</em> (2025) で公開している。実物と回路図を見てみろ。」</div></div><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig1.png"><img src="assets/melanson2025_fig1.png" alt="Melanson et al. 2025 Nature Communications Fig. 1: SPU PCB and RLC unit cells" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-1【論文引用：Nature Communications 2025, Fig. 1】：左：試作された 8 セル全結合基板（<code>Normalizer 0.0</code>）。右：8 ノード完全グラフと、可変容量 $C_{ii}$・インダクタ $L_i$・抵抗 $R_i$・ノイズ源からなる RLC ユニットセルおよびスイッチ容量結合回路。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 1, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><figure class="fig-card"><div class="fig-img-wrap" data-zoom-src="assets/melanson2025_fig6.png"><img src="assets/melanson2025_fig6.png" alt="Melanson et al. 2025 Nature Communications Fig. 6: Bipolar transformer coupling, ADC and FPGA system" loading="lazy"><span class="zoom-hint">クリックで拡大</span></div><figcaption>図 4-2【論文引用：Nature Communications 2025, Fig. 6】：(A) セル間にトランスと $+/-$ 極性切替スイッチ・結合容量を挟んで正負の重みを実装（右端はスイッチトキャパシタバンク）。(B)(C) 基板裏面の FPGA が結合を設定し、各ノードの ADC 経由でサンプルを CPU へ送る構成。<br>Source: D. Melanson et al., <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 6, DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a> (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>, reproduced unmodified).</figcaption></figure><div class="dialogue dialogue-yaruo"><div class="dlg-avatar"><span class="dlg-kaomoji">（　＾ω＾）</span><span class="dlg-name">やる夫</span></div><div class="dlg-bubble">「マジでトランスとスイッチトキャパシタバンクと ADC・FPGA で組んであるお！ ただ、こうやって各ノードに ADC を並べると大規模化すると電力がキツそうだな……（第5章の <code>p-bit</code> への伏線だお！）」</div></div><h3 class="chapter-h3" id="simulator">4.2 ライブ実験室：2ノード回路で「パターンA vs パターンB」を体感</h3><div class="dialogue dialogue-yaranaio"><div class="dlg-avatar"><span class="dlg-kaomoji">（　´_ゝ`）</span><span class="dlg-name">やらない夫</span></div><div class="dlg-bubble">「ここで実際にブラウザ上で 2 ノード回路を回してみよう。<strong>パターンB</strong>では $G_{12}$ を正に振ると右上、負（たすき掛け）に振ると左上に楕円が傾いて標本共分散が $\mathbf{G}^{-1}$ に収束する。一方 <strong>パターンA（受動抵抗ノイズのみ）</strong> へ切り替えると、結合抵抗自身が出す逆相ノイズ電流が完璧に相殺して <strong>$G_{12}$ をいくら動かしてもまん丸無相関のまま</strong> になるぞ！」</div></div>
+<div class="sim-box">
+  <div class="sim-header">
+    <div class="sim-title">⚡ ライブ 2ノード・ランジュバン回路シミュレータ（Euler-Maruyama 法）</div>
+    <div class="mode-switch" role="group" aria-label="ノイズモード切替">
+      <button id="btn-mode-b" class="mode-btn active" type="button">パターンB：固定ノイズ（G⁻¹が出る）</button>
+      <button id="btn-mode-a" class="mode-btn" type="button">パターンA：受動熱雑音のみ（kT/C一定）</button>
+    </div>
+  </div>
+  <div class="sim-controls">
+    <div class="ctrl">
+      <label for="sl-g0">接地コンダクタンス $G_0$ <span id="val-g0" class="val">1.0</span></label>
+      <input id="sl-g0" type="range" min="0.4" max="2.5" step="0.1" value="1.0">
+      <div class="ctrl-hint">小さいほど高インピーダンスで振幅大</div>
+    </div>
+    <div class="ctrl">
+      <label for="sl-g12">結合コンダクタンス $G_{12}$ <span id="val-g12" class="val">+1.5</span></label>
+      <input id="sl-g12" type="range" min="-2.5" max="2.5" step="0.1" value="1.5">
+      <div class="ctrl-hint">正：通常結合（正相関）／負：差動たすき掛け（負相関）</div>
+    </div>
+    <div class="ctrl">
+      <label for="sl-ib">DCバイアス $I_{\text{bias},1}$ <span id="val-ib" class="val">0.0</span></label>
+      <input id="sl-ib" type="range" min="-1.5" max="1.5" step="0.1" value="0.0">
+      <div class="ctrl-hint">平均位置 $\langle\mathbf{V}\rangle = \mathbf{G}^{-1}\mathbf{I}_{\text{bias}}$ が移動</div>
+    </div>
+  </div>
+  <div class="sim-actions">
+    <button id="btn-reset" class="btn" type="button">統計リセット</button>
+    <button id="btn-pause" class="btn" type="button">一時停止</button>
+    <span id="sim-stats" class="sim-sample-count">Samples M = 0</span>
+  </div>
+  <div class="sim-canvases">
+    <div class="canvas-card">
+      <div class="canvas-label">
+        <span>オシロ波形（青: $V_1(t)$ / 緑: $V_2(t)$）</span>
+        <span id="lbl-mode-tag">固定ノイズ S₀=4</span>
+      </div>
+      <canvas id="cv-wave" class="sim-canvas" width="460" height="230"></canvas>
+    </div>
+    <div class="canvas-card">
+      <div class="canvas-label">
+        <span>$(V_1, V_2)$ 散布図 ＋ 理論 $2\sigma$ 楕円</span>
+        <span id="lbl-corr">理論 ρ = +0.00</span>
+      </div>
+      <canvas id="cv-scatter" class="sim-canvas" width="350" height="230"></canvas>
+    </div>
+  </div>
+  <div class="matrix-grid">
+    <div class="mat-card">
+      <div class="mat-card-title">コンダクタンス行列 $\mathbf{G}$（設定値）</div>
+      <table class="mat-table" id="tbl-G">
+        <tr><td class="lbl">Row 1</td><td>2.50</td><td>-1.50</td></tr>
+        <tr><td class="lbl">Row 2</td><td>-1.50</td><td>2.50</td></tr>
+      </table>
+    </div>
+    <div class="mat-card">
+      <div class="mat-card-title">理論共分散 $\boldsymbol{\Sigma}_{\text{th}}$（$C_0=1, S_0=4$）</div>
+      <table class="mat-table" id="tbl-th">
+        <tr><td class="lbl">Var₁ / Cov</td><td class="mat-theory">0.625</td><td class="mat-theory">0.375</td></tr>
+        <tr><td class="lbl">Cov / Var₂</td><td class="mat-theory">0.375</td><td class="mat-theory">0.625</td></tr>
+      </table>
+    </div>
+    <div class="mat-card">
+      <div class="mat-card-title">標本共分散 $\hat{\boldsymbol{\Sigma}}$（実測）</div>
+      <table class="mat-table" id="tbl-emp">
+        <tr><td class="lbl">Var₁ / Cov</td><td class="mat-good">0.000</td><td class="mat-good">0.000</td></tr>
+        <tr><td class="lbl">Cov / Var₂</td><td class="mat-good">0.000</td><td class="mat-good">0.000</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="callout callout-tip"><div class="callout-badge">TIP / どうやって計算結果を取り出すか</div><ul class="md-list"><li><strong>多次元ガウス分布サンプラ（本命）</strong>：$\mathbf{I}_{\text{bias}} \neq \mathbf{0}$ のスナップショット $\mathbf{V}(t_k)$ はそのまま $\mathcal{N}(\mathbf{G}^{-1}\mathbf{I}_{\text{bias}},\, \frac{S_0}{4C_0}\mathbf{G}^{-1})$ に従う。</li><li><strong>逆行列の数値推定</strong>：平均を引いた $\Delta\mathbf{V}(t_k) = \mathbf{V}(t_k)-\langle\mathbf{V}\rangle$ の標本共分散 $\frac{1}{M}\sum \Delta\mathbf{V}\Delta\mathbf{V}^T \approx \frac{S_0}{4C_0}\mathbf{G}^{-1}$ で求める（誤差は $1/\sqrt{M}$）。</li></ul></div><hr class="section-divider"><nav class="pager" aria-label="章ナビゲーション"><a class="pager-card pager-prev" href="ch03.html"><span class="pager-dir">← 前のページ</span><span class="pager-title">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</span></a><a class="pager-card pager-home" href="index.html">📚 表紙・目次</a><a class="pager-card pager-next" href="ch05.html"><span class="pager-dir">次のページ →</span><span class="pager-title">第5章：p-bit（確率的ビット）と 2相ブロック更新</span></a></nav>
+    </main>
+  </div>
+
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-cap"></div>
+  </div>
+  <script>
+    const root = document.documentElement;
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('thermo-theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('thermo-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Mobile TOC toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Reading progress (& ScrollSpy on all.html)
+    const bar = document.getElementById('progress-bar');
+    const isAllPage = document.body.classList.contains('all-page');
+    const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
+    const tocLinks = isAllPage ? Array.from(document.querySelectorAll('.toc-link[href^="#"]')) : [];
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0) + '%';
+      if (isAllPage && headings.length) {
+        let cur = headings[0]?.id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 110) cur = h.id;
+        }
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      }
+    }, { passive: true });
+
+    // KaTeX auto-render (safe across DOMContentLoaded & load)
+    (function () {
+      let rendered = false;
+      function tryRenderMath() {
+        if (rendered || typeof renderMathInElement !== 'function') return;
+        rendered = true;
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      window.addEventListener('DOMContentLoaded', tryRenderMath);
+      window.addEventListener('load', tryRenderMath);
+    })();
+
+    // Lightbox (copies KaTeX-rendered figcaption HTML)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-cap');
+    document.querySelectorAll('.fig-img-wrap').forEach(wrap => {
+      wrap.addEventListener('click', () => {
+        lbImg.src = wrap.dataset.zoomSrc;
+        const figcap = wrap.closest('figure')?.querySelector('figcaption');
+        lbCap.innerHTML = figcap ? figcap.innerHTML : '';
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', e => { if (e.target.tagName !== 'A') lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Live 2-Node Thermodynamic Langevin Circuit Simulator (only runs if canvas exists)
+    (function () {
+      const cvWave = document.getElementById('cv-wave');
+      const cvScatter = document.getElementById('cv-scatter');
+      if (!cvWave || !cvScatter) return;
+      const slG0 = document.getElementById('sl-g0');
+      const slG12 = document.getElementById('sl-g12');
+      const slIb = document.getElementById('sl-ib');
+      const valG0 = document.getElementById('val-g0');
+      const valG12 = document.getElementById('val-g12');
+      const valIb = document.getElementById('val-ib');
+      const btnModeB = document.getElementById('btn-mode-b');
+      const btnModeA = document.getElementById('btn-mode-a');
+      const btnReset = document.getElementById('btn-reset');
+      const btnPause = document.getElementById('btn-pause');
+      const simStats = document.getElementById('sim-stats');
+      const lblModeTag = document.getElementById('lbl-mode-tag');
+      const lblCorr = document.getElementById('lbl-corr');
+      const tblG = document.getElementById('tbl-G');
+      const tblTh = document.getElementById('tbl-th');
+      const tblEmp = document.getElementById('tbl-emp');
+      const ctxW = cvWave.getContext('2d');
+      const ctxS = cvScatter.getContext('2d');
+
+      let mode = 'B';
+      let paused = false;
+      let v1 = 0, v2 = 0;
+      const waveLen = 220;
+      let hist1 = new Array(waveLen).fill(0);
+      let hist2 = new Array(waveLen).fill(0);
+      const maxPts = 900;
+      let pts = [];
+      let count = 0, sum1 = 0, sum2 = 0, sum11 = 0, sum22 = 0, sum12 = 0;
+
+      let spare = null;
+      function randn() {
+        if (spare !== null) { const s = spare; spare = null; return s; }
+        let u = 0, v = 0;
+        while (u === 0) u = Math.random();
+        while (v === 0) v = Math.random();
+        const r = Math.sqrt(-2.0 * Math.log(u));
+        const th = 2.0 * Math.PI * v;
+        spare = r * Math.sin(th);
+        return r * Math.cos(th);
+      }
+
+      function getParams() {
+        const g0 = parseFloat(slG0.value);
+        const g12Signed = parseFloat(slG12.value);
+        const ib1 = parseFloat(slIb.value);
+        const gc = Math.abs(g12Signed);
+        const sign = g12Signed >= 0 ? -1 : 1;
+        const gDiag = g0 + gc;
+        const gOff = gc === 0 ? 0 : sign * gc;
+        const det = gDiag * gDiag - gOff * gOff;
+        const invDiag = gDiag / det;
+        const invOff = -gOff / det;
+        const mu1 = invDiag * ib1;
+        const mu2 = invOff * ib1;
+        const th11 = mode === 'B' ? invDiag : 1.0;
+        const th22 = mode === 'B' ? invDiag : 1.0;
+        const th12 = mode === 'B' ? invOff : 0.0;
+        const rho = th12 / Math.sqrt(th11 * th22);
+        return { g0, g12Signed, gc, ib1, gDiag, gOff, invDiag, invOff, mu1, mu2, th11, th22, th12, rho };
+      }
+
+      function updateReadouts(p) {
+        valG0.textContent = p.g0.toFixed(1);
+        valG12.textContent = (p.g12Signed >= 0 ? '+' : '') + p.g12Signed.toFixed(1);
+        valIb.textContent = (p.ib1 >= 0 ? '+' : '') + p.ib1.toFixed(1);
+        lblModeTag.textContent = mode === 'B' ? '固定ノイズ S₀=4 (Σ=G⁻¹)' : '受動熱雑音のみ (Σ=kT/C·I)';
+        lblCorr.textContent = '理論 ρ = ' + (p.rho >= 0 ? '+' : '') + p.rho.toFixed(2);
+        tblG.innerHTML =
+          `<tr><td class="lbl">Row 1</td><td>${p.gDiag.toFixed(2)}</td><td>${p.gOff.toFixed(2)}</td></tr>` +
+          `<tr><td class="lbl">Row 2</td><td>${p.gOff.toFixed(2)}</td><td>${p.gDiag.toFixed(2)}</td></tr>`;
+        tblTh.innerHTML =
+          `<tr><td class="lbl">Var₁ / Cov</td><td class="mat-theory">${p.th11.toFixed(3)}</td><td class="mat-theory">${p.th12.toFixed(3)}</td></tr>` +
+          `<tr><td class="lbl">Cov / Var₂</td><td class="mat-theory">${p.th12.toFixed(3)}</td><td class="mat-theory">${p.th22.toFixed(3)}</td></tr>`;
+      }
+
+      function resetStats() {
+        const p = getParams();
+        v1 = p.mu1; v2 = p.mu2;
+        hist1 = new Array(waveLen).fill(v1);
+        hist2 = new Array(waveLen).fill(v2);
+        pts = [];
+        count = sum1 = sum2 = sum11 = sum22 = sum12 = 0;
+        updateReadouts(p);
+      }
+
+      function stepPhysics(p) {
+        const lamMax = p.g0 + 2 * p.gc;
+        const dt = Math.min(0.015, 0.08 / Math.max(1.0, lamMax));
+        const sqrtDt = Math.sqrt(dt);
+        for (let k = 0; k < 12; k++) {
+          const dv1 = (-p.gDiag * v1 - p.gOff * v2 + p.ib1) * dt;
+          const dv2 = (-p.gOff * v1 - p.gDiag * v2) * dt;
+          let n1, n2;
+          if (mode === 'B') {
+            const amp = Math.sqrt(2.0) * sqrtDt;
+            n1 = amp * randn(); n2 = amp * randn();
+          } else {
+            const a0 = Math.sqrt(2.0 * p.g0) * sqrtDt;
+            const ac = Math.sqrt(2.0 * p.gc) * sqrtDt;
+            const ig1 = a0 * randn(), ig2 = a0 * randn(), ic = ac * randn();
+            const coupleSign = p.gOff < 0 ? -1 : 1;
+            n1 = ig1 + ic; n2 = ig2 + coupleSign * ic;
+          }
+          v1 += dv1 + n1; v2 += dv2 + n2;
+        }
+        hist1.push(v1); hist1.shift();
+        hist2.push(v2); hist2.shift();
+        pts.push([v1, v2]);
+        if (pts.length > maxPts) pts.shift();
+        count++; sum1 += v1; sum2 += v2; sum11 += v1 * v1; sum22 += v2 * v2; sum12 += v1 * v2;
+      }
+
+      function cssVar(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      }
+
+      function draw(p) {
+        const bg = cssVar('--surface');
+        const grid = cssVar('--border');
+        const muted = cssVar('--text-muted');
+        const W = cvWave.width, H = cvWave.height;
+        ctxW.fillStyle = bg; ctxW.fillRect(0, 0, W, H);
+        ctxW.strokeStyle = grid; ctxW.lineWidth = 1;
+        ctxW.beginPath();
+        ctxW.moveTo(0, H / 2); ctxW.lineTo(W, H / 2);
+        ctxW.moveTo(0, H / 4); ctxW.lineTo(W, H / 4);
+        ctxW.moveTo(0, 3 * H / 4); ctxW.lineTo(W, 3 * H / 4);
+        ctxW.stroke();
+        const yScale = H / 8.5;
+        function plotLine(arr, color) {
+          ctxW.strokeStyle = color; ctxW.lineWidth = 1.9;
+          ctxW.beginPath();
+          for (let i = 0; i < arr.length; i++) {
+            const x = (i / (arr.length - 1)) * W;
+            const y = H / 2 - arr[i] * yScale;
+            if (i === 0) ctxW.moveTo(x, y); else ctxW.lineTo(x, y);
+          }
+          ctxW.stroke();
+        }
+        plotLine(hist1, '#2563eb');
+        plotLine(hist2, '#0d9488');
+
+        const SW = cvScatter.width, SH = cvScatter.height;
+        ctxS.fillStyle = bg; ctxS.fillRect(0, 0, SW, SH);
+        const cx = SW / 2, cy = SH / 2;
+        const scale = Math.min(SW, SH) / 8.5;
+        ctxS.strokeStyle = grid; ctxS.lineWidth = 1;
+        ctxS.beginPath();
+        ctxS.moveTo(0, cy); ctxS.lineTo(SW, cy);
+        ctxS.moveTo(cx, 0); ctxS.lineTo(cx, SH);
+        ctxS.stroke();
+        ctxS.fillStyle = mode === 'B' ? 'rgba(37, 99, 235, 0.34)' : 'rgba(13, 148, 136, 0.34)';
+        for (let i = 0; i < pts.length; i++) {
+          ctxS.fillRect(cx + pts[i][0] * scale - 1.4, cy - pts[i][1] * scale - 1.4, 2.8, 2.8);
+        }
+        const eigPlus = Math.max(1e-6, p.th11 + p.th12);
+        const eigMinus = Math.max(1e-6, p.th11 - p.th12);
+        ctxS.save();
+        ctxS.translate(cx + p.mu1 * scale, cy - p.mu2 * scale);
+        ctxS.rotate(-Math.PI / 4);
+        ctxS.strokeStyle = '#d97706'; ctxS.lineWidth = 2.3; ctxS.setLineDash([6, 4]);
+        ctxS.beginPath();
+        ctxS.ellipse(0, 0, 2.0 * Math.sqrt(eigPlus) * scale, 2.0 * Math.sqrt(eigMinus) * scale, 0, 0, 2 * Math.PI);
+        ctxS.stroke();
+        ctxS.restore();
+        ctxS.fillStyle = '#d97706';
+        ctxS.beginPath(); ctxS.arc(cx + p.mu1 * scale, cy - p.mu2 * scale, 4, 0, 2 * Math.PI); ctxS.fill();
+        ctxS.fillStyle = muted; ctxS.font = '11px ui-monospace, monospace';
+        ctxS.fillText('V₁', SW - 22, cy - 6); ctxS.fillText('V₂', cx + 6, 14);
+
+        if (count > 2) {
+          const m1 = sum1 / count, m2 = sum2 / count;
+          const v11 = Math.max(0, sum11 / count - m1 * m1);
+          const v22 = Math.max(0, sum22 / count - m2 * m2);
+          const v12 = sum12 / count - m1 * m2;
+          tblEmp.innerHTML =
+            `<tr><td class="lbl">Var₁ / Cov</td><td class="mat-good">${v11.toFixed(3)}</td><td class="mat-good">${v12.toFixed(3)}</td></tr>` +
+            `<tr><td class="lbl">Cov / Var₂</td><td class="mat-good">${v12.toFixed(3)}</td><td class="mat-good">${v22.toFixed(3)}</td></tr>`;
+          simStats.textContent = `Samples M = ${count.toLocaleString()}`;
+        }
+      }
+
+      btnModeB.addEventListener('click', () => { mode = 'B'; btnModeB.classList.add('active'); btnModeA.classList.remove('active'); resetStats(); });
+      btnModeA.addEventListener('click', () => { mode = 'A'; btnModeA.classList.add('active'); btnModeB.classList.remove('active'); resetStats(); });
+      [slG0, slG12, slIb].forEach(el => el.addEventListener('input', resetStats));
+      btnReset.addEventListener('click', resetStats);
+      btnPause.addEventListener('click', () => { paused = !paused; btnPause.textContent = paused ? '再開' : '一時停止'; });
+      resetStats();
+      function loop() { const p = getParams(); if (!paused) stepPhysics(p); draw(p); requestAnimationFrame(loop); }
+      requestAnimationFrame(loop);
+    })();
+
+  </script>
+</body>
+</html>

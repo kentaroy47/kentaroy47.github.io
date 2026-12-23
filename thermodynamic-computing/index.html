@@ -1,2478 +1,524 @@
 <!DOCTYPE html>
 <html lang="ja" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>回路設計者のための Thermodynamic Computing 入門 — やる夫とやらない夫で理解する熱力学計算</title>
-  <meta name="description" content="そもそも回路の熱雑音・kT/C雑音とは何かから始め、熱雑音を計算エンジンに変える Thermodynamic Computing を、やる夫とやらない夫の対話・論文引用回路図・SVG図解・インタラクティブ2ノード回路シミュレータで回路設計者向けに徹底解説。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>表紙・目次 | やる夫で学ぶ Thermodynamic Computing</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
-      --bg: #f7f8fb;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-alt: #f0f3f9;
-      --border: #dfe5f0;
-      --text: #1b2232;
-      --text-muted: #52607a;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
       --accent: #2563eb;
-      --accent-soft: #e8f0fe;
-      --accent-2: #0d9488;
-      --accent-2-soft: #e6f7f5;
-      --warn: #d97706;
-      --warn-soft: #fef5e7;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --yaruo-bg: #fff9f0;
-      --yaruo-border: #f5c07a;
-      --yaruo-badge: #d97706;
-      --yaranaio-bg: #f3f7ff;
-      --yaranaio-border: #9ec0f8;
-      --yaranaio-badge: #2563eb;
+      --accent-soft: #eff6ff;
+      --yaruo-bg: #fffbeb;
+      --yaruo-border: #f59e0b;
+      --yaruo-badge: #b45309;
+      --yaranaio-bg: #eef2ff;
+      --yaranaio-border: #4f46e5;
+      --yaranaio-badge: #3730a3;
+      --inline-code-bg: #e2e8f0;
+      --inline-code-fg: #b91c1c;
       --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --svg-ink: #1e293b;
-      --svg-muted: #64748b;
-      --svg-grid: #cbd5e1;
-      --svg-card: #ffffff;
-      --svg-fill-a: rgba(37, 99, 235, 0.16);
-      --svg-fill-b: rgba(13, 148, 136, 0.18);
-      --svg-fill-c: rgba(217, 119, 6, 0.18);
     }
-
     [data-theme="dark"] {
-      --bg: #0d1117;
-      --surface: #151b26;
-      --surface-alt: #1c2433;
-      --border: #2a3548;
-      --text: #e6edf7;
-      --text-muted: #9aa7bd;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
       --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.14);
-      --accent-2: #2dd4bf;
-      --accent-2-soft: rgba(45, 212, 191, 0.14);
-      --warn: #fbbf24;
-      --warn-soft: rgba(251, 191, 36, 0.12);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.12);
-      --yaruo-bg: rgba(217, 119, 6, 0.10);
-      --yaruo-border: rgba(251, 191, 36, 0.40);
-      --yaruo-badge: #f59e0b;
-      --yaranaio-bg: rgba(59, 130, 246, 0.10);
-      --yaranaio-border: rgba(96, 165, 250, 0.38);
-      --yaranaio-badge: #60a5fa;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-      --svg-ink: #e2e8f0;
-      --svg-muted: #94a3b8;
-      --svg-grid: #334155;
-      --svg-card: #1a2232;
-      --svg-fill-a: rgba(96, 165, 250, 0.22);
-      --svg-fill-b: rgba(45, 212, 191, 0.22);
-      --svg-fill-c: rgba(251, 191, 36, 0.22);
+      --accent-soft: #172554;
+      --yaruo-bg: #292013;
+      --yaruo-border: #d97706;
+      --yaruo-badge: #fbbf24;
+      --yaranaio-bg: #171d36;
+      --yaranaio-border: #6366f1;
+      --yaranaio-badge: #a5b4fc;
+      --inline-code-bg: #1e293b;
+      --inline-code-fg: #fca5a5;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: "Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.85;
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.78;
+      font-size: 15.5px;
     }
-
     #progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      z-index: 1000;
-      transition: width 0.08s linear;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #2563eb, #06b6d4, #10b981);
+      z-index: 1000; transition: width 0.08s linear;
     }
-
-    /* Header */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0f3f4a 100%);
-      color: #f8fafc;
-      padding: 3.6rem 1.5rem 3.1rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 25%, rgba(56, 189, 248, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 72%, rgba(45, 212, 191, 0.16), transparent 46%);
-      pointer-events: none;
-    }
-    .hero-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.4rem;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #e2e8f0;
-    }
-    .pill.accent { background: rgba(45, 212, 191, 0.22); border-color: rgba(45, 212, 191, 0.45); color: #ccfbf1; }
-
-    .theme-btn {
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 23, 42, 0.45);
-      color: #f1f5f9;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(6px);
-      transition: background 0.18s ease, transform 0.15s ease;
-    }
-    .theme-btn:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
-
-    .hero h1 {
-      margin: 0 0 0.9rem;
-      font-size: clamp(1.7rem, 3.6vw, 2.6rem);
-      line-height: 1.28;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .hero-sub {
-      margin: 0 0 1.4rem;
-      max-width: 820px;
-      font-size: 1.03rem;
-      color: #cbd5e1;
-      line-height: 1.75;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      font-size: 0.84rem;
-      color: #94a3b8;
-    }
-    .hero-meta a { color: #7dd3fc; text-decoration: none; }
-    .hero-meta a:hover { text-decoration: underline; }
-
-    /* Layout */
-    .layout {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 2.2rem 1.25rem 4.5rem;
-      display: grid;
-      grid-template-columns: 252px minmax(0, 1fr);
-      gap: 2.2rem;
-      align-items: start;
-    }
-
-    /* Sidebar TOC */
-    .toc {
-      position: sticky;
-      top: 1.4rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.05rem;
-      box-shadow: var(--shadow);
-      font-size: 0.85rem;
-      max-height: calc(100vh - 2.8rem);
-      overflow-y: auto;
-    }
-    .toc-title {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin: 0 0 0.7rem;
-    }
-    .toc ul { list-style: none; padding: 0; margin: 0; }
-    .toc li { margin: 0.22rem 0; }
-    .toc a {
-      display: block;
-      padding: 0.28rem 0.55rem;
-      border-radius: 7px;
-      color: var(--text-muted);
-      text-decoration: none;
-      line-height: 1.42;
-      border-left: 2px solid transparent;
-      transition: all 0.15s ease;
-    }
-    .toc a:hover, .toc a.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-left-color: var(--accent);
-      font-weight: 600;
-    }
-    .toc .sub { padding-left: 1.15rem; font-size: 0.8rem; }
-
-    /* Main article */
-    main { min-width: 0; }
-    section.card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem 2.1rem;
-      margin-bottom: 1.85rem;
-      box-shadow: var(--shadow);
-    }
-    h2 {
-      margin: 0 0 1.2rem;
-      font-size: 1.46rem;
-      line-height: 1.35;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      padding-bottom: 0.65rem;
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
-    }
-    .sec-num {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.16rem 0.55rem;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-    h3 {
-      margin: 2rem 0 0.85rem;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    h3::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 1.1em;
-      border-radius: 2px;
-      background: var(--accent-2);
-    }
-    p { margin: 0.65rem 0; }
-    a { color: var(--accent); }
-    code {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.88em;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      padding: 0.1rem 0.36rem;
-      border-radius: 5px;
-    }
-
-    /* Dialogue bubbles */
-    .dlg {
-      display: flex;
-      gap: 0.9rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 13px;
-      margin: 0.95rem 0;
-      border: 1px solid transparent;
-    }
-    .dlg.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
-    .dlg.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
-    .dlg-avatar {
-      flex: 0 0 auto;
-      width: 96px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 0.1rem;
-      text-align: center;
-    }
-    .dlg-name {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #ffffff;
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      margin-bottom: 0.35rem;
-      letter-spacing: 0.03em;
-    }
-    .dlg.yaruo .dlg-name { background: var(--yaruo-badge); }
-    .dlg.yaranaio .dlg-name { background: var(--yaranaio-badge); }
-    .dlg-face {
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      line-height: 1.3;
-    }
-    .dlg-body { flex: 1; min-width: 0; }
-    .dlg-body > p:first-child { margin-top: 0; }
-    .dlg-body > p:last-child { margin-bottom: 0; }
-
-    /* Callouts & equation boxes */
-    .math-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 0.95rem 1.2rem;
-      margin: 1rem 0;
-      overflow-x: auto;
-    }
-    .math-box .math-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-    .callout {
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      margin: 1.1rem 0;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-    }
-    .callout.teal { background: var(--accent-2-soft); border-color: rgba(13, 148, 136, 0.35); }
-    .callout.warn { background: var(--warn-soft); border-color: rgba(217, 119, 6, 0.35); }
-    .callout.danger { background: var(--danger-soft); border-color: rgba(220, 38, 38, 0.32); }
-    .callout-title {
-      font-weight: 800;
-      font-size: 0.92rem;
-      margin: 0 0 0.45rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-    .callout ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
-    .callout li { margin: 0.3rem 0; }
-
-    /* Tables */
-    .table-wrap { overflow-x: auto; margin: 1.15rem 0; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      background: var(--surface);
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    th, td {
-      padding: 0.72rem 0.9rem;
-      text-align: left;
+    .topbar {
+      position: sticky; top: 0; z-index: 500;
+      height: 54px; padding: 0 18px;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      vertical-align: top;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    th {
-      background: var(--surface-alt);
-      font-weight: 800;
-      font-size: 0.84rem;
-      color: var(--text);
+    .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-link {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; color: var(--text); min-width: 0;
     }
+    .brand-link:hover { text-decoration: none; opacity: 0.88; }
+    .brand {
+      font-weight: 800; font-size: 14.5px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .edition-pill {
+      font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      white-space: nowrap;
+    }
+    [data-theme="dark"] .edition-pill { background: #052e16; color: #86efac; border-color: #166534; }
+    .topbar-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5.5px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+    #menu-toggle { display: none; }
+
+    .layout {
+      max-width: 1380px; margin: 0 auto;
+      display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px;
+      padding: 24px 24px 80px;
+    }
+    .sidebar {
+      position: sticky; top: 74px; max-height: calc(100vh - 94px);
+      overflow-y: auto; padding: 16px 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow);
+    }
+    .sidebar-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin: 0 0 8px 8px;
+    }
+    .sidebar-sep { border: none; border-top: 1px solid var(--border); margin: 10px 4px; }
+    .toc-link {
+      display: block; padding: 6px 10px; margin: 2px 0;
+      border-radius: 8px; text-decoration: none;
+      color: var(--text-muted); font-size: 12.6px; line-height: 1.4;
+      border-left: 3px solid transparent; transition: all 0.15s;
+    }
+    .toc-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+    .toc-link.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-left-color: var(--accent); font-weight: 700;
+    }
+
+    .content {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 34px 44px 52px;
+      box-shadow: var(--shadow); min-width: 0;
+    }
+    .breadcrumb {
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .doc-title {
+      font-size: 27px; line-height: 1.3; margin: 0 0 8px;
+      background: linear-gradient(120deg, #1d4ed8, #0f766e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    [data-theme="dark"] .doc-title {
+      background: linear-gradient(120deg, #60a5fa, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .doc-subtitle { font-size: 15px; color: var(--text-muted); font-weight: 600; margin: 0 0 22px; }
+    .chapter-h2 {
+      font-size: 22.5px; margin: 6px 0 8px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent); scroll-margin-top: 72px;
+    }
+    .all-page .chapter-h2 { margin-top: 44px; }
+    .chapter-tagline { font-size: 14px; font-weight: 700; color: var(--accent); margin: -2px 0 18px; }
+    .chapter-h3 { font-size: 17.5px; margin: 28px 0 10px; color: var(--text); scroll-margin-top: 72px; }
+    .section-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    .md-p { margin: 12px 0; }
+    .md-list { margin: 10px 0 16px; padding-left: 24px; }
+    .md-list li { margin: 6px 0; }
+    code {
+      background: var(--inline-code-bg); color: var(--inline-code-fg);
+      padding: 1.5px 5.5px; border-radius: 5px; font-size: 0.89em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Cover Cast & Chapter Cards */
+    .cast-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin: 18px 0 24px;
+    }
+    .cast-card { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--border); }
+    .cast-card.yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .cast-card.yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .cast-title { font-weight: 800; font-size: 14px; margin-bottom: 4px; }
+    .cast-desc { font-size: 12.6px; color: var(--text-muted); line-height: 1.55; }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0 26px; }
+    .hero-actions .btn { padding: 10px 18px; font-size: 14px; border-radius: 10px; }
+
+    .chap-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px; margin: 16px 0 24px;
+    }
+    .chap-card {
+      display: block; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.16s ease;
+    }
+    .chap-card:hover {
+      border-color: var(--accent); transform: translateY(-2px);
+      box-shadow: var(--shadow); text-decoration: none;
+    }
+    .chap-num { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .chap-name { font-size: 14.5px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+    .chap-sub { font-size: 12.2px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Prev / Next Chapter Footer */
+    .pager {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px;
+      margin-top: 42px; padding-top: 24px; border-top: 1px solid var(--border);
+      align-items: stretch;
+    }
+    .pager-card {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 13px 16px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      text-decoration: none; color: var(--text); transition: all 0.15s;
+    }
+    .pager-card:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .pager-next { text-align: right; }
+    .pager-home { align-items: center; padding: 13px 18px; font-weight: 700; font-size: 13px; }
+    .pager-dir { font-size: 11px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px; }
+    .pager-title { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .pager-spacer { visibility: hidden; }
+
+    /* Speech Cards: Yaruo-thread style */
+    .dialogue {
+      margin: 12px 0; border-radius: 11px; padding: 11px 16px;
+      border-left: 4px solid; box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+    }
+    .dialogue-yaruo { background: var(--yaruo-bg); border-color: var(--yaruo-border); }
+    .dialogue-yaranaio { background: var(--yaranaio-bg); border-color: var(--yaranaio-border); }
+    .dlg-avatar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .dlg-kaomoji {
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", ui-monospace, Menlo, Consolas, monospace;
+      font-weight: 700; font-size: 13px; padding: 1px 7px;
+      border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .dlg-name { font-size: 12.5px; font-weight: 800; }
+    .dialogue-yaruo .dlg-name { color: var(--yaruo-badge); }
+    .dialogue-yaranaio .dlg-name { color: var(--yaranaio-badge); }
+    .dlg-bubble { font-size: 15px; line-height: 1.72; }
+
+    .callout {
+      margin: 18px 0; padding: 14px 18px; border-radius: 10px;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px; }
+    .callout-tip { border-left-color: #0d9488; background: #f0fdfa; }
+    .callout-tip .callout-badge { color: #0f766e; }
+    [data-theme="dark"] .callout-tip { background: #042f2e; border-left-color: #2dd4bf; }
+    [data-theme="dark"] .callout-tip .callout-badge { color: #5eead4; }
+
+    .mermaid-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin: 20px 0; overflow-x: auto; text-align: center;
+    }
+
+    .math-display {
+      overflow-x: auto; padding: 12px 16px; margin: 16px 0;
+      background: var(--surface-2); border-radius: 10px; text-align: center;
+    }
+    .katex { font-size: 1.04em; }
+
+    .fig-card {
+      margin: 22px 0; padding: 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .fig-img-wrap {
+      position: relative; cursor: zoom-in; background: #ffffff;
+      border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0;
+      text-align: center; padding: 6px;
+    }
+    .fig-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; transition: transform 0.2s ease; }
+    .fig-img-wrap.narrow img { max-width: 660px; }
+    .fig-img-wrap:hover img { transform: scale(1.008); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 23, 42, 0.78); color: #fff;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+      opacity: 0; transition: opacity 0.15s;
+    }
+    .fig-img-wrap:hover .zoom-hint { opacity: 1; }
+    .fig-card figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; margin: 18px 0; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th { background: var(--surface-2); font-weight: 700; padding: 10px 12px; border-bottom: 2px solid var(--border); text-align: left; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
 
-    /* SVG Figures */
-    figure.diagram {
-      margin: 1.35rem 0;
-      padding: 1.1rem 1.15rem 0.95rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .drill-details {
+      margin: 14px 0; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface-2); overflow: hidden;
     }
-    figure.diagram svg { width: 100%; height: auto; display: block; margin: 0 auto; }
-    figcaption {
-      margin-top: 0.75rem;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      line-height: 1.65;
+    .drill-details summary {
+      padding: 13px 18px; cursor: pointer; font-weight: 700; font-size: 14px;
+      background: var(--accent-soft); color: var(--accent); user-select: none;
     }
+    .drill-body { padding: 14px 20px 16px; background: var(--surface); }
 
-    /* Cited Open-Access Paper Figures */
-    figure.paper-fig {
-      margin: 1.45rem 0;
-      padding: 1rem 1.15rem 1rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent-2);
-      border-radius: 14px;
-    }
-    .paper-fig-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
-    }
-    .paper-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 0.18rem 0.62rem;
-      border-radius: 999px;
-      background: var(--accent-2-soft);
-      color: var(--accent-2);
-      border: 1px solid rgba(13, 148, 136, 0.32);
-    }
-    .paper-zoom-hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-    .paper-zoom-hint:hover { color: var(--accent); text-decoration: underline; }
-    .paper-img-wrap {
-      background: #ffffff;
-      border: 1px solid #d8e0ec;
-      border-radius: 10px;
-      padding: 0.75rem;
-      text-align: center;
-    }
-    .paper-img-wrap img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-    .paper-img-wrap.narrow img { max-width: 680px; }
-    .cite-line {
-      margin-top: 0.55rem;
-      padding-top: 0.5rem;
-      border-top: 1px dashed var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Interactive simulator */
+    /* Interactive Simulator harmonized with yaruo-highspeedio palette */
     .sim-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem;
-      margin: 1.3rem 0;
+      margin: 22px 0; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
     }
-    .sim-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .sim-title { font-weight: 800; font-size: 1.05rem; margin: 0; }
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
+    .sim-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .sim-title { font-weight: 800; font-size: 14.5px; }
+    .mode-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
     .mode-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.36rem 0.82rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s;
     }
-    .mode-btn.active { background: var(--accent); color: #ffffff; }
+    .mode-btn.active { background: var(--accent); color: #fff; }
     .sim-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-bottom: 12px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
     }
-    .ctrl label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-    .ctrl span.val { font-family: "JetBrains Mono", monospace; color: var(--accent); }
+    .ctrl label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
+    .ctrl span.val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent); }
     .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .ctrl-hint { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.2rem; }
-    .sim-actions {
-      display: flex;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.38rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .sim-sample-count {
-      margin-left: auto;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .sim-canvases { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0.9rem; }
-    .canvas-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.7rem;
-    }
-    .canvas-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-      display: flex;
-      justify-content: space-between;
-    }
-    canvas.sim-canvas { width: 100%; height: 240px; display: block; border-radius: 6px; }
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.8rem;
-      margin-top: 0.9rem;
-    }
-    .mat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 0.9rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
-    }
-    .mat-card-title {
-      font-family: "Noto Sans JP", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 0.45rem;
-    }
-    .mat-table { width: 100%; border: none; margin: 0; background: transparent; }
-    .mat-table td { border: none; padding: 0.16rem 0.35rem; text-align: right; font-weight: 600; }
+    .ctrl-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .sim-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .sim-sample-count { margin-left: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--text-muted); }
+    .sim-canvases { display: grid; grid-template-columns: 1.2fr 1fr; gap: 12px; }
+    .canvas-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .canvas-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    canvas.sim-canvas { width: 100%; height: 230px; display: block; border-radius: 6px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 10px; margin-top: 12px; }
+    .mat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .mat-card-title { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .mat-table { width: 100%; border: none; margin: 0; }
+    .mat-table td { border: none; padding: 2px 4px; text-align: right; font-weight: 700; }
     .mat-table td.lbl { text-align: left; color: var(--text-muted); font-weight: 400; }
-    .mat-good { color: var(--accent-2); }
     .mat-theory { color: var(--accent); }
+    .mat-good { color: #0d9488; }
+    [data-theme="dark"] .mat-good { color: #2dd4bf; }
 
-    /* Hell grid */
-    .hell-grid { display: grid; grid-template-columns: 1fr; gap: 1.05rem; margin-top: 1rem; }
-    .hell-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.15rem 1.25rem;
-      background: var(--surface-alt);
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(2, 6, 23, 0.92); padding: 28px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      cursor: zoom-out;
     }
-    .hell-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.14rem 0.55rem;
-      border-radius: 6px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      margin-bottom: 0.4rem;
-    }
-    .hell-card h4 { margin: 0 0 0.6rem; font-size: 1.04rem; }
-
-    /* References & Review Notes */
-    .ref-list {
-      margin: 0.6rem 0 0;
-      padding-left: 1.35rem;
-      font-size: 0.88rem;
-      line-height: 1.7;
-    }
-    .ref-list li { margin: 0.45rem 0; }
-    details.review-note {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.3rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.4rem;
-    }
-    details.review-note summary { cursor: pointer; font-weight: 800; font-size: 0.94rem; color: var(--text); }
-    details.review-note ul {
-      margin: 0.75rem 0 0.2rem;
-      padding-left: 1.3rem;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-    details.review-note li { margin: 0.35rem 0; }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.25rem 3rem;
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.3rem 0; }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 96vw; max-height: 82vh; border-radius: 8px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 6px; }
+    #lightbox-cap { color: #e2e8f0; font-size: 13.5px; max-width: 980px; text-align: center; line-height: 1.6; }
+    #lightbox-cap a { color: #93c5fd; }
+    #lightbox-cap code { background: #1e293b; color: #fca5a5; }
 
     @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; padding-top: 1.4rem; }
-      .toc { position: static; max-height: none; }
+      .layout { grid-template-columns: 1fr; padding: 14px 12px 60px; }
+      .content { padding: 22px 16px 40px; }
+      #menu-toggle { display: inline-flex; }
+      .sidebar {
+        display: none; position: fixed; top: 54px; left: 0; right: 0;
+        max-height: 70vh; z-index: 490; border-radius: 0 0 14px 14px;
+      }
+      .sidebar.open { display: block; }
+      .edition-pill, .hide-sm { display: none !important; }
+      .dialogue { padding: 11px 13px; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-next { text-align: left; }
       .sim-canvases { grid-template-columns: 1fr; }
     }
-    @media (max-width: 640px) {
-      section.card { padding: 1.35rem 1.1rem; }
-      .dlg { flex-direction: column; gap: 0.45rem; }
-      .dlg-avatar { width: auto; flex-direction: row; gap: 0.55rem; align-items: center; }
-      .dlg-name { margin-bottom: 0; }
-    }
-  </style>
+</style>
 </head>
-<body>
+<body class="">
   <div id="progress-bar"></div>
-
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div class="pill-row">
-          <span class="pill accent">Circuit Designer's Guide</span>
-          <span class="pill">Thermodynamic Computing</span>
-          <span class="pill">論文回路図 + インタラクティブ実験</span>
-        </div>
-        <button id="theme-toggle" class="theme-btn" type="button">ダークモード切替</button>
-      </div>
-      <h1>回路設計者のための Thermodynamic Computing 入門</h1>
-      <p class="hero-sub">
-        そもそも回路における<strong>「熱雑音」と「$k_B T / C$ 雑音」</strong>はどこから来るのか？ その基礎から出発し、熱雑音を計算エンジンへ変える Thermodynamic Computing を、やる夫とやらない夫の掛け合い・<em>Nature Communications</em> 掲載の実回路図・インタラクティブ2ノード回路シミュレータで一気通貫に解き明かします。
-      </p>
-      <div class="hero-meta">
-        <span>Updated: 2026-12-23</span>
-        <span>Technical Review: Gemini Carbon</span>
-        <span><a href="https://kentaroy47.github.io/">← kentaroy47.github.io</a></span>
-      </div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="menu-toggle" class="btn">☰ 目次</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand">やる夫で学ぶ Thermodynamic Computing【全7章】</span>
+      </a>
+      <span class="edition-pill">CIRCUIT EDITION</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn hide-sm" href="ch04.html#simulator">⚡ 実験室</a>
+      <a class="btn hide-sm" href="all.html">📄 全章表示</a>
+      <button id="theme-toggle" class="btn" title="ダーク／ライト切替">🌙</button>
     </div>
   </header>
 
   <div class="layout">
-    <aside class="toc" aria-label="目次">
-      <p class="toc-title">目次 / Contents</p>
-      <ul>
-        <li><a href="#intro">0. 熱雑音は敵かエンジンか</a></li>
-        <li><a href="#thermal-basics">1. 基礎：熱雑音と kT/C 雑音とは</a></li>
-        <li><a class="sub" href="#johnson-nyquist">1.1 そもそも回路の熱雑音とは</a></li>
-        <li><a class="sub" href="#ktc-derivation">1.2 なぜ kT/C 雑音が出るのか</a></li>
-        <li><a href="#why-now">2. なぜ今、熱力学計算なのか</a></li>
-        <li><a href="#rc-math">3. ランジュバン方程式＝ノイズ付きRC網</a></li>
-        <li><a class="sub" href="#one-node">3.1 1ノード「高さ×幅」の分岐点</a></li>
-        <li><a class="sub" href="#two-node">3.2 2ノード半回路法で G⁻¹ が出る！</a></li>
-        <li><a class="sub" href="#limits">3.3 符号制約・条件数・実機 SPU 回路図</a></li>
-        <li><a class="sub" href="#simulator">3.4 インタラクティブ実験室</a></li>
-        <li><a href="#pbit">4. 非線形と p-bit（確率的ビット）</a></li>
-        <li><a class="sub" href="#block-gibbs">4.1 同時更新の罠と2相ブロック更新</a></li>
-        <li><a class="sub" href="#landscape">4.2 業界動向（Extropic / Normal / 東北大）</a></li>
-        <li><a href="#what-can-compute">5. 結局、何が計算できるのか？</a></li>
-        <li><a href="#four-hells">6. 実シリコンの「4つの地獄」と対策</a></li>
-        <li><a href="#summary">7. まとめ：ノイズの錬金術</a></li>
-        <li><a href="#references">参考文献・図版クレジット</a></li>
-      </ul>
-    </aside>
+    <nav class="sidebar" id="sidebar" aria-label="目次">
+      <div class="sidebar-title">Chapters / 章別目次</div>
+<a class="toc-link active" href="index.html">🏠 表紙・全体ロードマップ</a>
+<a class="toc-link" href="ch01.html">第1章：回路の熱雑音と kT/C 雑音の基礎</a>
+<a class="toc-link" href="ch02.html">第2章：なぜ今、熱力学計算なのか？</a>
+<a class="toc-link" href="ch03.html">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</a>
+<a class="toc-link" href="ch04.html">第4章：実機 SPU 回路図とライブ実験室</a>
+<a class="toc-link" href="ch05.html">第5章：p-bit（確率的ビット）と 2相ブロック更新</a>
+<a class="toc-link" href="ch06.html">第6章：結局何が計算できる？（応用・限界・動向）</a>
+<a class="toc-link" href="ch07.html">第7章：実シリコン実装の「4つの地獄」と対策</a>
+<a class="toc-link" href="appendix.html">📊 確認ドリル・参考文献・レビュー履歴</a>
+<hr class="sidebar-sep">
+<a class="toc-link" href="all.html">📄 全章まとめ表示（検索用）</a>
+<a class="toc-link" href="https://kentaroy47.github.io/">← kentaroy47.github.io</a>
+    </nav>
+    <main class="content">
+
+<h1 class="doc-title">やる夫で学ぶ Thermodynamic Computing【全7章】</h1>
+<p class="doc-subtitle">── 抵抗の熱雑音・<code>k_B T / C</code> の基礎から、半回路法で導く逆行列 <code>G⁻¹</code>、実論文回路図、<code>p-bit</code>、実シリコンの 4 つの地獄まで ──</p>
+<div class="callout"><div class="callout-badge">NOTE</div>
+<p class="md-p"><strong>この読み物について（図版 8 枚：<em>Nature Communications</em> 一次論文回路図 4 点含む／ブラウザ実験室／確認ドリル付き／Gemini Carbon 技術レビュー済み）</strong></p>
+<p class="md-p">「熱雑音を敵ではなく計算エンジンとして使う」Thermodynamic Computing を、アナログ・ミックスドシグナル回路設計者の視点（<code>4kTR</code>、<code>k_B T / C</code>、半回路法、メタスタビリティ、多相クロック、$V_{th}$ ミスマッチ）で一気通貫に解き明かします。</p>
+</div>
+
+<div class="cast-grid">
+  <div class="cast-card yaruo">
+    <div class="cast-title"><code>（　＾ω＾）</code> やる夫</div>
+    <div class="cast-desc">回路設計の現場目線で「なんで <code>R</code> が消えるんだお？」「テープアウトしたら地獄じゃね？」「結局何が計算できるんだお？」と鋭くツッコむ質問役。</div>
+  </div>
+  <div class="cast-card yaranaio">
+    <div class="cast-title"><code>（　´_ゝ`）</code> やらない夫</div>
+    <div class="cast-desc">アナログ IC と統計物理をつなぐ解説役。ランジュバン方程式やボルツマン分布を、回路屋おなじみの KCL・半回路法・実論文図へ翻訳して解説する。</div>
+  </div>
+</div>
+
+<div class="hero-actions">
+  <a class="btn btn-primary" href="ch01.html">🚀 第 1 章から読み始める →</a>
+  <a class="btn" href="ch04.html#simulator">⚡ 2ノード回路シミュレータで遊ぶ</a>
+  <a class="btn" href="all.html">📄 全章 1 ページで開く（Ctrl+F 検索）</a>
+</div>
+
+<h2 class="chapter-h2">全体ロードマップ：kT/C 雑音から熱力学チップまで</h2>
+<div class="mermaid-card"><div class="mermaid">
+flowchart LR
+  A["第1章 基礎&lt;br&gt;熱雑音 4kTR&lt;br&gt;kT/C ＝ ボルツマン分布"] --&gt; B["第2章 動機&lt;br&gt;デジタルの罰金&lt;br&gt;確率 AI の電力壁"]
+  B --&gt; C["第3章 線形回路&lt;br&gt;固定ノイズ S₀&lt;br&gt;半回路法 → G⁻¹"]
+  C --&gt; D["第4章 実機・実験&lt;br&gt;8セル SPU 回路図&lt;br&gt;ブラウザ実験室"]
+  D --&gt; E["第5章 非線形素子&lt;br&gt;1T-1MTJ / CMOS p-bit&lt;br&gt;2相ブロック更新"]
+  E --&gt; F["第6章 応用と限界&lt;br&gt;何が計算できる?&lt;br&gt;Extropic / Normal"]
+  F --&gt; G["第7章 実装の現実&lt;br&gt;ミスマッチ・1/f&lt;br&gt;ADC・配線地獄"]
+</div></div>
+
+<hr class="section-divider">
+<h2 class="chapter-h2">各章メニュー（全 7 章 ＋ 付録）</h2>
+<div class="chap-grid">
+<a class="chap-card" href="ch01.html"><div class="chap-num">Chapter 01</div><div class="chap-name">第1章：回路の熱雑音と kT/C 雑音の基礎</div><div class="chap-sub">自由電子のブラウン運動・4kTR と 4kTG・RC 積分とエネルギー等分配則・容量別ノイズ実効値</div></a>
+<a class="chap-card" href="ch02.html"><div class="chap-num">Chapter 02</div><div class="chap-name">第2章：なぜ今、熱力学計算なのか？</div><div class="chap-sub">デジタル CMOS の「熱に逆らう罰金」・ランドアワー限界・デジタル vs 量子 vs 熱力学比較</div></a>
+<a class="chap-card" href="ch03.html"><div class="chap-num">Chapter 03</div><div class="chap-name">第3章：ランジュバン方程式と半回路法で G⁻¹ を導く</div><div class="chap-sub">KCL とランジュバン方程式・片側 PSD「高さ×幅」の分岐点・2ノード半回路法・論文 Fig. 5</div></a>
+<a class="chap-card" href="ch04.html"><div class="chap-num">Chapter 04</div><div class="chap-name">第4章：実機 SPU 回路図とライブ実験室</div><div class="chap-sub">全差動たすき掛け・トランス極性切替・条件数 κ・Normal Computing 実機 PCB・ブラウザ実験室</div></a>
+<a class="chap-card" href="ch05.html"><div class="chap-num">Chapter 05</div><div class="chap-name">第5章：p-bit（確率的ビット）と 2相ブロック更新</div><div class="chap-sub">メタスタビリティ・1T-1MTJ 論文回路図・シグモイドと tanh・同時更新の罠とグラフ彩色</div></a>
+<a class="chap-card" href="ch06.html"><div class="chap-num">Chapter 06</div><div class="chap-name">第6章：結局何が計算できる？（応用・限界・動向）</div><div class="chap-sub">5大計算プリミティブ・向かない計算の現実ライン・Extropic / Normal / 東北大の現在地</div></a>
+<a class="chap-card" href="ch07.html"><div class="chap-num">Chapter 07</div><div class="chap-name">第7章：実シリコン実装の「4つの地獄」と対策</div><div class="chap-sub">kT/C vs Vth ミスマッチ電力収支・1/f ノイズと電源相関・ADC と 1/√M の壁・配線地獄</div></a>
+<a class="chap-card" href="appendix.html"><div class="chap-num">Appendix</div><div class="chap-name">📊 確認ドリル・参考文献・レビュー履歴</div><div class="chap-sub">回路設計者向け確認ドリル（全4問・折りたたみ解答付き）・引用論文一覧・Carbon レビュー要点</div></a>
+</div>
 
-    <main>
-      <!-- Section 00 -->
-      <section id="intro" class="card">
-        <h2><span class="sec-num">00</span>プロローグ：熱雑音は「敵」か「エンジン」か？</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>なぁやらない夫、最近『Thermodynamic Computing（熱力学コンピューティング）』って言葉をニュースでよく見るんだお。これって何だお？ GPUの排熱でお湯でも沸かすエコ技術なのかお？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>ある意味、真逆だな。排熱を捨てるんじゃなくて、<strong>回路の中で勝手に湧いてくる『熱雑音（サーマルノイズ）』そのものを計算エンジンとして使っちまおう</strong>、っていう新しい計算アーキテクチャだ。</p>
-          </div>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>はぁ！？　熱雑音って、あのアナログ屋が血の涙を流して潰してるジリジリしたノイズのことかお！？　あんなノイズで計算するなんて正気かお！？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>回路設計者ほど最初はそう反応するんだよな。だが実は、<strong>「そもそも回路における熱雑音とは何なのか」「なぜ RC 回路から $k_B T / C$ 雑音が出てくるのか」</strong>を一度ちゃんと見直すだけで、熱力学コンピューティングの正体が驚くほどスッキリ見えるようになるんだぜ。まずはそこから復習しよう！</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 01 (NEW!) -->
-      <section id="thermal-basics" class="card">
-        <h2><span class="sec-num">01</span>基礎のおさらい：そもそも「回路の熱雑音」と「$k_B T / C$ 雑音」とは？</h2>
-
-        <h3 id="johnson-nyquist">1.1 そもそも回路における「熱雑音（ジョンソン・ナイキスト雑音）」とは？</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>言われてみると、普段 SPICE で <code>.noise</code> を回してるくせに根本をちゃんと考えたことなかったお。そもそも『熱雑音』って、電源のスイッチングノイズとか外からの電波（EMI）とは何が違うんだお？ 電池を外して完璧なシールドルームに閉じ込めたら消えるのかお？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p><strong>絶対に消えない</strong>んだぜ。電源も信号もゼロでシールドルームに閉じ込めても、抵抗の温度が絶対零度（$0\text{ K}$）でない限り、抵抗の中の自由電子は周囲の熱エネルギー $k_B T$ をもらって四方八方にランダムに暴れ回っている（ブラウン運動）。</p>
-            <p>長い時間平均をとれば右へ行く電子と左へ行く電子は同じ数だから DC 電流は 0 だが、<strong>ミクロな一瞬一瞬を切り取ると電子の密度にわずかな偏りが生じ、抵抗の両端にランダムな電圧・電流がジリジリ湧き続ける</strong>。これが<strong>熱雑音（ジョンソン・ナイキスト雑音）</strong>だ。</p>
-          </div>
-        </div>
-
-        <div class="math-box">
-          <div class="math-label">理想抵抗 R（コンダクタンス G = 1/R）の熱雑音等価モデル（片側パワースペクトル密度）</div>
-          $$\text{テブナン等価（直列雑音電圧源）}:\quad S_V(f) = \frac{\overline{v_n^2}}{\Delta f} = 4 k_B T R \;\;[\text{V}^2/\text{Hz}]$$
-          $$\text{ノートン等価（並列雑音電流源）}:\quad S_I(f) = \frac{\overline{i_n^2}}{\Delta f} = \frac{4 k_B T}{R} = 4 k_B T G \;\;[\text{A}^2/\text{Hz}]$$
-        </div>
-
-        <div class="callout teal">
-          <div class="callout-title">回路設計者が押さえるべき熱雑音の 4つの性質</div>
-          <ul>
-            <li><strong>ホワイトノイズ（周波数が真っ平ら）</strong>：量子効果が出るテラヘルツ帯（$h f \sim k_B T$、室温で約 $6\text{ THz}$）よりずっと低い電子回路の全帯域で、PSD は周波数によらずフラット。</li>
-            <li><strong>ガウス分布（正規分布）</strong>：無数の電子のランダム衝突の足し合わせ（中心極限定理）なので、瞬時電圧のヒストグラムは綺麗なガウス分布になる。</li>
-            <li><strong>肌感覚の定番数字</strong>：室温（$T = 300\text{ K}$、$k_B T \approx 4.14 \times 10^{-21}\text{ J}$）の <strong>$1\text{ k}\Omega$ 抵抗</strong>が出す熱雑音電圧密度は <strong>$\sqrt{4 k_B T R} \approx 4.07\text{ nV}/\sqrt{\text{Hz}}$</strong>（電流密度は $4.07\text{ pA}/\sqrt{\text{Hz}}$）。</li>
-            <li><strong>理想キャパシタ $C$ やインダクタ $L$ 単体は熱雑音を出さない！</strong>：雑音を生むのは「電気エネルギーを熱へ散逸させる素子（抵抗成分 $R$ や MOSFET チャネル抵抗）」だけ。エネルギー散逸があるところには必ず熱ゆらぎが対になって現れる——これこそ物理学でいう<strong>揺動散逸定理（Fluctuation-Dissipation Theorem）</strong>の最も身近な姿だ。</li>
-          </ul>
-        </div>
-
-        <h3 id="ktc-derivation">1.2 RC 回路からどうして「$k_B T / C$ 雑音」が出てくるのか？（2つの導出ルート）</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>ちょっと待って、やらない夫！ 抵抗 $R$ だけがノイズを出してキャパシタ $C$ はノイズを出さないなら、抵抗 $R$ とキャパシタ $C$ を直列に繋いだ RC ローパスフィルタの出力 $V_{\text{out}}$ のノイズは、<strong>$R$ をうんと小さくすればほぼゼロにできるんじゃないかお！？</strong></p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>そこがアナログ回路最大の不思議であり、ADC やスイッチトキャパシタ回路の設計者を何十年も泣かせてきた超有名公式<strong>「$k_B T / C$ 雑音」</strong>だ！ しかも導出ルートが<strong>「回路理論（周波数積分）」</strong>と<strong>「熱力学（エネルギー等分配則）」</strong>の2つあって、この2つがピッタリ一致する瞬間に熱力学コンピューティングの本質が見えるんだぜ。</p>
-          </div>
-        </div>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 860 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抵抗の熱雑音等価回路とRCローパスフィルタからのkT/C雑音の2つの導出ルート">
-            <style>
-              .t { font-family: "Noto Sans JP", "Inter", sans-serif; fill: var(--svg-ink); }
-              .m { font-family: "JetBrains Mono", monospace; fill: var(--svg-ink); }
-            </style>
-            <!-- Left Card: Physical origin & Equivalent circuits -->
-            <rect x="8" y="8" width="404" height="349" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="24" y="34" class="t" font-size="13.5" font-weight="800">① 熱雑音の正体と等価回路モデル</text>
-
-            <!-- Resistor thermal motion box -->
-            <rect x="26" y="48" width="368" height="84" rx="9" fill="var(--warn-soft)" stroke="#d97706" stroke-width="1.3"/>
-            <text x="40" y="68" class="t" font-size="11.5" font-weight="700" fill="#d97706">温度 T &gt; 0 K の抵抗体：自由電子のブラウン運動</text>
-            <!-- Random electron dots & arrows -->
-            <circle cx="72" cy="96" r="5" fill="#2563eb"/><line x1="77" y1="96" x2="96" y2="87" stroke="#2563eb" stroke-width="1.6"/>
-            <circle cx="132" cy="108" r="5" fill="#2563eb"/><line x1="127" y1="108" x2="110" y2="95" stroke="#2563eb" stroke-width="1.6"/>
-            <circle cx="188" cy="92" r="5" fill="#2563eb"/><line x1="193" y1="94" x2="212" y2="108" stroke="#2563eb" stroke-width="1.6"/>
-            <circle cx="252" cy="106" r="5" fill="#2563eb"/><line x1="255" y1="101" x2="269" y2="85" stroke="#2563eb" stroke-width="1.6"/>
-            <circle cx="318" cy="94" r="5" fill="#2563eb"/><line x1="313" y1="96" x2="295" y2="106" stroke="#2563eb" stroke-width="1.6"/>
-            <text x="210" y="124" text-anchor="middle" class="t" font-size="10.5" fill="var(--svg-muted)">平均電流 = 0 だが、瞬時的な偏りで電圧がジリジリ揺らぐ</text>
-
-            <!-- Thevenin box -->
-            <rect x="26" y="146" width="368" height="92" rx="9" fill="var(--surface-alt)" stroke="var(--svg-grid)" stroke-width="1.1"/>
-            <text x="40" y="166" class="t" font-size="11.5" font-weight="800" fill="#2563eb">テブナン等価（直列雑音電圧源）</text>
-            <line x1="46" y1="204" x2="86" y2="204" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <circle cx="104" cy="204" r="17" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.8"/>
-            <text x="104" y="208" text-anchor="middle" class="m" font-size="11" fill="#2563eb" font-weight="700">v_n</text>
-            <line x1="121" y1="204" x2="150" y2="204" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <rect x="150" y="192" width="54" height="24" rx="4" fill="var(--svg-card)" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <text x="177" y="208" text-anchor="middle" class="m" font-size="11">R</text>
-            <line x1="204" y1="204" x2="236" y2="204" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <text x="248" y="198" class="m" font-size="11.5" font-weight="700" fill="#2563eb">S_V = 4 k_B T R</text>
-            <text x="248" y="218" class="t" font-size="10.5" fill="var(--svg-muted)">1 kΩ @ 300K → 4.07 nV/√Hz</text>
-
-            <!-- Norton box -->
-            <rect x="26" y="250" width="368" height="94" rx="9" fill="var(--surface-alt)" stroke="var(--svg-grid)" stroke-width="1.1"/>
-            <text x="40" y="270" class="t" font-size="11.5" font-weight="800" fill="#0d9488">ノートン等価（並列雑音電流源）</text>
-            <line x1="70" y1="286" x2="196" y2="286" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <line x1="70" y1="332" x2="196" y2="332" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <line x1="100" y1="286" x2="100" y2="294" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <circle cx="100" cy="309" r="14" fill="var(--svg-card)" stroke="#0d9488" stroke-width="1.8"/>
-            <text x="100" y="313" text-anchor="middle" class="m" font-size="10" fill="#0d9488" font-weight="700">i_n</text>
-            <line x1="100" y1="323" x2="100" y2="332" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="162" y1="286" x2="162" y2="294" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <rect x="148" y="294" width="28" height="30" rx="3" fill="var(--svg-card)" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <text x="162" y="313" text-anchor="middle" class="m" font-size="10">G</text>
-            <line x1="162" y1="324" x2="162" y2="332" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <text x="214" y="304" class="m" font-size="11.5" font-weight="700" fill="#0d9488">S_I = 4 k_B T G</text>
-            <text x="214" y="324" class="t" font-size="10.5" fill="var(--svg-muted)">※理想 C・L 単体は雑音ゼロ</text>
-
-            <!-- Right Card: kT/C derivation via LPF integral vs Equipartition -->
-            <rect x="426" y="8" width="426" height="349" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="442" y="34" class="t" font-size="13.5" font-weight="800">② RC 回路で k_B T / C 雑音が出る 2 つのルート</text>
-
-            <!-- Small Series RC Schematic -->
-            <line x1="454" y1="86" x2="482" y2="86" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <circle cx="498" cy="86" r="15" fill="var(--accent-soft)" stroke="#2563eb" stroke-width="1.6"/>
-            <text x="498" y="90" text-anchor="middle" class="m" font-size="10" fill="#2563eb" font-weight="700">v_n</text>
-            <line x1="513" y1="86" x2="540" y2="86" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <rect x="540" y="75" width="48" height="22" rx="3" fill="var(--surface-alt)" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <text x="564" y="90" text-anchor="middle" class="m" font-size="10.5">R</text>
-            <line x1="588" y1="86" x2="644" y2="86" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <circle cx="626" cy="86" r="3.5" fill="#0d9488"/>
-            <text x="652" y="90" class="m" font-size="11.5" fill="#0d9488" font-weight="700">V_out</text>
-            <line x1="626" y1="86" x2="626" y2="105" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="613" y1="105" x2="639" y2="105" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <line x1="613" y1="114" x2="639" y2="114" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <text x="645" y="114" class="m" font-size="10.5">C</text>
-            <line x1="626" y1="114" x2="626" y2="132" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="454" y1="86" x2="454" y2="132" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="444" y1="132" x2="646" y2="132" stroke="var(--svg-ink)" stroke-width="1.8"/>
-
-            <!-- Equipartition callout top-right -->
-            <rect x="702" y="54" width="136" height="84" rx="8" fill="var(--accent-2-soft)" stroke="#0d9488" stroke-width="1.4"/>
-            <text x="770" y="74" text-anchor="middle" class="t" font-size="11" font-weight="800" fill="#0d9488">ルート② 熱力学</text>
-            <text x="770" y="94" text-anchor="middle" class="m" font-size="10.5">&lt;½ C V²&gt; = ½ k_B T</text>
-            <text x="770" y="112" text-anchor="middle" class="m" font-size="11" fill="#0d9488" font-weight="700">⇒ &lt;V²&gt; = k_B T / C</text>
-            <text x="770" y="129" text-anchor="middle" class="t" font-size="9.5" fill="var(--svg-muted)">積分ゼロ・3秒で導出!</text>
-
-            <!-- Spectrum curve vs equivalent rectangle (Route 1) -->
-            <text x="444" y="160" class="t" font-size="11.5" font-weight="800" fill="#2563eb">ルート① 回路理論：1次RCローパス出力の周波数積分</text>
-            <line x1="468" y1="274" x2="828" y2="274" stroke="var(--svg-ink)" stroke-width="1.3"/>
-            <line x1="468" y1="274" x2="468" y2="176" stroke="var(--svg-ink)" stroke-width="1.3"/>
-            <text x="810" y="290" class="m" font-size="10.5">f</text>
-            <text x="434" y="188" class="m" font-size="10">S_out</text>
-
-            <!-- Equivalent rectangle: height = 84 (y=190 to 274), width = 157 (x=468 to 625) -->
-            <rect x="468" y="190" width="157" height="84" fill="var(--svg-fill-b)" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,3"/>
-            <!-- True Lorentzian curve 1/(1+(f/fc)^2) with fc at x=468+100=568 -->
-            <path d="M 468 190 Q 512 192, 540 212 T 568 232 T 625 258 T 720 270 L 818 273 L 818 274 L 468 274 Z" fill="var(--svg-fill-a)" stroke="none"/>
-            <path d="M 468 190 Q 512 192, 540 212 T 568 232 T 625 258 T 720 270 L 818 273" fill="none" stroke="#2563eb" stroke-width="2.4"/>
-
-            <!-- Labels for fc and ENBW -->
-            <line x1="568" y1="232" x2="568" y2="278" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
-            <text x="568" y="292" text-anchor="middle" class="m" font-size="10" fill="#2563eb">f_c = 1/(2πRC)</text>
-            <line x1="625" y1="270" x2="625" y2="278" stroke="#0d9488" stroke-width="1.5"/>
-            <text x="665" y="292" text-anchor="middle" class="m" font-size="10" fill="#0d9488">Δf_eq = (π/2)f_c = 1/(4RC)</text>
-            <text x="475" y="184" class="m" font-size="10.5" fill="#2563eb" font-weight="700">高さ = 4 k_B T R</text>
-            <text x="636" y="218" class="t" font-size="10.5" fill="#0d9488" font-weight="700">曲線の下の面積 ＝</text>
-            <text x="636" y="234" class="t" font-size="10.5" fill="#0d9488" font-weight="700">点線矩形の面積</text>
-
-            <!-- Bottom equation summary -->
-            <rect x="442" y="304" width="394" height="40" rx="8" fill="var(--accent-soft)"/>
-            <text x="639" y="329" text-anchor="middle" class="m" font-size="12" fill="#2563eb" font-weight="700">面積 = (4 k_B T R) × (1 / 4RC) = k_B T / C （Rが完全消滅!）</text>
-          </svg>
-          <figcaption>
-            <strong>図1：抵抗の熱雑音等価モデル（左）と、RC 回路から $k_B T / C$ 雑音が生まれる2つの導出ルート（右）。</strong>
-            1次 RC ローパスフィルタの伝達関数 $|H(f)|^2 = \frac{1}{1+(f/f_c)^2}$ を全周波数で積分した面積は、高さ $4k_B T R$ × 等価帯域幅 $\Delta f_{\text{eq}} = \frac{\pi}{2} f_c = \frac{1}{4RC}$ の矩形面積と厳密に一致し、抵抗 $R$ が約分されて消える。
-          </figcaption>
-        </figure>
-
-        <div class="math-box">
-          <div class="math-label">2つの導出ルートが同じ結論「k_B T / C」で合流する</div>
-          $$\text{ルート①（回路理論・周波数積分）}:\quad \langle V_{\text{out}}^2 \rangle = \int_0^\infty \frac{4 k_B T R}{1 + (2\pi f R C)^2}\,df = 4 k_B T \cancel{R} \cdot \underbrace{\frac{\pi}{2}\cdot\frac{1}{2\pi \cancel{R} C}}_{\Delta f_{\text{eq}} = \frac{1}{4RC}} = \frac{k_B T}{C}$$
-          $$\text{ルート②（熱力学・等分配則とボルツマン分布）}:\quad \left\langle \frac{1}{2} C V^2 \right\rangle = \frac{1}{2} k_B T \;\Longrightarrow\; P(V) \propto \exp\!\left(-\frac{\frac{1}{2} C V^2}{k_B T}\right) = \mathcal{N}\!\left(0,\;\frac{k_B T}{C}\right)$$
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>うおおおおお！！ そういうことかお！！</p>
-            <p>① 回路理論で見ると、$R$ を小さくしてノイズ密度 $4 k_B T R$ を下げても、カットオフ $f_c = 1/(2\pi R C)$ が広がって高周波ノイズを余計に拾っちゃうから、<strong>掛け算の面積 $k_B T / C$ が変わらない</strong>んだお！ だからサンプル＆ホールド回路でスイッチをオフにした瞬間も、スイッチのオン抵抗 $R_{\text{on}}$ の値に関係なく $\langle V^2 \rangle = k_B T / C$ がそのままホールド容量に凍りつくんだお！</p>
-            <p>② そして熱力学で見ると、<strong>普段アナログ設計で散々苦しめられてる $k_B T / C$ 雑音って、実は「キャパシタの静電エネルギー $U(V)=\frac{1}{2}CV^2$ が室温の熱平衡でボルツマン分布に従ってる姿」そのもの</strong>だったのかお！！ だから抵抗 $R$ は熱の出し入れの速さ（時定数 $\tau = RC$）を決めるだけで、最終的な確率分布には出てこないんだお！！</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>完璧な理解だ！ つまり俺たち回路屋は、<strong>「RC回路を放置するだけで勝手にボルツマン分布 $\exp(-U/k_B T)$ からガウス乱数をサンプリングしてくれる物理現象」を、毎日 $k_B T / C$ 雑音として目の前で見ていた</strong>わけだ。ちなみに室温（$300\text{ K}$）での $k_B T / C$ 雑音の実効値の目安も頭に入れておくと、第6章のリアルな回路設計の話が一気にわかりやすくなるぞ。</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>キャパシタ容量 $C$</th>
-                <th>$k_B T / C$ 雑音の実効値 $\sqrt{k_B T / C}$（$T = 300\text{ K}$）</th>
-                <th>回路設計でのスケール感</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>$1\text{ pF}$</strong></td>
-                <td>$64.4\ \mu\text{V}_{\text{rms}}$</td>
-                <td>高精度 SAR ADC のサンプリング容量クラス（約 12–14 bit 級の熱雑音フロア）</td>
-              </tr>
-              <tr>
-                <td><strong>$10\text{ fF}$</strong></td>
-                <td><strong>$0.64\text{ mV}_{\text{rms}}$</strong></td>
-                <td>先端 CMOS のゲート／配線容量クラス（トランジスタの $V_{th}$ ミスマッチ数 mV より小さい！）</td>
-              </tr>
-              <tr>
-                <td><strong>$1\text{ fF}$</strong></td>
-                <td>$2.04\text{ mV}_{\text{rms}}$</td>
-                <td>最小サイズ論理ゲート付近の微小ノード容量</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Section 02 -->
-      <section id="why-now" class="card">
-        <h2><span class="sec-num">02</span>なぜ今、熱力学コンピューティングなのか？</h2>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>いま $k_B T / C$ 雑音の正体を見たところで、現代のデジタル CMOS がなぜあんなに電力を食っているのか思い出してみろ。</p>
-          </div>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>クロックごとに負荷容量 $C$ を充放電して $P = \alpha C V_{DD}^2 f$ で熱を捨ててるからだお。最近はリーク電流もエグいお。</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>じゃあ、なんで $V_{DD}$ を数 mV まで下げられないんだ？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>さっき計算した通り、微小ノードじゃ $k_B T / C$ ノイズが mV オーダーで暴れてるから、$V_{DD}$ を下げすぎると熱雑音で 0 と 1 が勝手にひっくり返るからだお！ だからエネルギー障壁を熱エネルギー（$k_B T \approx 26\text{ meV}$、ランドアワー限界 $k_B T \ln 2 \approx 2.9 \times 10^{-21}\text{ J}$）より何万倍も高くして、無理やり決定論を守ってるんだお。</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>まさにそこだ。デジタル計算は<strong>『熱ゆらぎに逆らうための罰金』</strong>を毎クロック払い続けている。ところが、いまデータセンターの電力を食い潰している生成AI（拡散モデル、エネルギーベースモデル、ベイズ推論）や組み合わせ最適化って、実は<strong>『確率分布からサンプリングする計算』</strong>がど真ん中なんだ。</p>
-          </div>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>あ……！　デジタルGPUって、高い電力を払って熱雑音を完全に潰したくせに、その上で<strong>『わざわざ膨大な演算をして擬似乱数（PRNG）を作り直して』</strong>確率的なAIを回してるのかお！？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>その通り。マッチポンプもいいとこだろ？ だったら発想を逆転して、<strong>『さっきの $k_B T / C$ のように、自然の熱雑音（あるいは増幅して制御した実効温度 $T_{\text{eff}}$ のゆらぎ）で勝手にボルツマン分布へ落ち着く物理回路そのものを計算器にしてしまえ』</strong>というのが熱力学コンピューティングだ。</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>比較項目</th>
-                <th>デジタル (CPU / GPU)</th>
-                <th>量子コンピュータ</th>
-                <th>熱力学コンピュータ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>基本単位</strong></td>
-                <td>Bit（0 または 1 に固定）</td>
-                <td>Qubit（複素振幅の重ね合わせ）</td>
-                <td>連続ノード電圧 / p-bit（確率的に揺らぐ 1-bit）</td>
-              </tr>
-              <tr>
-                <td><strong>熱雑音の扱い</strong></td>
-                <td><strong>最大の敵</strong>（高 $V_{DD}$ で封じ込める）</td>
-                <td><strong>致命的な敵</strong>（デコヒーレンス）</td>
-                <td><strong>計算エンジンそのもの</strong>（並列エントロピー源）</td>
-              </tr>
-              <tr>
-                <td><strong>動作温度・製造</strong></td>
-                <td>室温 / 標準CMOS</td>
-                <td>極低温（数 mK）が主流 / 特殊プロセス</td>
-                <td><strong>室温 / 標準CMOSプロセスで製造可能</strong></td>
-              </tr>
-              <tr>
-                <td><strong>得意分野</strong></td>
-                <td>汎用・高精度な決定論計算</td>
-                <td>量子化学・特定アルゴリズム</td>
-                <td><strong>生成AI・確率推論・サンプリング・最適化</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Section 03 -->
-      <section id="rc-math" class="card">
-        <h2><span class="sec-num">03</span>回路屋なら5秒でわかる数式：ランジュバン方程式 ＝ ノイズ付き RC / $g_m$-C 網</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>1ノードの RC 回路で $P(V) \propto \exp(-CV^2/2k_B T)$ が出るのは第1章で完全にわかったお！ じゃあ、それを複数ノードに広げて<strong>「実際の計算（逆行列や多次元ガウスサンプリング）」</strong>にするには、どんな回路を組めばいいんだお？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>論文では「過剰減衰ランジュバン方程式」なんて仰々しい名前で呼ばれるが、回路屋から見ればただの <strong>ノートン等価ノイズ源付きの多ノード KCL（キルヒホッフの電流則）</strong> だ。各ノードに接地容量 $C_0$、コンダクタンス行列 $\mathbf{G}$（抵抗網や $g_m$ セル網）、DCバイアス電流 $\mathbf{I}_{\text{bias}}$、ホワイトノイズ電流源 $\mathbf{i}_n(t)$ を繋ぐとこうなる。</p>
-          </div>
-        </div>
-
-        <div class="math-box">
-          <div class="math-label">多ノード回路の KCL ＝ 過剰減衰ランジュバン方程式</div>
-          $$C_0 \frac{d\mathbf{V}}{dt} = -\mathbf{G}\mathbf{V} + \mathbf{I}_{\text{bias}} + \mathbf{i}_n(t)$$
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>これ SPICE で <code>.tran</code> にノイズ乗せて回してるいつものRC回路網そのままだお！ DC平均はオームの法則で $\langle \mathbf{V} \rangle = \mathbf{G}^{-1}\mathbf{I}_{\text{bias}}$ だけど……おい待てやらない夫！ 第1章で<strong>「受動RC回路は抵抗 $R$（つまり $G$）が約分されて消えて $k_B T / C$ だけ残る」</strong>って習ったばっかりだお！ なんでゆらぎ $\Delta\mathbf{V} \equiv \mathbf{V} - \langle\mathbf{V}\rangle$ の共分散に <strong>$\mathbf{G}^{-1}$</strong> なんて出せるんだお！？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>最高のツッコミだ！ まさに第1章の $k_B T / C$ の式を 1 行だけひっくり返すトリックがある。回路屋おなじみの<strong>「片側PSD（面積＝高さ×幅）」</strong>と<strong>「半回路法（コモン／差動モード分解）」</strong>で完全に解き明かそう。</p>
-          </div>
-        </div>
-
-        <!-- 3.1 -->
-        <h3 id="one-node">3.1 まず1ノード回路：「面積 ＝ 高さ × 幅」の運命の分かれ道</h3>
-
-        <p>簡単のためまず $\mathbf{I}_{\text{bias}} = \mathbf{0}$（つまり $\Delta\mathbf{V} = \mathbf{V}$）とし、1ノードの並列 RC 回路（コンダクタンス $G = 1/R$、容量 $C_0$）に片側PSD $S_I\ [\text{A}^2/\text{Hz}]$ のホワイトノイズ電流源 $i_n$ が並列に入っているとする。図1と全く同じ計算（DC高さ × 等価帯域幅 ENBW）をノートン表現で書くとこうなる。</p>
-
-        <div class="math-box">
-          <div class="math-label">1ノード並列 RC 回路の全ノイズ分散（片側 PSD 統一）</div>
-          $$\underbrace{S_V(0)}_{\text{DCの高さ}} = S_I R^2 = \frac{S_I}{G^2}, \qquad \underbrace{\Delta f_{\text{eq}}}_{\text{ENBW}} = \frac{\pi}{2} f_c = \frac{\pi}{2}\cdot\frac{G}{2\pi C_0} = \frac{G}{4 C_0}$$
-          $$\Longrightarrow \quad \langle V^2 \rangle = S_V(0)\times \Delta f_{\text{eq}} = \frac{S_I}{G^2} \times \frac{G}{4 C_0} = \frac{S_I}{4 G C_0}$$
-        </div>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 860 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="パターンA受動熱雑音とパターンB固定ノイズ源のPSD面積比較">
-            <style>
-              .t { font-family: "Noto Sans JP", "Inter", sans-serif; fill: var(--svg-ink); }
-              .m { font-family: "JetBrains Mono", monospace; fill: var(--svg-ink); }
-            </style>
-            <!-- Left Card: Pattern A -->
-            <rect x="8" y="8" width="410" height="309" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="26" y="36" class="t" font-size="14" font-weight="800">パターンA：抵抗自身の熱雑音のみ（受動熱平衡）</text>
-            <text x="26" y="56" class="m" font-size="12" fill="var(--accent)">S_I = 4 k_B T G （G に比例してノイズも増える）</text>
-
-            <line x1="56" y1="226" x2="394" y2="226" stroke="var(--svg-ink)" stroke-width="1.4"/>
-            <line x1="56" y1="226" x2="56" y2="82" stroke="var(--svg-ink)" stroke-width="1.4"/>
-            <text x="372" y="245" class="m" font-size="11">f</text>
-            <text x="18" y="96" class="m" font-size="11">S_V(f)</text>
-
-            <rect x="56" y="116" width="110" height="110" fill="var(--svg-fill-a)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
-            <text x="64" y="110" class="m" font-size="11" fill="#2563eb" font-weight="700">G のとき：高さ H × 幅 W</text>
-
-            <rect x="56" y="171" width="220" height="55" fill="var(--svg-fill-b)" stroke="#0d9488" stroke-width="2.2"/>
-            <text x="174" y="164" class="m" font-size="11" fill="#0d9488" font-weight="700">2G にすると：高さ 1/2 × 幅 2倍</text>
-
-            <line x1="166" y1="222" x2="166" y2="232" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="150" y="246" class="m" font-size="10" fill="#2563eb">W</text>
-            <line x1="276" y1="222" x2="276" y2="232" stroke="#0d9488" stroke-width="1.5"/>
-            <text x="266" y="246" class="m" font-size="10" fill="#0d9488">2W</text>
-
-            <rect x="24" y="260" width="378" height="44" rx="8" fill="var(--surface-alt)"/>
-            <text x="213" y="279" text-anchor="middle" class="t" font-size="12" font-weight="700">面積（分散）は完全に一定！ G が約分されて消える</text>
-            <text x="213" y="297" text-anchor="middle" class="m" font-size="12" fill="var(--accent-2)" font-weight="700">&lt;V²&gt; = (4 k_B T G) / (4 G C_0) = k_B T / C_0</text>
-
-            <!-- Right Card: Pattern B -->
-            <rect x="442" y="8" width="410" height="309" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="460" y="36" class="t" font-size="14" font-weight="800">パターンB：外部から固定ノイズ源 S_0 を注入</text>
-            <text x="460" y="56" class="m" font-size="12" fill="var(--warn)">S_I = S_0 = const. （G と独立に固定！）</text>
-
-            <line x1="490" y1="226" x2="828" y2="226" stroke="var(--svg-ink)" stroke-width="1.4"/>
-            <line x1="490" y1="226" x2="490" y2="82" stroke="var(--svg-ink)" stroke-width="1.4"/>
-            <text x="806" y="245" class="m" font-size="11">f</text>
-            <text x="452" y="96" class="m" font-size="11">S_V(f)</text>
-
-            <rect x="490" y="106" width="110" height="120" fill="var(--svg-fill-a)" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
-            <text x="498" y="100" class="m" font-size="11" fill="#2563eb" font-weight="700">G のとき：高さ H × 幅 W</text>
-
-            <rect x="490" y="196" width="220" height="30" fill="var(--svg-fill-c)" stroke="#d97706" stroke-width="2.2"/>
-            <text x="608" y="186" class="m" font-size="11" fill="#d97706" font-weight="700">2G にすると：高さ 1/4 × 幅 2倍</text>
-
-            <line x1="600" y1="222" x2="600" y2="232" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="584" y="246" class="m" font-size="10" fill="#2563eb">W</text>
-            <line x1="710" y1="222" x2="710" y2="232" stroke="#d97706" stroke-width="1.5"/>
-            <text x="700" y="246" class="m" font-size="10" fill="#d97706">2W</text>
-
-            <rect x="458" y="260" width="378" height="44" rx="8" fill="var(--warn-soft)"/>
-            <text x="647" y="279" text-anchor="middle" class="t" font-size="12" font-weight="700">面積（分散）がちょうど 1/2 になる！ 1/G が生き残る</text>
-            <text x="647" y="297" text-anchor="middle" class="m" font-size="12" fill="var(--warn)" font-weight="700">&lt;V²&gt; = S_0 / (4 G C_0)  ∝  G⁻¹</text>
-          </svg>
-          <figcaption>
-            <strong>図2：等価矩形スペクトル（高さ $S_V(0)$ × 幅 $\Delta f_{\text{eq}}$）で見る $k_B T/C$ と $G^{-1}$ の違い。</strong>
-            抵抗を $G \to 2G$ にすると、受動抵抗の熱雑音 $S_I = 4k_B T G$ も2倍になるため高さは $1/2$、幅は $2$ 倍で面積は不変（左）。一方、ノイズ注入 $S_0$ を $G$ から切り離して固定すると高さが $1/4$ に落ちるため面積が $1/2$ になり、分散に $G^{-1}$ がそのまま現れる（右）。
-          </figcaption>
-        </figure>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>うおおおお！！ 第1章と並べて図で見ると一発だお！！ <strong>「$G$ を変えてもノイズ源 $S_0$ を変えなければ約分されず、高さ $1/G^2$ × 幅 $G$ で $1/G$ が生き残る」</strong>ってだけなのかお！</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>厳密に言うと、抵抗や $g_m$ セル自身の寄生熱雑音 $S_{I,\text{th}} = 4k_B T \gamma G$ もゼロではないから、実際の分散は $\frac{S_0}{4 C_0} G^{-1} + \frac{\gamma k_B T}{C_0}$ になる。誤差フロアを消すために、パターンBでは熱雑音を増幅したノイズ源などで <strong>$S_0 \gg 4k_B T \gamma G_{\max}$（実効温度 $T_{\text{eff}} \gg T$）</strong> に設定する（揺動散逸定理を意図的に破る非平衡定常状態だ）。</p>
-          </div>
-        </div>
-
-        <!-- 3.2 -->
-        <h3 id="two-node">3.2 2ノードに増やすと「コモン／差動モード分解（半回路法）」で逆行列 $\mathbf{G}^{-1}$ が出る！</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>1ノードで $1/G$ が出るのは100%わかったお。でも、ノードを2個以上に増やしたとき、<strong>なんでノード間の相関 $\langle V_1 V_2 \rangle$ までピタッと逆行列 $\mathbf{G}^{-1}$ になるんだお？</strong></p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>対称な2ノード回路を書いて、アナログ設計の伝家の宝刀<strong>「コモン／差動の半回路法」</strong>で斬ってみよう！</p>
-          </div>
-        </div>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2ノード結合回路とコモンモード・差動モード半回路分解および全差動たすき掛け">
-            <style>
-              .t { font-family: "Noto Sans JP", "Inter", sans-serif; fill: var(--svg-ink); }
-              .m { font-family: "JetBrains Mono", monospace; fill: var(--svg-ink); }
-            </style>
-            <rect x="8" y="8" width="536" height="176" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="24" y="32" class="t" font-size="13" font-weight="800">対称 2ノード結合回路（等振幅・無相関ノイズ i_n1, i_n2 を注入）</text>
-
-            <line x1="78" y1="74" x2="215" y2="74" stroke="var(--svg-ink)" stroke-width="2"/>
-            <rect x="215" y="62" width="110" height="24" rx="4" fill="var(--warn-soft)" stroke="#d97706" stroke-width="2"/>
-            <text x="270" y="79" text-anchor="middle" class="m" font-size="12" font-weight="700" fill="#d97706">G_12</text>
-            <line x1="325" y1="74" x2="466" y2="74" stroke="var(--svg-ink)" stroke-width="2"/>
-
-            <circle cx="145" cy="74" r="4" fill="#2563eb"/>
-            <text x="145" y="57" text-anchor="middle" class="m" font-size="13" font-weight="700" fill="#2563eb">V₁</text>
-            <circle cx="395" cy="74" r="4" fill="#0d9488"/>
-            <text x="395" y="57" text-anchor="middle" class="m" font-size="13" font-weight="700" fill="#0d9488">V₂</text>
-
-            <line x1="78" y1="74" x2="78" y2="95" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <circle cx="78" cy="113" r="17" fill="var(--surface-alt)" stroke="#2563eb" stroke-width="1.8"/>
-            <line x1="78" y1="123" x2="78" y2="103" stroke="#2563eb" stroke-width="1.8"/>
-            <polygon points="78,99 74,107 82,107" fill="#2563eb"/>
-            <text x="48" y="117" text-anchor="end" class="m" font-size="11" fill="#2563eb">i_n1</text>
-            <line x1="78" y1="130" x2="78" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="135" y1="74" x2="135" y2="94" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <rect x="123" y="94" width="24" height="38" rx="3" fill="var(--surface-alt)" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <text x="135" y="117" text-anchor="middle" class="m" font-size="10">G₀</text>
-            <line x1="135" y1="132" x2="135" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="184" y1="74" x2="184" y2="106" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="171" y1="106" x2="197" y2="106" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <line x1="171" y1="117" x2="197" y2="117" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <text x="202" y="116" class="m" font-size="10">C₀</text>
-            <line x1="184" y1="117" x2="184" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="62" y1="152" x2="200" y2="152" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <line x1="120" y1="158" x2="150" y2="158" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="128" y1="164" x2="142" y2="164" stroke="var(--svg-ink)" stroke-width="1.4"/>
-
-            <line x1="358" y1="74" x2="358" y2="106" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="345" y1="106" x2="371" y2="106" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <line x1="345" y1="117" x2="371" y2="117" stroke="var(--svg-ink)" stroke-width="2.2"/>
-            <text x="340" y="116" text-anchor="end" class="m" font-size="10">C₀</text>
-            <line x1="358" y1="117" x2="358" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="408" y1="74" x2="408" y2="94" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <rect x="396" y="94" width="24" height="38" rx="3" fill="var(--surface-alt)" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <text x="408" y="117" text-anchor="middle" class="m" font-size="10">G₀</text>
-            <line x1="408" y1="132" x2="408" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="466" y1="74" x2="466" y2="95" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <circle cx="466" cy="113" r="17" fill="var(--surface-alt)" stroke="#0d9488" stroke-width="1.8"/>
-            <line x1="466" y1="123" x2="466" y2="103" stroke="#0d9488" stroke-width="1.8"/>
-            <polygon points="466,99 462,107 470,107" fill="#0d9488"/>
-            <text x="490" y="117" class="m" font-size="11" fill="#0d9488">i_n2</text>
-            <line x1="466" y1="130" x2="466" y2="152" stroke="var(--svg-ink)" stroke-width="1.6"/>
-
-            <line x1="342" y1="152" x2="482" y2="152" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <line x1="393" y1="158" x2="423" y2="158" stroke="var(--svg-ink)" stroke-width="1.6"/>
-            <line x1="401" y1="164" x2="415" y2="164" stroke="var(--svg-ink)" stroke-width="1.4"/>
-
-            <rect x="558" y="8" width="294" height="176" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="574" y="32" class="t" font-size="12.5" font-weight="800">負の相関を作る：全差動たすき掛け</text>
-            <text x="574" y="50" class="t" font-size="11" fill="var(--svg-muted)">正の抵抗でもクロスカップルで +G_12 を実現</text>
-            <circle cx="606" cy="82" r="4" fill="#2563eb"/><text x="580" y="86" class="m" font-size="11" fill="#2563eb">V₁⁺</text>
-            <circle cx="606" cy="144" r="4" fill="#2563eb"/><text x="580" y="148" class="m" font-size="11" fill="#2563eb">V₁⁻</text>
-            <circle cx="804" cy="82" r="4" fill="#0d9488"/><text x="814" y="86" class="m" font-size="11" fill="#0d9488">V₂⁺</text>
-            <circle cx="804" cy="144" r="4" fill="#0d9488"/><text x="814" y="148" class="m" font-size="11" fill="#0d9488">V₂⁻</text>
-            <line x1="610" y1="82" x2="800" y2="144" stroke="#dc2626" stroke-width="2"/>
-            <line x1="610" y1="144" x2="800" y2="82" stroke="#dc2626" stroke-width="2"/>
-            <rect x="683" y="102" width="46" height="22" rx="4" fill="var(--danger-soft)" stroke="#dc2626" stroke-width="1.4"/>
-            <text x="706" y="117" text-anchor="middle" class="m" font-size="10.5" fill="#dc2626" font-weight="700">+G_c</text>
-            <text x="706" y="170" text-anchor="middle" class="t" font-size="11" fill="var(--svg-muted)">※非優対角行列には能動 g_m セルを使用</text>
-
-            <rect x="8" y="198" width="415" height="144" rx="12" fill="var(--svg-card)" stroke="#2563eb" stroke-width="1.4"/>
-            <text x="24" y="222" class="t" font-size="13" font-weight="800" fill="#2563eb">① コモンモード半回路：V_c = (V₁ + V₂) / √2</text>
-            <text x="24" y="244" class="t" font-size="12">同相ゆらぎ → 中央の G₁₂ に電流ゼロ（開放扱い！）</text>
-            <rect x="24" y="258" width="382" height="70" rx="8" fill="var(--accent-soft)"/>
-            <text x="40" y="280" class="m" font-size="12" font-weight="700">実効コンダクタンス： λ_c = G₀</text>
-            <text x="40" y="302" class="m" font-size="12" fill="#2563eb" font-weight="700">分散： &lt;V_c²&gt; = S₀ / (4 C₀ · G₀)</text>
-            <text x="40" y="320" class="t" font-size="11" fill="var(--svg-muted)">※大きいまま残る（一緒に揺れやすい）</text>
-
-            <rect x="437" y="198" width="415" height="144" rx="12" fill="var(--svg-card)" stroke="#0d9488" stroke-width="1.4"/>
-            <text x="453" y="222" class="t" font-size="13" font-weight="800" fill="#0d9488">② 差動モード半回路：V_d = (V₁ - V₂) / √2</text>
-            <text x="453" y="244" class="t" font-size="12">逆相ゆらぎ → G₁₂ の中央が仮想接地（2G₁₂ が並列に！）</text>
-            <rect x="453" y="258" width="382" height="70" rx="8" fill="var(--accent-2-soft)"/>
-            <text x="469" y="280" class="m" font-size="12" font-weight="700">実効コンダクタンス： λ_d = G₀ + 2 G₁₂</text>
-            <text x="469" y="302" class="m" font-size="12" fill="#0d9488" font-weight="700">分散： &lt;V_d²&gt; = S₀ / (4 C₀ · (G₀ + 2 G₁₂))</text>
-            <text x="469" y="320" class="t" font-size="11" fill="var(--svg-muted)">※強く抑え込まれる → 結果として V₁, V₂ に正の相関！</text>
-          </svg>
-          <figcaption>
-            <strong>図3：2ノード結合回路のコモン／差動半回路分解と全差動たすき掛け。</strong>
-            通常の半回路法 $V_{\text{cm}}=(V_1+V_2)/2,\ V_{\text{diff}}=V_1-V_2$ ではなく $1/\sqrt{2}$ の正規直交変換（ユニタリ変換）をとることで、変換前後で容量 $C_0$ とノイズPSD $S_0$ が不変のまま2つの独立な1ノードRC回路に分離できる。
-          </figcaption>
-        </figure>
-
-        <p>この2ノード回路のコンダクタンス行列は $\mathbf{G} = \begin{pmatrix} G_0 + G_{12} & -G_{12} \\ -G_{12} & G_0 + G_{12} \end{pmatrix}$ だ。入力ノイズ $i_{n1}, i_{n2}$ は同じ強さ $S_0$ で無相関なので、$1/\sqrt{2}$ で変換したコモン／差動電流ノイズ $i_c, i_d$ も<strong>同じ強さ $S_0$ で完全無相関</strong>になる。あとは各モードに3.1節の公式を当てはめ、元の $V_1 = (V_c + V_d)/\sqrt{2},\ V_2 = (V_c - V_d)/\sqrt{2}$ に戻すだけ（$\langle V_c V_d \rangle = 0$）：</p>
-
-        <div class="math-box">
-          <div class="math-label">半回路の結果を元の座標 (V₁, V₂) に戻すと…</div>
-          $$\langle V_1^2 \rangle = \frac{\langle V_c^2 \rangle + \langle V_d^2 \rangle}{2} = \frac{S_0}{4 C_0}\cdot\frac{G_0 + G_{12}}{G_0(G_0 + 2 G_{12})}, \qquad \langle V_1 V_2 \rangle = \frac{\langle V_c^2 \rangle - \langle V_d^2 \rangle}{2} = \frac{S_0}{4 C_0}\cdot\frac{G_{12}}{G_0(G_0 + 2 G_{12})}$$
-          $$\mathbf{G}^{-1} = \frac{1}{G_0(G_0 + 2 G_{12})}\begin{pmatrix} G_0 + G_{12} & G_{12} \\ G_{12} & G_0 + G_{12} \end{pmatrix} \quad\Longrightarrow\quad \langle \Delta\mathbf{V}\Delta\mathbf{V}^T \rangle = \frac{S_0}{4 C_0}\,\mathbf{G}^{-1}$$
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>うわああああ！！ 対角成分 $\langle V_1^2 \rangle$ も非対角成分 $\langle V_1 V_2 \rangle$ も、<strong>1文字の狂いもなく $\frac{S_0}{4C_0}\mathbf{G}^{-1}$ と完全一致してるお！！</strong> これ、実際の論文にも本当にこんな回路図が載ってるのかお？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>載ってるどころか、まさに <strong>Normal Computing が 2025 年に <em>Nature Communications</em> へ発表した論文の Fig. 5</strong> を見てみろ！ 今やったのと<strong>寸分違わぬ2ノード抵抗結合回路 $(I_{n1}, R_1, C_1, R_{12}, C_2, R_2, I_{n2})$</strong> がそのまま描かれていて、さらに 24×24 行列の逆行列推定が $10^1 \to 10^6$ サンプルで $1/\sqrt{M}$ 則に従って収束する結果まで実証されているんだぜ！</p>
-          </div>
-        </div>
-
-        <!-- Cited Paper Figure 1: Melanson et al. 2025 Fig. 5 -->
-        <figure class="paper-fig">
-          <div class="paper-fig-head">
-            <span class="paper-badge">論文引用図 ① — Nature Communications (2025) Fig. 5</span>
-            <a class="paper-zoom-hint" href="assets/melanson2025_fig5.png" target="_blank" rel="noopener">原寸画像を開く ↗</a>
-          </div>
-          <div class="paper-img-wrap narrow">
-            <a href="assets/melanson2025_fig5.png" target="_blank" rel="noopener">
-              <img src="assets/melanson2025_fig5.png" alt="Melanson et al. 2025 Nature Communications Fig. 5: Architecture with resistive coupling" loading="lazy" />
-            </a>
-          </div>
-          <figcaption>
-            <strong>論文図版：抵抗結合アーキテクチャによる熱力学的逆行列計算の実証（Melanson et al., 2025, Fig. 5）。</strong>
-            (a) 本節で導出した2ノード抵抗結合回路（独立ノイズ電流源 $I_{n1}, I_{n2}$、抵抗 $R_1, R_2, R_{12}$、容量 $C_1, C_2$）。(b) 24×24 ランダム対称正定値行列に対する逆行列推定がサンプル数 $10^1 \to 10^6$ で Target に一致する様子。(c) サンプル数に対する $1/\sqrt{M}$ 収束。(d) 緩和時間に対する誤差収束（理想 0.006%、実素子調整あり 2.2%）。
-            <div class="cite-line">
-              Source: D. Melanson, M. A. Khater, M. Aifer, K. Donatella, M. H. Gordon, T. Ahle, G. Crooks, A. J. Martinez, F. Sbahi &amp; P. J. Coles, "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 5. DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Reproduced unmodified (no changes were made).
-            </div>
-          </figcaption>
-        </figure>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>$N$ ノードになっても、任意の対称正定値行列 $\mathbf{G}$ は $N$ 個の直交モード（固有値 $\lambda_k$）に分解できて、各モードの分散が $1/\lambda_k$ にひっくり返るから必ず $\mathbf{G}^{-1}$ になる。一方、パターンA（真の熱平衡：抵抗自身の熱雑音だけ）を多ノードに一般化すると全モードで $\mathbf{G}$ が相殺し、静電エネルギー $U = \frac{1}{2}\mathbf{V}^T\mathbf{C}\mathbf{V}$ から<strong>キャパシタ結合行列の逆行列 $\langle \Delta\mathbf{V}\Delta\mathbf{V}^T \rangle = k_B T\,\mathbf{C}^{-1}$</strong> が出る（※フローティングDCを防ぐ正定値リーク抵抗網 $\mathbf{G} \succ 0$ は確保する）。</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>実装路線</th>
-                <th>物理メカニズム</th>
-                <th>各モードの分散</th>
-                <th>得られる共分散行列 $\langle \Delta\mathbf{V}\Delta\mathbf{V}^T \rangle$</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>① 受動熱平衡＋キャパシタ結合網 $\mathbf{C}$</strong></td>
-                <td>抵抗自身の熱雑音のみ（揺動散逸定理が成立、$\mathbf{G}$ は完全相殺）</td>
-                <td>$\dfrac{k_B T}{C_{\text{mode}}}$</td>
-                <td>$k_B T\,\mathbf{C}^{-1}$</td>
-              </tr>
-              <tr>
-                <td><strong>② 固定ノイズ源 $S_0$ 注入＋コンダクタンス網 $\mathbf{G}$</strong></td>
-                <td>$S_0 \gg 4k_B T \gamma G_{\max}$ の非平衡定常（実効温度 $T_{\text{eff}} \gg T$）</td>
-                <td>$\dfrac{S_0}{4 C_0\,G_{\text{mode}}}$</td>
-                <td>$\dfrac{S_0}{4 C_0}\,\mathbf{G}^{-1}$</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- 3.3 -->
-        <h3 id="limits">3.3 回路設計者の鋭いチェック：符号制約・条件数 $\kappa$・実機 SPU の回路図</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>ちょっと待つお！ アナログ屋として3つ気になることがあるお：</p>
-            <p>① 正の抵抗だけだと非対角は必ず $-G_{12} \le 0$（正の相関だけ）だし、対角が非対角の和より大きい優対角行列しか作れなくないかお？<br/>
-            ② ノイズ源の帯域 $f_{\text{noise}}$ が有限だったら高周波で落ちるんじゃないかお？<br/>
-            ③ 「RC時定数だけ待てば $O(N^3)$ のコレスキー分解が要らない！」って上手すぎる話に落とし穴はないのかお？</p>
-          </div>
-        </div>
-
-        <div class="callout teal">
-          <div class="callout-title">プロの回路屋が押さえるべき 3つの物理制約と解決策</div>
-          <ul>
-            <li><strong>① 任意の符号＆非優対角行列の実装</strong>：図3右上の通り、各ノードを<strong>全差動 $(V_i^+, V_i^-)$ にして抵抗や容量をたすき掛け（クロスカップル）</strong>するか、後述の実機 SPU（Fig. 6）のように<strong>トランス＋極性切替スイッチ</strong>を使えば、非対角項の符号を反転（負の相関）できる。さらに受動素子だけでは作れない<strong>非優対角な対称正定値（SPD）行列</strong>を実装するには、出力ノードに自己負荷を足さない<strong>能動 $g_m$ セル（または負性抵抗補償）</strong>が不可欠になり、今度はループの発振安定性（位相余裕・寄生極）が設計制約になる。</li>
-            <li><strong>② 有限ノイズ帯域 $f_{\text{noise}}$ の歪み</strong>：ノイズ源が1次カットオフ $f_{\text{noise}}$ を持つと、共分散は $\propto \bigl(\mathbf{G} + \frac{1}{2\pi C_0 f_{\text{noise}}}\mathbf{G}^2\bigr)^{-1}$ に歪む。だから<strong>最速モード</strong>に対して $f_{\text{noise}} \gg \frac{\lambda_{\max}(\mathbf{G})}{2\pi C_0}$ とする広帯域ノイズ源（＝消費電力）と、寄生容量に負けない $C_0 \gg C_{\text{par}}$ が必須になる。</li>
-            <li><strong>③ 計算量 $O(N^3)$ が消える代償 ＝ 条件数 $\kappa(\mathbf{G}) = \lambda_{\max}/\lambda_{\min}$ とダイナミックレンジ</strong>：最速モードがノイズ帯域を決める一方、独立サンプルを得る緩和時間は<strong>最遅モード $\tau_{\max} = C_0 / \lambda_{\min} = \kappa(\mathbf{G})\,\tau_{\min}$</strong> で決まる。しかも $\lambda_{\min}$ が小さい悪条件行列では、遅いモードの電圧振幅 $\sqrt{S_0/(4 C_0 \lambda_{\min})}$ が膨らんで $g_m$ セルの線形範囲（$V_{DD}$ ヘッドルーム）を飽和させる。つまり<strong>デジタルの計算量 $N^3$ の難しさが、アナログでは「緩和時間（$\kappa$）とSNR／ダイナミックレンジ」へ姿を変える</strong>んだ。</li>
-          </ul>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>しかもこれ、机上の空論じゃないぞ！ 同じ <em>Nature Communications</em> (2025) 論文の <strong>Fig. 1 と Fig. 6</strong> には、Normal Computing が実際に作った <strong>8セル全結合アナログ SPU 基板（<code>Normalizer 0.0</code>）</strong> の実物写真と回路図が丸ごと載っている。各セルは可変キャパシタバンク $C_{ii}$＋インダクタ $L_i$＋抵抗 $R_i$＋ノイズ電流源の RLC 調和振動子で、セル間を<strong>トランス＋極性切替スイッチ＋スイッチ容量</strong>でバイポーラ全結合して、裏面の FPGA と ADC で電圧サンプルを吸い上げているんだ！</p>
-          </div>
-        </div>
-
-        <!-- Cited Paper Figure 2: Melanson et al. 2025 Fig. 1 -->
-        <figure class="paper-fig">
-          <div class="paper-fig-head">
-            <span class="paper-badge">論文引用図 ② — Nature Communications (2025) Fig. 1</span>
-            <a class="paper-zoom-hint" href="assets/melanson2025_fig1.png" target="_blank" rel="noopener">原寸画像を開く ↗</a>
-          </div>
-          <div class="paper-img-wrap">
-            <a href="assets/melanson2025_fig1.png" target="_blank" rel="noopener">
-              <img src="assets/melanson2025_fig1.png" alt="Melanson et al. 2025 Nature Communications Fig. 1: The stochastic processing unit (SPU) PCB and RLC circuit" loading="lazy" />
-            </a>
-          </div>
-          <figcaption>
-            <strong>論文図版：実機 8セル全結合 SPU（Stochastic Processing Unit）の PCB 写真とユニットセル回路図（Melanson et al., 2025, Fig. 1）。</strong>
-            左：試作された 8セル全結合基板（<code>Normalizer 0.0</code>）。右：8ノード完全グラフと、各セルの可変容量 $C_{ii}$・インダクタ $L_i$・抵抗 $R_i$・ノイズ源、およびセル間をスイッチ容量で結合する実回路構成（容量結合行列 $\mathbf{C}^{-1}$ を利用した熱力学ガウスサンプリング／8×8 逆行列実証機）。
-            <div class="cite-line">
-              Source: D. Melanson et al., "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 1. DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Reproduced unmodified (no changes were made).
-            </div>
-          </figcaption>
-        </figure>
-
-        <!-- Cited Paper Figure 3: Melanson et al. 2025 Fig. 6 -->
-        <figure class="paper-fig">
-          <div class="paper-fig-head">
-            <span class="paper-badge">論文引用図 ③ — Nature Communications (2025) Fig. 6</span>
-            <a class="paper-zoom-hint" href="assets/melanson2025_fig6.png" target="_blank" rel="noopener">原寸画像を開く ↗</a>
-          </div>
-          <div class="paper-img-wrap">
-            <a href="assets/melanson2025_fig6.png" target="_blank" rel="noopener">
-              <img src="assets/melanson2025_fig6.png" alt="Melanson et al. 2025 Nature Communications Fig. 6: Bipolar transformer coupling, variable capacitor bank, ADC and FPGA system" loading="lazy" />
-            </a>
-          </div>
-          <figcaption>
-            <strong>論文図版：バイポーラ結合回路（トランス＋極性スイッチ）と ADC / FPGA / CPU システム全体図（Melanson et al., 2025, Fig. 6）。</strong>
-            (A) Cell 1 と Cell 2 の間にトランスと $+/-$ 極性切替スイッチ・結合容量を挟むことで正負両方の行列要素を実装。右端の可変容量はスイッチトキャパシタバンクで構成。(B)(C) 基板裏面の FPGA がデジタル制御で結合重みを設定し、各ノードの ADC 経由でサンプリング結果をホスト CPU へ転送するコプロセッサ構成。
-            <div class="cite-line">
-              Source: D. Melanson et al., "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025), Fig. 6. DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Reproduced unmodified (no changes were made).
-            </div>
-          </figcaption>
-        </figure>
-
-        <div class="callout">
-          <div class="callout-title">どうやって計算に使うのか？（サンプリング vs 逆行列推定）</div>
-          <ul>
-            <li><strong>多次元ガウス分布サンプラ（本命）</strong>：バイアス電流 $\mathbf{I}_{\text{bias}} \neq \mathbf{0}$ も入れれば、スナップショット $\mathbf{V}(t_k)$ はそのまま $\mathcal{N}\!\bigl(\mathbf{G}^{-1}\mathbf{I}_{\text{bias}},\,\frac{S_0}{4C_0}\mathbf{G}^{-1}\bigr)$ に従う。ガウス過程やベイズ線形回帰の事後分布サンプリングが1回の読み出しで終わる。</li>
-            <li><strong>逆行列 $\mathbf{G}^{-1}$ の推定</strong>：平均を引いたゆらぎ $\Delta\mathbf{V}(t_k) = \mathbf{V}(t_k) - \langle\mathbf{V}\rangle$ の標本共分散 $\frac{1}{M}\sum_{k=1}^{M}\Delta\mathbf{V}(t_k)\Delta\mathbf{V}(t_k)^T \approx \frac{S_0}{4C_0}\mathbf{G}^{-1}$ から推定する。論文 Fig. 5(c) の通りモンテカルロ誤差は $1/\sqrt{M}$ でしか減らないため、FP64 の厳密逆行列よりも「サンプリング自体が目的のタスク」や「デジタル外ループの高速前処理器（プリコンディショナ）」が現実的な使いどころだ。</li>
-          </ul>
-        </div>
-
-        <!-- 3.4 Interactive Simulator -->
-        <h3 id="simulator">3.4 インタラクティブ実験室：2ノード熱力学回路をブラウザで回してみよう！</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>論文の Fig. 5(a) と同じ2ノード回路を、このブラウザの中で実際に動かせるのかお！？ <strong>「パターンA（受動抵抗ノイズのみ）は $G_{12}$ を変えてもまん丸無相関のままなのに、パターンB（固定ノイズ源注入）にすると $\mathbf{G}^{-1}$ の楕円に傾く」</strong> のをこの目で確かめるお！</p>
-          </div>
-        </div>
-
-        <div class="sim-box">
-          <div class="sim-header">
-            <p class="sim-title">ライブ 2ノード・ランジュバン回路シミュレータ（Euler-Maruyama 法）</p>
-            <div class="mode-switch" role="group" aria-label="ノイズモード切替">
-              <button id="btn-mode-b" class="mode-btn active" type="button">パターンB：固定ノイズ源（G⁻¹ が出る）</button>
-              <button id="btn-mode-a" class="mode-btn" type="button">パターンA：受動抵抗ノイズのみ（kT/C 一定）</button>
-            </div>
-          </div>
-
-          <div class="sim-controls">
-            <div class="ctrl">
-              <label for="sl-g0">接地コンダクタンス $G_0$ <span id="val-g0" class="val">1.0</span></label>
-              <input id="sl-g0" type="range" min="0.4" max="2.5" step="0.1" value="1.0" />
-              <div class="ctrl-hint">小さいほど高インピーダンスで振幅大</div>
-            </div>
-            <div class="ctrl">
-              <label for="sl-g12">結合コンダクタンス $G_{12}$ <span id="val-g12" class="val">+1.5</span></label>
-              <input id="sl-g12" type="range" min="-2.5" max="2.5" step="0.1" value="1.5" />
-              <div class="ctrl-hint">正：通常結合（正相関）／負：差動たすき掛け（負相関）</div>
-            </div>
-            <div class="ctrl">
-              <label for="sl-ib">DCバイアス $I_{\text{bias},1}$ <span id="val-ib" class="val">0.0</span></label>
-              <input id="sl-ib" type="range" min="-1.5" max="1.5" step="0.1" value="0.0" />
-              <div class="ctrl-hint">平均位置 $\langle\mathbf{V}\rangle = \mathbf{G}^{-1}\mathbf{I}_{\text{bias}}$ が移動</div>
-            </div>
-          </div>
-
-          <div class="sim-actions">
-            <button id="btn-reset" class="btn" type="button">統計リセット</button>
-            <button id="btn-pause" class="btn" type="button">一時停止</button>
-            <span id="sim-stats" class="sim-sample-count">Samples M = 0</span>
-          </div>
-
-          <div class="sim-canvases">
-            <div class="canvas-card">
-              <div class="canvas-label">
-                <span>オシロスコープ波形（青: $V_1(t)$ / 緑: $V_2(t)$）</span>
-                <span id="lbl-mode-tag">非平衡固定ノイズ</span>
-              </div>
-              <canvas id="cv-wave" class="sim-canvas" width="460" height="240"></canvas>
-            </div>
-            <div class="canvas-card">
-              <div class="canvas-label">
-                <span>$(V_1, V_2)$ 散布図 ＋ 理論 $2\sigma$ 楕円</span>
-                <span id="lbl-corr">ρ = +0.00</span>
-              </div>
-              <canvas id="cv-scatter" class="sim-canvas" width="360" height="240"></canvas>
-            </div>
-          </div>
-
-          <div class="matrix-grid">
-            <div class="mat-card">
-              <div class="mat-card-title">コンダクタンス行列 $\mathbf{G}$（設定値）</div>
-              <table class="mat-table" id="tbl-G">
-                <tr><td class="lbl">Row 1</td><td>2.50</td><td>-1.50</td></tr>
-                <tr><td class="lbl">Row 2</td><td>-1.50</td><td>2.50</td></tr>
-              </table>
-            </div>
-            <div class="mat-card">
-              <div class="mat-card-title">理論共分散 $\boldsymbol{\Sigma}_{\text{th}}$（$C_0=1, S_0=4$ 正規化）</div>
-              <table class="mat-table" id="tbl-th">
-                <tr><td class="lbl">Var₁ / Cov</td><td class="mat-theory">0.625</td><td class="mat-theory">0.375</td></tr>
-                <tr><td class="lbl">Cov / Var₂</td><td class="mat-theory">0.375</td><td class="mat-theory">0.625</td></tr>
-              </table>
-            </div>
-            <div class="mat-card">
-              <div class="mat-card-title">標本共分散 $\hat{\boldsymbol{\Sigma}}$（$\frac{1}{M}\sum \Delta\mathbf{V}\Delta\mathbf{V}^T$ 実測）</div>
-              <table class="mat-table" id="tbl-emp">
-                <tr><td class="lbl">Var₁ / Cov</td><td class="mat-good">0.000</td><td class="mat-good">0.000</td></tr>
-                <tr><td class="lbl">Cov / Var₂</td><td class="mat-good">0.000</td><td class="mat-good">0.000</td></tr>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>上のボタンで<strong>「パターンA：受動抵抗ノイズのみ」</strong>に切り替えて $G_{12}$ をグリグリ動かしてみろ。結合抵抗 $G_{12}$ 自身がノード1とノード2の間で<strong>完全逆相のノイズ電流（$+i_{12}, -i_{12}$）</strong>を流し込むせいで、差動モードの減衰増大とノイズ増大が完璧に相殺し、散布図が<strong>まん丸（相関ゼロ、分散 $k_B T/C_0$ 一定）</strong>のままピクリとも動かないことが一目でわかるはずだ！ 逆に<strong>パターンB</strong>なら、$G_{12}$ を正に振れば右上、負（たすき掛け）に振れば左上に楕円が傾いて、右下の標本共分散が理論の $\mathbf{G}^{-1}$ にピタッと収束していくぞ。</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 04 -->
-      <section id="pbit" class="card">
-        <h2><span class="sec-num">04</span>もう一つの主役「p-bit（確率的ビット）」— 非線形性と 1-bit 確率素子</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>第3章の連続電圧 RC / RLC 回路はめちゃくちゃ面白いけど……あれって線形回路だから、エネルギーが2次形式 $\frac{1}{2}\mathbf{V}^T\mathbf{G}\mathbf{V}$ で、作れる確率分布は<strong>『山の1個しかないガウス分布』だけ</strong>じゃないかお？ 複雑な生成AIや組み合わせ最適化は山が何億個もある多峰性分布だお！</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>まさにその通り！ 複雑な多峰性分布を表現するには<strong>「非線形素子」</strong>が必須になる。しかもさっきの Fig. 6 みたいにアナログ電圧を毎サンプル多ビット ADC で読むと面積も電力も食う。そこで登場したのが、<strong>「1-bit 出力なのに確率的にバタつく非線形素子」＝ p-bit（Probabilistic bit：確率的ビット）</strong>だ！</p>
-          </div>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>待てよ、入力バイアスに応じて熱雑音で 0 か 1（あるいは $-1$ か $+1$）にバタつく 1-bit 回路って……CMOS なら StrongARM ラッチとかコンパレータを<strong>入力差電圧 $\Delta V \approx 0$ のメタスタビリティ（準安定）領域</strong>にわざと追い込んで熱雑音でどっちに転ぶか賭けるし、スピントロニクスなら MTJ の磁気障壁を下げてパタパタ反転させるのかお！？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>大正解！！ 普段デジタル屋はセットアップ違反でメタステーブルになるのを死ぬ気で避けるし、MRAM 屋はデータ保持のために $E_B \gt 60 k_B T$ の高い磁気障壁を作るが、p-bit は<strong>わざと不安定領域（$E_B \approx$ 数〜十数 $k_B T$）をスイートスポットにして微小な入力場 $I_i$ で勝率を傾ける</strong>んだ。イジング変数 $s_i \in \{-1, +1\}$ として数式で正確に書くとこうなる。</p>
-          </div>
-        </div>
-
-        <div class="math-box">
-          <div class="math-label">p-bit の正確な確率特性とボルツマンマシン（イジングモデル）</div>
-          $$I_i = \sum_{j \neq i} J_{ij} s_j + h_i \qquad (J_{ij} = J_{ji},\;\; s_i \in \{-1, +1\})$$
-          $$P(s_i = +1 \mid I_i) = \sigma\!\left(\frac{2 I_i}{T_{\text{eff}}}\right) = \frac{1}{1 + \exp\!\left(-2 I_i / T_{\text{eff}}\right)} = \frac{1 + \tanh\!\left(I_i / T_{\text{eff}}\right)}{2} \in (0, 1)$$
-          $$\langle s_i \rangle = \tanh\!\left(\frac{I_i}{T_{\text{eff}}}\right) \in (-1, +1), \qquad E(\mathbf{s}) = -\frac{1}{2}\sum_{i \neq j} J_{ij} s_i s_j - \sum_i h_i s_i$$
-        </div>
-
-        <p>※<strong>「状態が $+1$ になる確率（デューティ比）」は $0 \sim 1$ のシグモイド関数 $\sigma(2I_i/T_{\text{eff}})$</strong> であり、$-1$ と $+1$ をとる<strong>「出力の時間平均（期待値）$\langle s_i \rangle$」が $-1 \sim +1$ の $\tanh(I_i/T_{\text{eff}})$</strong> になる。また結合重み $J_{ij} = J_{ji}$ の対称性が詳細釣り合い条件を保証し、定常分布がボルツマン分布 $P(\mathbf{s}) \propto \exp(-E(\mathbf{s})/T_{\text{eff}})$ へ収束する。</p>
-
-        <!-- Cited Paper Figure 4: Daniel et al. 2024 Fig. 1 -->
-        <figure class="paper-fig">
-          <div class="paper-fig-head">
-            <span class="paper-badge">論文引用図 ④ — Nature Communications (2024) Fig. 1（CC BY 4.0）</span>
-            <a class="paper-zoom-hint" href="assets/daniel2024_fig1.png" target="_blank" rel="noopener">原寸画像を開く ↗</a>
-          </div>
-          <div class="paper-img-wrap narrow">
-            <a href="assets/daniel2024_fig1.png" target="_blank" rel="noopener">
-              <img src="assets/daniel2024_fig1.png" alt="Daniel et al. 2024 Nature Communications Fig. 1: 1T-1MTJ p-bit circuit schematic, energy barrier, stochastic resistance and sigmoidal output" loading="lazy" />
-            </a>
-          </div>
-          <figcaption>
-            <strong>論文図版：1T-1MTJ ＋ インバータ構成のオンチップ p-bit 回路図と実測データ（Daniel et al., 2024, Fig. 1）。</strong>
-            (a) 最も有名な <strong>3端子 p-bit 回路図</strong>（確率的 MTJ と NMOS を直列分圧し、入力ゲート電圧 $V_{\text{IN}}$ で分圧しきい値を制御、後段インバータでデジタル振幅 $V_{\text{OUT}}$ へ整形）。(c)(d) 通常の不揮発 MRAM 用安定 MTJ（$E_B \gt 60 k_B T$）に対し、確率的 MTJ は障壁を $E_B \approx 14 k_B T$ まで下げて室温熱ゆらぎで自発反転させる。(e) $500\ \Omega \leftrightarrow 1000\ \Omega$ をランダムに遷移する抵抗の実測時系列波形。(g)(h) インバータ前後における $V_{\text{IN}}$ 対出力の美しいシグモイド実測カーブ。
-            <div class="cite-line">
-              Source: J. Daniel, Z. Sun, X. Zhang, Y. Tan, N. Dilley, Z. Chen &amp; J. Appenzeller, "Experimental demonstration of an on-chip p-bit core based on stochastic magnetic tunnel junctions and 2D MoS<sub>2</sub> transistors," <em>Nature Communications</em> <strong>15</strong>, 4098 (2024), Fig. 1. DOI: <a href="https://doi.org/10.1038/s41467-024-48152-0" target="_blank" rel="noopener">10.1038/s41467-024-48152-0</a>. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Reproduced unmodified.
-            </div>
-          </figcaption>
-        </figure>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ゜Д゜）</span>
-          </div>
-          <div class="dlg-body">
-            <p>うわぁ、この Fig. 1 わかりやすすぎるお！！ (a) なんてたったの<strong>「MTJ 1個 ＋ トランジスタ 1個 ＋ インバータ 1個」</strong>じゃないかお！ しかも (e) の $500\ \Omega \leftrightarrow 1000\ \Omega$ のランダム抵抗ゆらぎをインバータに通しただけで、(h) みたいに理想的なシグモイド確率出力が本当に実測で出てるお！！</p>
-          </div>
-        </div>
-
-        <figure class="diagram">
-          <svg viewBox="0 0 860 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="p-bitの回路構成とシグモイド出力特性および2相クロックによるブロック・ギブス更新">
-            <style>
-              .t { font-family: "Noto Sans JP", "Inter", sans-serif; fill: var(--svg-ink); }
-              .m { font-family: "JetBrains Mono", monospace; fill: var(--svg-ink); }
-            </style>
-            <rect x="8" y="8" width="420" height="314" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="24" y="34" class="t" font-size="13.5" font-weight="800">p-bit のブロック構成（標準 CMOS 型 / 1T-1MTJ 型）</text>
-
-            <rect x="24" y="54" width="112" height="58" rx="8" fill="var(--accent-soft)" stroke="#2563eb" stroke-width="1.5"/>
-            <text x="80" y="78" text-anchor="middle" class="t" font-size="11.5" font-weight="700" fill="#2563eb">シナプス加算</text>
-            <text x="80" y="97" text-anchor="middle" class="m" font-size="11">I_i = Σ J_ij s_j + h_i</text>
-
-            <line x1="136" y1="83" x2="168" y2="83" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <polygon points="172,83 164,79 164,87" fill="var(--svg-ink)"/>
-
-            <rect x="172" y="50" width="144" height="66" rx="8" fill="var(--warn-soft)" stroke="#d97706" stroke-width="1.8"/>
-            <text x="244" y="73" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#d97706">熱雑音 ＋ 非線形比較</text>
-            <text x="244" y="92" text-anchor="middle" class="t" font-size="10.5">CMOS: 低障壁/メタステーブルラッチ</text>
-            <text x="244" y="107" text-anchor="middle" class="t" font-size="10.5">MTJ: 1T-1MTJ 分圧 ＋ Inv</text>
-
-            <line x1="316" y1="83" x2="344" y2="83" stroke="var(--svg-ink)" stroke-width="1.8"/>
-            <polygon points="348,83 340,79 340,87" fill="var(--svg-ink)"/>
-
-            <rect x="348" y="58" width="66" height="50" rx="8" fill="var(--accent-2-soft)" stroke="#0d9488" stroke-width="1.6"/>
-            <text x="381" y="80" text-anchor="middle" class="m" font-size="12" font-weight="800" fill="#0d9488">s_i</text>
-            <text x="381" y="97" text-anchor="middle" class="m" font-size="10">{-1, +1}</text>
-
-            <line x1="56" y1="262" x2="394" y2="262" stroke="var(--svg-ink)" stroke-width="1.3"/>
-            <line x1="225" y1="274" x2="225" y2="144" stroke="var(--svg-grid)" stroke-width="1.3" stroke-dasharray="4,3"/>
-            <line x1="56" y1="158" x2="394" y2="158" stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="3,3"/>
-            <line x1="56" y1="210" x2="394" y2="210" stroke="var(--svg-grid)" stroke-width="1" stroke-dasharray="3,3"/>
-            <text x="48" y="162" text-anchor="end" class="m" font-size="10">1.0</text>
-            <text x="48" y="214" text-anchor="end" class="m" font-size="10">0.5</text>
-            <text x="48" y="266" text-anchor="end" class="m" font-size="10">0.0</text>
-            <text x="394" y="279" text-anchor="end" class="m" font-size="10.5">入力場 I_i</text>
-            <text x="225" y="138" text-anchor="middle" class="t" font-size="11" font-weight="700">P(s_i = +1) = σ(2 I_i / T_eff)（デューティ比）</text>
-
-            <path d="M 64 259 C 145 258, 188 250, 225 210 C 262 170, 305 162, 386 160" fill="none" stroke="#2563eb" stroke-width="2.8"/>
-            <circle cx="225" cy="210" r="4.5" fill="#d97706"/>
-            <text x="236" y="226" class="t" font-size="10.5" fill="#d97706" font-weight="700">I_i=0 で 50% (コイントス)</text>
-            <text x="218" y="302" text-anchor="middle" class="t" font-size="11" fill="var(--svg-muted)">※出力が最初から 1-bit デジタルなので、多ビット高速 ADC が不要！</text>
-
-            <rect x="444" y="8" width="408" height="314" rx="12" fill="var(--svg-card)" stroke="var(--svg-grid)" stroke-width="1.2"/>
-            <text x="460" y="34" class="t" font-size="13.5" font-weight="800">同時更新の罠を防ぐ：2相クロック・ブロックギブス</text>
-            <text x="460" y="54" class="t" font-size="11.5" fill="var(--svg-muted)">隣接ノード同士が同じクロックで同時更新するとピンポン発振する</text>
-
-            <g stroke="var(--svg-grid)" stroke-width="1.6">
-              <line x1="504" y1="90" x2="654" y2="90"/>
-              <line x1="504" y1="140" x2="654" y2="140"/>
-              <line x1="504" y1="190" x2="654" y2="190"/>
-              <line x1="504" y1="240" x2="654" y2="240"/>
-              <line x1="504" y1="90" x2="504" y2="240"/>
-              <line x1="554" y1="90" x2="554" y2="240"/>
-              <line x1="604" y1="90" x2="604" y2="240"/>
-              <line x1="654" y1="90" x2="654" y2="240"/>
-            </g>
-            <circle cx="504" cy="90" r="14" fill="#dc2626"/><text x="504" y="94" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="554" cy="90" r="14" fill="#2563eb"/><text x="554" y="94" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="604" cy="90" r="14" fill="#dc2626"/><text x="604" y="94" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="654" cy="90" r="14" fill="#2563eb"/><text x="654" y="94" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="504" cy="140" r="14" fill="#2563eb"/><text x="504" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="554" cy="140" r="14" fill="#dc2626"/><text x="554" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="604" cy="140" r="14" fill="#2563eb"/><text x="604" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="654" cy="140" r="14" fill="#dc2626"/><text x="654" y="144" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="504" cy="190" r="14" fill="#dc2626"/><text x="504" y="194" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="554" cy="190" r="14" fill="#2563eb"/><text x="554" y="194" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="604" cy="190" r="14" fill="#dc2626"/><text x="604" y="194" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="654" cy="190" r="14" fill="#2563eb"/><text x="654" y="194" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="504" cy="240" r="14" fill="#2563eb"/><text x="504" y="244" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="554" cy="240" r="14" fill="#dc2626"/><text x="554" y="244" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-            <circle cx="604" cy="240" r="14" fill="#2563eb"/><text x="604" y="244" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ2</text>
-            <circle cx="654" cy="240" r="14" fill="#dc2626"/><text x="654" y="244" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="JetBrains Mono">φ1</text>
-
-            <text x="692" y="96" class="m" font-size="11" fill="#dc2626" font-weight="700">CLK φ1</text>
-            <polyline points="692,126 710,126 710,106 752,106 752,126 792,126 792,106 832,106" fill="none" stroke="#dc2626" stroke-width="2"/>
-            <text x="692" y="164" class="m" font-size="11" fill="#2563eb" font-weight="700">CLK φ2</text>
-            <polyline points="692,194 752,194 752,174 792,174 792,194 832,194" fill="none" stroke="#2563eb" stroke-width="2"/>
-
-            <rect x="690" y="210" width="146" height="44" rx="7" fill="var(--surface-alt)"/>
-            <text x="763" y="229" text-anchor="middle" class="t" font-size="10.5" font-weight="700">同色は互いに非隣接</text>
-            <text x="763" y="245" text-anchor="middle" class="t" font-size="10.5">→ 一斉並列更新 OK！</text>
-
-            <text x="648" y="286" text-anchor="middle" class="t" font-size="11" fill="var(--svg-muted)">非同期連続系なら τ_syn ≪ τ_pbit、同期CMOSなら</text>
-            <text x="648" y="303" text-anchor="middle" class="t" font-size="11" fill="var(--svg-muted)">グラフ彩色＋多相クロックで詳細釣り合いを厳密に保持</text>
-          </svg>
-          <figcaption>
-            <strong>図4：p-bit のシステム接続（左）と、2相クロックによるブロック・ギブス更新（右）。</strong>
-            同色のノード群は互いに辺で繋がっていないため、多相クロック（$\phi_1, \phi_2$）で交互に並列更新することで詳細釣り合いを破らずに大規模並列サンプリングを実現できる。
-          </figcaption>
-        </figure>
-
-        <!-- 4.1 -->
-        <h3 id="block-gibbs">4.1 並列更新の致命的な罠：「同時クロック更新」とブロック・ギブスサンプリング</h3>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>図4右のチェッカーボードってめちゃくちゃ大事じゃないかお？ 普通のデジタル回路みたいに全 p-bit に同じ <code>CLK</code> を配って「せーの！」で一斉ラッチしちゃダメなのかお？</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>ダメだ！ 例えば反強磁性結合（隣と違う値になりたい：$J_{12} \lt 0$）で繋がった2つの p-bit が同じクロックで同時更新すると、互いに1ステップ前の古い値を見て $(+1, -1) \leftrightarrow (-1, +1)$ と<strong>ピンポン発振（リミットサイクル）</strong>を起こし、詳細釣り合いが破綻して正しいボルツマン分布に収束しなくなる。</p>
-            <p>だから実チップでは、①完全非同期連続系にして<strong>シナプス遅延 $\tau_{\text{syn}} \ll \tau_{\text{pbit}}$（反転時間）</strong>を守るか、②クロック同期CMOS系で<strong>結合グラフを彩色（チェッカーボードの赤黒2色塗り分け等）し、互いに隣接しない同じ色のノード群だけを多相クロック（$\phi_1, \phi_2, \dots$）で交互に一斉ラッチする「ブロック・ギブスサンプリング」</strong>が必須になるんだ。</p>
-          </div>
-        </div>
-
-        <!-- 4.2 -->
-        <h3 id="landscape">4.2 主要プレイヤーと実装アプローチの現在地</h3>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>アプローチ / 組織</th>
-                <th>ハードウェアの特徴と現在地</th>
-                <th>強みと主な課題</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>標準 CMOS 型 TSU</strong><br/>（Extropic など）</td>
-                <td>2023年当初は極低温超電導を掲げたが、スケーラビリティのため<strong>室温・標準CMOS</strong>へピボット。試作シリコン <code>X0</code>、<code>X0</code>+CPU/FPGA 統合の評価キット <code>XTR-0</code> を経て、大規模量産ターゲット <code>Z1</code> アーキテクチャおよび JAX ベース開発ライブラリ <code>THRML</code> を展開。</td>
-                <td>既存ファウンドリで大量生産でき、1-bit 出力のため多ビット ADC 不要。$V_{th}$ ミスマッチや $1/f$ ノイズ管理、スパース結合へのモデルマッピングが鍵。</td>
-              </tr>
-              <tr>
-                <td><strong>確率的スピントロニクス (s-MTJ)</strong><br/>（Supriyo Datta・Kerem Camsari ら、東北大・大野／深見グループ）</td>
-                <td>論文図版④の <strong>1T-1MTJ 3端子 p-bit</strong> が代表構成。東北大×Purdue らが 2019年 <em>Nature</em> で 8 p-bit 因数分解を世界に先駆けて実証し、近年はオンチップ集積（Daniel et al., 2024 等）や大規模ハイブリッド p-computer へ進展。</td>
-                <td>超高密度かつ GHz 級の真の物理乱数を極小電力で生成可能。一方、TMR比（抵抗変化率）の限界や素子ごとの障壁ばらつき制御が実用化課題。</td>
-              </tr>
-              <tr>
-                <td><strong>熱力学線形代数 / 非同期デジタル熱力学</strong><br/>（Normal Computing など）</td>
-                <td>論文図版①〜③の<strong>連続時間アナログ結合回路（SPU）</strong>で熱力学線形代数を実証。2025年発表の初代商用 ASIC <code>CN101</code> は量産スケーラビリティを優先し、熱力学的平衡化計算を標準デジタルCMOS上の非同期マルチタイルへ実装する路線へ発展。</td>
-                <td>確率推論・不確実性定量化に特化。アナログ連続系の物理原理を活かしつつ、製造ばらつきや精度・スケーリングとの折り合いを探る最前線。</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Section 05 (NEW: What can it actually compute?) -->
-      <section id="what-can-compute" class="card">
-        <h2><span class="sec-num">05</span>結局、熱力学コンピュータで「何が計算できるのか」？</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>ちょっと待ってやらない夫！ RC網で逆行列とか、p-bit でボルツマン分布とか、理屈と回路図はバッチリわかったんだけど……結局のところ<strong>「それを使って実社会で何が計算できるんだお？ CPU や GPU の代わりになるのかお？」</strong></p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>そこが一番大事な現実チェックだな。結論からズバッと言うと、熱力学コンピュータは CPU を置き換える汎用機ではない。GPU が「行列積（GEMM）」に特化したコプロセッサだったように、熱力学コンピュータは<strong>「① 確率分布 $P(x) \propto e^{-E(x)/T}$ からのサンプリング」「② エネルギー最小化（組み合わせ最適化）」「③ ガウス線形代数（逆行列・連立方程式）」の 3 本柱に特化した物理コプロセッサ</strong>だ！</p>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>できること（計算プリミティブ）</th>
-                <th>使う物理回路</th>
-                <th>具体的な実応用例</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>① 線形代数・ガウスサンプリング</strong><br/>連立方程式 $\mathbf{A}^{-1}\mathbf{b}$、逆行列 $\mathbf{A}^{-1}$、事後ガウス分布 $\mathcal{N}(\mathbf{A}^{-1}\mathbf{b},\,\mathbf{A}^{-1})$、行列式 $\log\det\mathbf{A}$</td>
-                <td>連続電圧 RC / RLC / $g_m$-C 網（第3章）</td>
-                <td>
-                  ・<strong>ベイズAI・ガウス過程回帰・カルマンフィルタ</strong>（予測値だけでなく「不確実性・信頼区間」も同時に出力する医療・自動運転・金融AI）<br/>
-                  ・深層学習の 2次最適化（自然勾配法・ラプラス近似）<br/>
-                  ・大規模線形ソルバの超高速プリコンディショナ（前処理器）
-                </td>
-              </tr>
-              <tr>
-                <td><strong>② 生成AIのサンプリング＆学習</strong><br/>複雑な多峰性分布からの高速 MCMC / ギブスサンプリング、局所重み更新 $\Delta J_{ij} \propto \langle s_i s_j\rangle_{\text{data}} - \langle s_i s_j\rangle_{\text{model}}$</td>
-                <td>p-bit 網 / CMOS TSU（第4章）</td>
-                <td>
-                  ・<strong>エネルギーベースモデル（EBM）</strong>や<strong>離散拡散モデル（Denoising Thermodynamic Models）</strong>の推論・学習の桁違いな省電力化<br/>
-                  ・画像・分子構造・音声などの確率的生成タスク（GPU では遅すぎて廃れていた EBM の復権が Extropic らの本丸）
-                </td>
-              </tr>
-              <tr>
-                <td><strong>③ 組み合わせ最適化</strong><br/>イジング・ハミルトニアン $E(\mathbf{s})$ の基底状態探索（実効温度 $T_{\text{eff}}$ を下げるハードウェア Simulated Annealing / Parallel Tempering）</td>
-                <td>p-bit 網 / イジングマシン</td>
-                <td>
-                  ・物流ルート最適化（TSP）、工場スケジューリング、無線 MIMO 復号<br/>
-                  ・金融ポートフォリオ最適化、創薬の分子ドッキング<br/>
-                  ・<strong>VLSI の配置配線（セル配置・パーティショニング）</strong>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>④ 確率推論・可逆論理（Invertible Logic）</strong><br/>観測ノードを固定（クランプ）した条件付き分布 $P(z \mid y)$ のサンプリング、論理回路の逆向き実行</td>
-                <td>p-bit 網（PGM / ベイジアンネット）</td>
-                <td>
-                  ・センサフュージョン、異常検知、因果推論・原因診断<br/>
-                  ・掛け算回路 $A \times B = C$ の出力 $C$ を固定して逆向きに回す<strong>因数分解</strong>（東北大×Purdue 2019年 <em>Nature</em> 実証）
-                </td>
-              </tr>
-              <tr>
-                <td><strong>⑤ 物理・統計力学・量子モンテカルロ</strong><br/>スピングラス平衡状態、鈴木–トロッター分解で古典格子へ写像した量子多体系サンプリング</td>
-                <td>p-bit 網（スパース格子）</td>
-                <td>
-                  ・磁性体・新材料の相転移シミュレーション<br/>
-                  ・極低温量子チップなしで室温で回す<strong>量子モンテカルロ（QMC）</strong>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout danger">
-          <div class="callout-title">逆に「できないこと・向いていないこと」（誇張なしの現実ライン）</div>
-          <ul>
-            <li><strong>汎用的な決定論処理（OS、データベース、分岐だらけの制御、SHA-256 暗号ハッシュ）</strong>：1ビットでも熱ゆらぎで反転したら破綻する計算は、素直にデジタル CPU でやるべき。</li>
-            <li><strong>FP64（16桁厳密）の高精度科学計算</strong>：統計誤差は $1/\sqrt{M}$ でしか縮まらず、実シリコンのアナログ素子にも数%のばらつきがあるため単独では不向き（使うとしてもデジタル反復精錬の「粗い前処理器」として）。</li>
-            <li><strong>現行の巨大 LLM（Transformer の密な行列積）をそのまま 1対1 で置き換えること</strong>：現在の LLM 推論の大半は決定論的な巨大行列積（GEMM）であり、そのまま移すだけなら GPU / TPU が圧倒的に強い。熱力学チップが真価を発揮するには、<strong>AI モデル側も確率的・エネルギーベース・スパース結合へ寄せる（HW/SW Co-design）</strong>ことが鍵になる。</li>
-          </ul>
-        </div>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>めちゃくちゃ腑に落ちたお！！ 「なんでも爆速にする魔法のCPU」じゃなくて、<strong>『乱数サンプリング・エネルギー探索・不確実性つきの確率推論』っていうデジタル GPU が一番苦手で電力を食い潰してる部分だけを物理法則に丸投げする専用アクセラレータ</strong>なんだお！</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 06 -->
-      <section id="four-hells" class="card">
-        <h2><span class="sec-num">06</span>回路設計者の本音トーク：実シリコン実装の「4つの地獄」と現実解</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（；・∀・）</span>
-          </div>
-          <div class="dlg-body">
-            <p>論文の実回路図まで見たら一気にリアルになったお！ でもさ、俺たち実務の回路設計者からすると<strong>「それ先端CMOSでテープアウトして実測したら地獄を見ないかお？」</strong>ってツッコミどころが4つは浮かぶんだお！</p>
-          </div>
-        </div>
-
-        <div class="hell-grid">
-          <div class="hell-card">
-            <span class="hell-tag">地獄 ①</span>
-            <h4>PVT 変動・$V_{th}$ ミスマッチと「熱雑音はタダ」のリアルな電力収支</h4>
-            <div class="dlg yaruo">
-              <div class="dlg-avatar"><span class="dlg-name">やる夫</span><span class="dlg-face">（ ゜Д゜）</span></div>
-              <div class="dlg-body">
-                <p>第1章の表で見た通り、$C = 10\text{ fF}$ の $k_B T / C$ ノイズなんて実効値で <strong>$0.64\text{ mV}_{\text{rms}}$</strong> しかないお！ 先端CMOSのペアトランジスタの $V_{th}$ ミスマッチは平気で数 mV〜数十 mV あるんだから、生の熱雑音じゃオフセットに埋もれて 0 か 1 に張り付いたままピクリとも動かないはずだお！</p>
-              </div>
-            </div>
-            <div class="dlg yaranaio">
-              <div class="dlg-avatar"><span class="dlg-name">やらない夫</span><span class="dlg-face">（ ´_ゝ｀）</span></div>
-              <div class="dlg-body">
-                <p>さすが実務者だな。まさにその通りで「消費電力ゼロ」なんて甘い幻想はない。実チップでは①<strong>トリミング DAC でオフセット補償</strong>するか、②<strong>熱雑音を増幅して実効温度 $T_{\text{eff}}$ をオフセットより高くする電力</strong>、さらにシナプス加算 $\sum J_{ij}s_j$ の電力をちゃんと払っている。また AI 用途では、チップ固有のばらつきを固定バイアス $h_i$ に吸収させる <strong>Physics-aware training（オンチップ適応学習）</strong> も効く。それでも GPU で「HBM/SRAM から重みを読んで 16-bit 積和して PRNG と指数関数を回す」のに比べれば、物理ラッチ1発（数 fJ オーダー）で確率更新が終わる圧倒的アドバンテージが残るんだ。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="hell-card">
-            <span class="hell-tag">地獄 ②</span>
-            <h4>$1/f$ ノイズ（フリッカー雑音）と電源・基板からの相関クロストーク</h4>
-            <div class="dlg yaruo">
-              <div class="dlg-avatar"><span class="dlg-name">やる夫</span><span class="dlg-face">（；・∀・）</span></div>
-              <div class="dlg-body">
-                <p>数式が仮定してるのは『互いに完全無相関なホワイトノイズ』だお！ 現実の MOSFET は低周波で <strong>$1/f$ ノイズまみれ</strong>だし、電源線や基板経由で隣のセルと共通モードのノイズが乗ったら、ボルツマン分布が一発でぶっ壊れるお！</p>
-              </div>
-            </div>
-            <div class="dlg yaranaio">
-              <div class="dlg-avatar"><span class="dlg-name">やらない夫</span><span class="dlg-face">（ ´_ゝ｀）</span></div>
-              <div class="dlg-body">
-                <p>ここが「ただの壊れたアナログ回路」と「使える熱力学チップ」の分かれ目だ。熱雑音が支配的な高周波帯域・動作点の選定、チョッパ安定化、全差動構成、徹底したデカップリングとガードリング／アイソレーション設計——つまり<strong>ガチのアナログIC設計スキルがそのまま計算品質に直結</strong>する。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="hell-card">
-            <span class="hell-tag">地獄 ③</span>
-            <h4>ADC / DAC 読み出しボトルネックと $1/\sqrt{M}$ 精度の壁</h4>
-            <div class="dlg yaruo">
-              <div class="dlg-avatar"><span class="dlg-name">やる夫</span><span class="dlg-face">（；・∀・）</span></div>
-              <div class="dlg-body">
-                <p>論文図版③の Fig. 6 にも各ノードに ADC がぶら下がってたけど、せっかくコアが低電力でも毎サンプル高速・多ビット ADC でデジタル化したら ADC 電力が支配的になるお！ それに Fig. 5(c) の通り統計誤差が $1/\sqrt{M}$ なら、6桁精度出すのに $10^{12}$ サンプル要って日が暮れるお！</p>
-              </div>
-            </div>
-            <div class="dlg yaranaio">
-              <div class="dlg-avatar"><span class="dlg-name">やらない夫</span><span class="dlg-face">（ ´_ゝ｀）</span></div>
-              <div class="dlg-body">
-                <p>だから2つの切り口で回避する。第一に <strong>p-bit 型なら状態が最初から 1-bit デジタルなので多ビット ADC がそもそも不要（ラッチ読み出しのみ）</strong>！ 第二に、高精度が要る線形代数ではアナログ単体で 6桁精度を狙わず、熱力学コアを<strong>「超高速・低精度な前処理器」</strong>として使い、デジタル外ループで残差 $\mathbf{r} = \mathbf{b} - \mathbf{G}\mathbf{x}$ を計算して反復補正する<strong>ハイブリッド反復精錬（Iterative Refinement）</strong>にするのが現実解なんだ。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="hell-card">
-            <span class="hell-tag">地獄 ④</span>
-            <h4>全結合の配線地獄・寄生容量・IR ドロップ</h4>
-            <div class="dlg yaruo">
-              <div class="dlg-avatar"><span class="dlg-name">やる夫</span><span class="dlg-face">（ ゜Д゜）</span></div>
-              <div class="dlg-body">
-                <p>論文図版②の 8ノード全結合なら基板で作れても、何万個ものノードを全結合（$N \times N$）にしたら配線面積と寄生容量と IR ドロップで即死するお！</p>
-              </div>
-            </div>
-            <div class="dlg yaranaio">
-              <div class="dlg-avatar"><span class="dlg-name">やらない夫</span><span class="dlg-face">（ ´_ゝ｀）</span></div>
-              <div class="dlg-body">
-                <p>その通り。だから大規模シリコンでは全結合を諦め、2次元格子や二部グラフ（制限ボルツマンマシン系）のような<strong>局所的・スパースな結合トポロジー</strong>にしてレイアウト面積と寄生容量を抑える。さっきの<strong>2相ブロック・ギブス更新</strong>とも相性抜群だし、Extropic の <code>THRML</code> のようにソフトウェア側からハードウェアのスパース構造に合わせてモデルを設計する <strong>HW/SW Co-design</strong> が主流になっているぞ。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 07 -->
-      <section id="summary" class="card">
-        <h2><span class="sec-num">07</span>まとめ：敵を味方にする「ノイズの錬金術」</h2>
-
-        <div class="dlg yaruo">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やる夫</span>
-            <span class="dlg-face">（ ＾ω＾）</span>
-          </div>
-          <div class="dlg-body">
-            <p>いやぁ……『そもそも抵抗の熱雑音と $k_B T / C$ 雑音って何だ？』から始まって、実際の <em>Nature Communications</em> の回路図とシミュレータまで一気につながったお！ 要するに<strong>「ノイズを 0 に近づける設計」</strong>から<strong>「ノイズの統計量（分散・無相関性・帯域・実効温度）を狙い通りにデザインする設計」</strong>へのパラダイムシフトなんだお！</p>
-          </div>
-        </div>
-
-        <div class="dlg yaranaio">
-          <div class="dlg-avatar">
-            <span class="dlg-name">やらない夫</span>
-            <span class="dlg-face">（ ´_ゝ｀）</span>
-          </div>
-          <div class="dlg-body">
-            <p>いいまとめだな。これまでの半世紀、回路設計者は『熱雑音＝絶対に殺すべき敵』として戦ってきた。熱力学コンピューティングは、その敵を飼い慣らして確率計算の資源に変える技術だ。</p>
-            <p>しかも極低温の量子チップとは違って、<strong>室温・標準CMOSプロセスとミックスドシグナル設計のノウハウ（$k_B T / C$ 解析、半回路法、メタスタビリティ、差動レイアウト、多相クロック）がそのまま主戦場</strong>になる。回路屋にとって、これから最高に面白い分野だぜ。</p>
-          </div>
-        </div>
-
-        <div class="callout teal">
-          <div class="callout-title">この記事の 6行テイクアウト</div>
-          <ul>
-            <li>回路の熱雑音は自由電子のブラウン運動（$S_V = 4k_B T R,\; S_I = 4k_B T G$）。RC 回路に繋ぐと高さ×幅で $R$ が相殺し、エネルギー等分配則そのままの <strong>$k_B T / C$ 雑音 ＝ 1次元ボルツマン分布 $\mathcal{N}(0, k_B T/C)$</strong> が自然に現れる。</li>
-            <li>デジタル計算は「熱に逆らう罰金（$\gg k_B T$）」を払って決定論を守り、その上で擬似乱数を作って確率的AIを回している。</li>
-            <li>ノイズ付き線形 RC / $g_m$-C 網の KCL は過剰減衰ランジュバン方程式そのもの。抵抗自身の熱雑音だけだと $k_B T/C$ で $G$ が消えるが、<strong>外部固定ノイズ源 $S_0$</strong> を注入すると共分散に $\frac{S_0}{4C_0}\mathbf{G}^{-1}$ がそのまま現れる（受動容量網なら $k_B T\,\mathbf{C}^{-1}$）。</li>
-            <li>2ノード以上の逆行列は<strong>コモン／差動モード分解（半回路法）</strong>で直感的に理解でき、全差動たすき掛け・トランス極性切替・能動 $g_m$ セルで一般の対称正定値行列へ拡張できる。</li>
-            <li>多峰性の複雑な確率分布には非線形素子が必要であり、メタスタビリティ／1T-1MTJ を活かした 1-bit 確率素子 <strong>p-bit ＋ 多相ブロック・ギブス更新</strong>が多ビット ADC を不要にする有力解となっている。</li>
-            <li>実用化の勝負どころは $V_{th}$ ミスマッチ・$1/f$ ノイズ・条件数 $\kappa$・スパース結合という、まさにアナログ／ミックスドシグナル設計者の腕が試される領域にある。</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- References & Figure Credits -->
-      <section id="references" class="card">
-        <h2><span class="sec-num">Ref</span>参考文献・引用図版クレジット</h2>
-        <ol class="ref-list">
-          <li>
-            <strong>D. Melanson, M. A. Khater, M. Aifer, K. Donatella, M. H. Gordon, T. Ahle, G. Crooks, A. J. Martinez, F. Sbahi &amp; P. J. Coles</strong>,
-            "Thermodynamic computing system for AI applications," <em>Nature Communications</em> <strong>16</strong>, 3757 (2025).
-            DOI: <a href="https://doi.org/10.1038/s41467-025-59011-x" target="_blank" rel="noopener">10.1038/s41467-025-59011-x</a>
-            （論文引用図①〜③：Fig. 5, Fig. 1, Fig. 6 を <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a> に基づき無改変で引用）
-          </li>
-          <li>
-            <strong>M. Aifer, K. Donatella, M. H. Gordon, S. Duffield, T. Ahle, D. Simpson, G. Crooks &amp; P. J. Coles</strong>,
-            "Thermodynamic linear algebra," <em>npj Unconventional Computing</em> <strong>1</strong>, 13 (2024).
-            DOI: <a href="https://doi.org/10.1038/s44335-024-00014-0" target="_blank" rel="noopener">10.1038/s44335-024-00014-0</a>
-          </li>
-          <li>
-            <strong>J. Daniel, Z. Sun, X. Zhang, Y. Tan, N. Dilley, Z. Chen &amp; J. Appenzeller</strong>,
-            "Experimental demonstration of an on-chip p-bit core based on stochastic magnetic tunnel junctions and 2D MoS<sub>2</sub> transistors," <em>Nature Communications</em> <strong>15</strong>, 4098 (2024).
-            DOI: <a href="https://doi.org/10.1038/s41467-024-48152-0" target="_blank" rel="noopener">10.1038/s41467-024-48152-0</a>
-            （論文引用図④：Fig. 1 を <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> に基づき無改変で引用）
-          </li>
-          <li>
-            <strong>K. Y. Camsari, R. Faria, B. M. Sutton &amp; S. Datta</strong>,
-            "Stochastic p-Bits for Invertible Logic," <em>Physical Review X</em> <strong>7</strong>, 031014 (2017).
-            DOI: <a href="https://doi.org/10.1103/PhysRevX.7.031014" target="_blank" rel="noopener">10.1103/PhysRevX.7.031014</a>
-          </li>
-          <li>
-            <strong>W. A. Borders, A. Z. Pervaiz, S. Fukami, K. Y. Camsari, H. Ohno &amp; S. Datta</strong>,
-            "Integer factorization using stochastic magnetic tunnel junctions," <em>Nature</em> <strong>573</strong>, 390–393 (2019).
-            DOI: <a href="https://doi.org/10.1038/s41586-019-1557-9" target="_blank" rel="noopener">10.1038/s41586-019-1557-9</a>
-          </li>
-        </ol>
-      </section>
-
-      <!-- Carbon Review Transparency Box -->
-      <details class="review-note">
-        <summary>Technical Review Notes（Gemini Carbon レビューによる検証・改善履歴）</summary>
-        <ul>
-          <li><strong>数式・物理の厳密化</strong>：p-bit の確率（デューティ比）をシグモイド $\sigma(2I_i/T_{\text{eff}})$、期待値を $\tanh(I_i/T_{\text{eff}})$ として明確に区別し、イジング変数 $s_i \in \{-1, +1\}$、対称結合 $J_{ij}=J_{ji}$、入力場 $I_i = \sum_{j\neq i} J_{ij} s_j + h_i$ を統一。標本共分散も $\Delta\mathbf{V} = \mathbf{V} - \langle\mathbf{V}\rangle$ を明示。</li>
-          <li><strong>回路設計上の盲点補強</strong>：正の抵抗のみでの非対角負値・優対角制約に対する「全差動たすき掛け＋能動 $g_m$ セル／トランス極性切替」実装、有限ノイズ帯域 $f_{\text{noise}}$ と条件数 $\kappa(\mathbf{G})$ による緩和時間・ダイナミックレンジのトレードオフ、p-bit 同時クロック更新でのピンポン発振を防ぐ「グラフ彩色・2相ブロック・ギブス更新」を追加。</li>
-          <li><strong>実シリコンのリアル＆最新動向の正確化</strong>：Normal Computing の初期アナログ SPU 実証と非同期デジタル CMOS 版 <code>CN101</code> ASIC の区別、Extropic の超電導からのピボットと <code>X0</code>（試作）／<code>XTR-0</code>（評価キット）／<code>Z1</code>（次世代量産ターゲット）の段階区別、東北大学（大野・深見グループ）および Datta・Camsari らの s-MTJ / p-bit 先駆業績を反映。</li>
-        </ul>
-      </details>
     </main>
   </div>
 
-  <footer>
-    <p>Circuit Designer's Guide to Thermodynamic Computing — Hosted on <a href="https://kentaroy47.github.io/">kentaroy47.github.io</a></p>
-  </footer>
-
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-cap"></div>
+  </div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  </script>
   <script>
-    // 1. Theme toggle
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-      const saved = localStorage.getItem("thermo-theme");
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initial = saved || (prefersDark ? "dark" : "light");
-      function applyTheme(t) {
-        root.setAttribute("data-theme", t);
-        btn.textContent = t === "dark" ? "ライトモード切替" : "ダークモード切替";
-      }
-      applyTheme(initial);
-      btn.addEventListener("click", () => {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem("thermo-theme", next);
-        applyTheme(next);
-      });
-    })();
+    const root = document.documentElement;
+    // Theme toggle
+    const themeBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('thermo-theme') || 'light';
+    root.setAttribute('data-theme', savedTheme);
+    themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('thermo-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
 
-    // 2. Reading progress & active TOC highlight
-    (function () {
-      const bar = document.getElementById("progress-bar");
-      const tocLinks = Array.from(document.querySelectorAll(".toc a"));
-      const targets = tocLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-      function onScroll() {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) + "%" : "0%";
-        let current = targets[0];
-        for (const el of targets) {
-          if (el.getBoundingClientRect().top <= 130) current = el;
+    // Mobile TOC toggle
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('menu-toggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Reading progress (& ScrollSpy on all.html)
+    const bar = document.getElementById('progress-bar');
+    const isAllPage = document.body.classList.contains('all-page');
+    const headings = isAllPage ? Array.from(document.querySelectorAll('h2.chapter-h2[id]')) : [];
+    const tocLinks = isAllPage ? Array.from(document.querySelectorAll('.toc-link[href^="#"]')) : [];
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0) + '%';
+      if (isAllPage && headings.length) {
+        let cur = headings[0]?.id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 110) cur = h.id;
         }
-        tocLinks.forEach(a => a.classList.toggle("active", current && a.getAttribute("href") === "#" + current.id));
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
       }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    })();
+    }, { passive: true });
 
-    // 3. Render KaTeX when ready (safe across DOMContentLoaded & load)
+    // KaTeX auto-render (safe across DOMContentLoaded & load)
     (function () {
       let rendered = false;
       function tryRenderMath() {
-        if (rendered || typeof renderMathInElement !== "function") return;
+        if (rendered || typeof renderMathInElement !== 'function') return;
         rendered = true;
         renderMathInElement(document.body, {
           delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
           ],
           throwOnError: false
         });
       }
-      window.addEventListener("DOMContentLoaded", tryRenderMath);
-      window.addEventListener("load", tryRenderMath);
+      window.addEventListener('DOMContentLoaded', tryRenderMath);
+      window.addEventListener('load', tryRenderMath);
     })();
 
-    // 4. Live 2-Node Thermodynamic Langevin Circuit Simulator
-    (function () {
-      const slG0 = document.getElementById("sl-g0");
-      const slG12 = document.getElementById("sl-g12");
-      const slIb = document.getElementById("sl-ib");
-      const valG0 = document.getElementById("val-g0");
-      const valG12 = document.getElementById("val-g12");
-      const valIb = document.getElementById("val-ib");
-      const btnModeB = document.getElementById("btn-mode-b");
-      const btnModeA = document.getElementById("btn-mode-a");
-      const btnReset = document.getElementById("btn-reset");
-      const btnPause = document.getElementById("btn-pause");
-      const simStats = document.getElementById("sim-stats");
-      const lblModeTag = document.getElementById("lbl-mode-tag");
-      const lblCorr = document.getElementById("lbl-corr");
-      const tblG = document.getElementById("tbl-G");
-      const tblTh = document.getElementById("tbl-th");
-      const tblEmp = document.getElementById("tbl-emp");
-      const cvWave = document.getElementById("cv-wave");
-      const cvScatter = document.getElementById("cv-scatter");
-      const ctxW = cvWave.getContext("2d");
-      const ctxS = cvScatter.getContext("2d");
-
-      let mode = "B";
-      let paused = false;
-      let v1 = 0, v2 = 0;
-      const waveLen = 220;
-      let hist1 = new Array(waveLen).fill(0);
-      let hist2 = new Array(waveLen).fill(0);
-      const maxPts = 900;
-      let pts = [];
-
-      let count = 0;
-      let sum1 = 0, sum2 = 0, sum11 = 0, sum22 = 0, sum12 = 0;
-
-      let spare = null;
-      function randn() {
-        if (spare !== null) {
-          const s = spare;
-          spare = null;
-          return s;
-        }
-        let u = 0, v = 0;
-        while (u === 0) u = Math.random();
-        while (v === 0) v = Math.random();
-        const r = Math.sqrt(-2.0 * Math.log(u));
-        const th = 2.0 * Math.PI * v;
-        spare = r * Math.sin(th);
-        return r * Math.cos(th);
-      }
-
-      function getParams() {
-        const g0 = parseFloat(slG0.value);
-        const g12Signed = parseFloat(slG12.value);
-        const ib1 = parseFloat(slIb.value);
-        const gc = Math.abs(g12Signed);
-        const sign = g12Signed >= 0 ? -1 : 1;
-        const gDiag = g0 + gc;
-        const gOff = gc === 0 ? 0 : sign * gc;
-        const det = gDiag * gDiag - gOff * gOff;
-        const invDiag = gDiag / det;
-        const invOff = -gOff / det;
-        const mu1 = invDiag * ib1;
-        const mu2 = invOff * ib1;
-        const th11 = mode === "B" ? invDiag : 1.0;
-        const th22 = mode === "B" ? invDiag : 1.0;
-        const th12 = mode === "B" ? invOff : 0.0;
-        const rho = th12 / Math.sqrt(th11 * th22);
-        return { g0, g12Signed, gc, ib1, gDiag, gOff, invDiag, invOff, mu1, mu2, th11, th22, th12, rho };
-      }
-
-      function updateReadouts(p) {
-        valG0.textContent = p.g0.toFixed(1);
-        valG12.textContent = (p.g12Signed >= 0 ? "+" : "") + p.g12Signed.toFixed(1);
-        valIb.textContent = (p.ib1 >= 0 ? "+" : "") + p.ib1.toFixed(1);
-        lblModeTag.textContent = mode === "B" ? "固定ノイズ S₀=4 (Σ=G⁻¹)" : "受動熱雑音のみ (Σ=kT/C·I)";
-        lblCorr.textContent = "理論 ρ = " + (p.rho >= 0 ? "+" : "") + p.rho.toFixed(2);
-
-        tblG.innerHTML =
-          `<tr><td class="lbl">Row 1</td><td>${p.gDiag.toFixed(2)}</td><td>${p.gOff.toFixed(2)}</td></tr>` +
-          `<tr><td class="lbl">Row 2</td><td>${p.gOff.toFixed(2)}</td><td>${p.gDiag.toFixed(2)}</td></tr>`;
-
-        tblTh.innerHTML =
-          `<tr><td class="lbl">Var₁ / Cov</td><td class="mat-theory">${p.th11.toFixed(3)}</td><td class="mat-theory">${p.th12.toFixed(3)}</td></tr>` +
-          `<tr><td class="lbl">Cov / Var₂</td><td class="mat-theory">${p.th12.toFixed(3)}</td><td class="mat-theory">${p.th22.toFixed(3)}</td></tr>`;
-      }
-
-      function resetStats() {
-        const p = getParams();
-        v1 = p.mu1;
-        v2 = p.mu2;
-        hist1 = new Array(waveLen).fill(v1);
-        hist2 = new Array(waveLen).fill(v2);
-        pts = [];
-        count = 0;
-        sum1 = sum2 = sum11 = sum22 = sum12 = 0;
-        updateReadouts(p);
-      }
-
-      function stepPhysics(p) {
-        const lamMax = p.g0 + 2 * p.gc;
-        const dt = Math.min(0.015, 0.08 / Math.max(1.0, lamMax));
-        const substeps = 12;
-        const sqrtDt = Math.sqrt(dt);
-
-        for (let k = 0; k < substeps; k++) {
-          const dv1 = (-p.gDiag * v1 - p.gOff * v2 + p.ib1) * dt;
-          const dv2 = (-p.gOff * v1 - p.gDiag * v2) * dt;
-          let n1, n2;
-          if (mode === "B") {
-            const amp = Math.sqrt(2.0) * sqrtDt;
-            n1 = amp * randn();
-            n2 = amp * randn();
-          } else {
-            const a0 = Math.sqrt(2.0 * p.g0) * sqrtDt;
-            const ac = Math.sqrt(2.0 * p.gc) * sqrtDt;
-            const ig1 = a0 * randn();
-            const ig2 = a0 * randn();
-            const ic = ac * randn();
-            const coupleSign = p.gOff < 0 ? -1 : 1;
-            n1 = ig1 + ic;
-            n2 = ig2 + coupleSign * ic;
-          }
-          v1 += dv1 + n1;
-          v2 += dv2 + n2;
-        }
-
-        hist1.push(v1);
-        hist1.shift();
-        hist2.push(v2);
-        hist2.shift();
-
-        pts.push([v1, v2]);
-        if (pts.length > maxPts) pts.shift();
-
-        count++;
-        sum1 += v1;
-        sum2 += v2;
-        sum11 += v1 * v1;
-        sum22 += v2 * v2;
-        sum12 += v1 * v2;
-      }
-
-      function cssVar(name) {
-        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      }
-
-      function draw(p) {
-        const bg = cssVar("--surface");
-        const grid = cssVar("--svg-grid");
-        const muted = cssVar("--svg-muted");
-        const c1 = "#2563eb";
-        const c2 = "#0d9488";
-        const cEll = "#d97706";
-
-        const W = cvWave.width, H = cvWave.height;
-        ctxW.fillStyle = bg;
-        ctxW.fillRect(0, 0, W, H);
-
-        ctxW.strokeStyle = grid;
-        ctxW.lineWidth = 1;
-        ctxW.beginPath();
-        ctxW.moveTo(0, H / 2); ctxW.lineTo(W, H / 2);
-        ctxW.moveTo(0, H / 4); ctxW.lineTo(W, H / 4);
-        ctxW.moveTo(0, 3 * H / 4); ctxW.lineTo(W, 3 * H / 4);
-        ctxW.stroke();
-
-        const yScale = H / 8.5;
-        function plotLine(arr, color) {
-          ctxW.strokeStyle = color;
-          ctxW.lineWidth = 1.9;
-          ctxW.beginPath();
-          for (let i = 0; i < arr.length; i++) {
-            const x = (i / (arr.length - 1)) * W;
-            const y = H / 2 - arr[i] * yScale;
-            if (i === 0) ctxW.moveTo(x, y);
-            else ctxW.lineTo(x, y);
-          }
-          ctxW.stroke();
-        }
-        plotLine(hist1, c1);
-        plotLine(hist2, c2);
-
-        const SW = cvScatter.width, SH = cvScatter.height;
-        ctxS.fillStyle = bg;
-        ctxS.fillRect(0, 0, SW, SH);
-
-        const cx = SW / 2, cy = SH / 2;
-        const scale = Math.min(SW, SH) / 8.5;
-
-        ctxS.strokeStyle = grid;
-        ctxS.lineWidth = 1;
-        ctxS.beginPath();
-        ctxS.moveTo(0, cy); ctxS.lineTo(SW, cy);
-        ctxS.moveTo(cx, 0); ctxS.lineTo(cx, SH);
-        ctxS.stroke();
-
-        ctxS.fillStyle = mode === "B" ? "rgba(37, 99, 235, 0.34)" : "rgba(13, 148, 136, 0.34)";
-        for (let i = 0; i < pts.length; i++) {
-          const px = cx + pts[i][0] * scale;
-          const py = cy - pts[i][1] * scale;
-          ctxS.fillRect(px - 1.4, py - 1.4, 2.8, 2.8);
-        }
-
-        const eigPlus = Math.max(1e-6, p.th11 + p.th12);
-        const eigMinus = Math.max(1e-6, p.th11 - p.th12);
-        const rx = 2.0 * Math.sqrt(eigPlus) * scale;
-        const ry = 2.0 * Math.sqrt(eigMinus) * scale;
-        ctxS.save();
-        ctxS.translate(cx + p.mu1 * scale, cy - p.mu2 * scale);
-        ctxS.rotate(-Math.PI / 4);
-        ctxS.strokeStyle = cEll;
-        ctxS.lineWidth = 2.3;
-        ctxS.setLineDash([6, 4]);
-        ctxS.beginPath();
-        ctxS.ellipse(0, 0, rx, ry, 0, 0, 2 * Math.PI);
-        ctxS.stroke();
-        ctxS.restore();
-
-        ctxS.fillStyle = cEll;
-        ctxS.beginPath();
-        ctxS.arc(cx + p.mu1 * scale, cy - p.mu2 * scale, 4, 0, 2 * Math.PI);
-        ctxS.fill();
-
-        ctxS.fillStyle = muted;
-        ctxS.font = "11px JetBrains Mono, monospace";
-        ctxS.fillText("V₁", SW - 22, cy - 6);
-        ctxS.fillText("V₂", cx + 6, 14);
-
-        if (count > 2) {
-          const m1 = sum1 / count;
-          const m2 = sum2 / count;
-          const v11 = Math.max(0, sum11 / count - m1 * m1);
-          const v22 = Math.max(0, sum22 / count - m2 * m2);
-          const v12 = sum12 / count - m1 * m2;
-          tblEmp.innerHTML =
-            `<tr><td class="lbl">Var₁ / Cov</td><td class="mat-good">${v11.toFixed(3)}</td><td class="mat-good">${v12.toFixed(3)}</td></tr>` +
-            `<tr><td class="lbl">Cov / Var₂</td><td class="mat-good">${v12.toFixed(3)}</td><td class="mat-good">${v22.toFixed(3)}</td></tr>`;
-          simStats.textContent = `Samples M = ${count.toLocaleString()}`;
-        }
-      }
-
-      btnModeB.addEventListener("click", () => {
-        mode = "B";
-        btnModeB.classList.add("active");
-        btnModeA.classList.remove("active");
-        resetStats();
+    // Lightbox (copies KaTeX-rendered figcaption HTML)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-cap');
+    document.querySelectorAll('.fig-img-wrap').forEach(wrap => {
+      wrap.addEventListener('click', () => {
+        lbImg.src = wrap.dataset.zoomSrc;
+        const figcap = wrap.closest('figure')?.querySelector('figcaption');
+        lbCap.innerHTML = figcap ? figcap.innerHTML : '';
+        lb.classList.add('open');
       });
-      btnModeA.addEventListener("click", () => {
-        mode = "A";
-        btnModeA.classList.add("active");
-        btnModeB.classList.remove("active");
-        resetStats();
-      });
-      [slG0, slG12, slIb].forEach(el => el.addEventListener("input", resetStats));
-      btnReset.addEventListener("click", resetStats);
-      btnPause.addEventListener("click", () => {
-        paused = !paused;
-        btnPause.textContent = paused ? "再開" : "一時停止";
-      });
+    });
+    lb.addEventListener('click', e => { if (e.target.tagName !== 'A') lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-      resetStats();
-      function loop() {
-        const p = getParams();
-        if (!paused) {
-          stepPhysics(p);
-        }
-        draw(p);
-        requestAnimationFrame(loop);
-      }
-      requestAnimationFrame(loop);
-    })();
   </script>
 </body>
 </html>

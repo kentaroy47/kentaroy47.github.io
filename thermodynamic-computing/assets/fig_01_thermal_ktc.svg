@@ -1,0 +1,100 @@
+<svg viewBox="0 0 880 375" xmlns="http://www.w3.org/2000/svg">
+  <rect width="880" height="375" fill="#ffffff"/>
+  <style>
+    .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #0f172a; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+    .mu { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #475569; }
+  </style>
+  <!-- Left panel -->
+  <rect x="12" y="12" width="414" height="351" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="28" y="38" class="t" font-size="14" font-weight="800">① 熱雑音の物理的起源と等価回路モデル</text>
+
+  <!-- Brownian motion box -->
+  <rect x="28" y="52" width="382" height="86" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="42" y="72" class="t" font-size="11.5" font-weight="800" fill="#b45309">温度 T &gt; 0 K の抵抗体：自由電子のランダム熱運動</text>
+  <circle cx="76" cy="100" r="5" fill="#2563eb"/><line x1="81" y1="100" x2="104" y2="89" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="142" cy="112" r="5" fill="#2563eb"/><line x1="137" y1="112" x2="116" y2="97" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="204" cy="94" r="5" fill="#2563eb"/><line x1="209" y1="96" x2="229" y2="112" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="272" cy="109" r="5" fill="#2563eb"/><line x1="276" y1="104" x2="292" y2="87" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="340" cy="96" r="5" fill="#2563eb"/><line x1="335" y1="98" x2="314" y2="109" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="219" y="130" text-anchor="middle" class="mu" font-size="10.8">平均電流 = 0 だが、瞬時的な電子密度の偏りで電圧が揺らぎ続ける</text>
+
+  <!-- Thevenin -->
+  <rect x="28" y="150" width="382" height="94" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="42" y="171" class="t" font-size="12" font-weight="800" fill="#1d4ed8">テブナン等価（直列雑音電圧源）</text>
+  <line x1="48" y1="210" x2="88" y2="210" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="106" cy="210" r="17" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="106" y="214" text-anchor="middle" class="m" font-size="11" fill="#1d4ed8" font-weight="700">v_n</text>
+  <line x1="123" y1="210" x2="152" y2="210" stroke="#0f172a" stroke-width="1.8"/>
+  <rect x="152" y="198" width="54" height="24" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="179" y="214" text-anchor="middle" class="m" font-size="11" font-weight="700">R</text>
+  <line x1="206" y1="210" x2="238" y2="210" stroke="#0f172a" stroke-width="1.8"/>
+  <text x="252" y="203" class="m" font-size="12" font-weight="700" fill="#1d4ed8">S_V = 4 k_B T R</text>
+  <text x="252" y="224" class="mu" font-size="10.8">1 kΩ @ 300 K → 4.07 nV/√Hz</text>
+
+  <!-- Norton -->
+  <rect x="28" y="256" width="382" height="94" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="42" y="277" class="t" font-size="12" font-weight="800" fill="#0f766e">ノートン等価（並列雑音電流源）</text>
+  <line x1="72" y1="292" x2="202" y2="292" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="72" y1="338" x2="202" y2="338" stroke="#0f172a" stroke-width="1.8"/>
+  <line x1="104" y1="292" x2="104" y2="300" stroke="#0f172a" stroke-width="1.6"/>
+  <circle cx="104" cy="315" r="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="104" y="319" text-anchor="middle" class="m" font-size="10.5" fill="#0f766e" font-weight="700">i_n</text>
+  <line x1="104" y1="329" x2="104" y2="338" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="168" y1="292" x2="168" y2="300" stroke="#0f172a" stroke-width="1.6"/>
+  <rect x="154" y="300" width="28" height="30" rx="3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="168" y="319" text-anchor="middle" class="m" font-size="10.5" font-weight="700">G</text>
+  <line x1="168" y1="330" x2="168" y2="338" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="220" y="310" class="m" font-size="12" font-weight="700" fill="#0f766e">S_I = 4 k_B T G</text>
+  <text x="220" y="330" class="mu" font-size="10.8">※理想 C・L 単体は雑音ゼロ</text>
+
+  <!-- Right panel -->
+  <rect x="440" y="12" width="428" height="351" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="456" y="38" class="t" font-size="14" font-weight="800">② RC 回路で k_B T / C 雑音が出る 2 つの導出ルート</text>
+
+  <!-- Mini series RC -->
+  <line x1="468" y1="90" x2="494" y2="90" stroke="#0f172a" stroke-width="1.7"/>
+  <circle cx="510" cy="90" r="15" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+  <text x="510" y="94" text-anchor="middle" class="m" font-size="10" fill="#1d4ed8" font-weight="700">v_n</text>
+  <line x1="525" y1="90" x2="552" y2="90" stroke="#0f172a" stroke-width="1.7"/>
+  <rect x="552" y="79" width="48" height="22" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="1.7"/>
+  <text x="576" y="94" text-anchor="middle" class="m" font-size="11" font-weight="700">R</text>
+  <line x1="600" y1="90" x2="656" y2="90" stroke="#0f172a" stroke-width="1.7"/>
+  <circle cx="638" cy="90" r="3.5" fill="#0d9488"/>
+  <text x="662" y="94" class="m" font-size="11.5" fill="#0f766e" font-weight="700">V_out</text>
+  <line x1="638" y1="90" x2="638" y2="108" stroke="#0f172a" stroke-width="1.7"/>
+  <line x1="625" y1="108" x2="651" y2="108" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="625" y1="118" x2="651" y2="118" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="657" y="117" class="m" font-size="10.5" font-weight="700">C</text>
+  <line x1="638" y1="118" x2="638" y2="136" stroke="#0f172a" stroke-width="1.7"/>
+  <line x1="468" y1="90" x2="468" y2="136" stroke="#0f172a" stroke-width="1.7"/>
+  <line x1="458" y1="136" x2="658" y2="136" stroke="#0f172a" stroke-width="1.8"/>
+
+  <!-- Route 2 Equipartition -->
+  <rect x="712" y="54" width="142" height="88" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="783" y="74" text-anchor="middle" class="t" font-size="11.5" font-weight="800" fill="#0f766e">ルート② 熱力学</text>
+  <text x="783" y="95" text-anchor="middle" class="m" font-size="10.5">&lt;½ C V²&gt; = ½ k_B T</text>
+  <text x="783" y="114" text-anchor="middle" class="m" font-size="11.5" fill="#0f766e" font-weight="700">⇒ &lt;V²&gt; = k_B T / C</text>
+  <text x="783" y="132" text-anchor="middle" class="mu" font-size="9.8">積分ゼロ・3秒で導出!</text>
+
+  <!-- Route 1 Frequency Integral -->
+  <text x="456" y="166" class="t" font-size="12" font-weight="800" fill="#1d4ed8">ルート① 回路理論：1次 RC ローパス出力の周波数積分</text>
+  <line x1="482" y1="280" x2="844" y2="280" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="482" y1="280" x2="482" y2="180" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="826" y="297" class="m" font-size="11">f</text>
+  <text x="446" y="192" class="m" font-size="10.5">S_out</text>
+
+  <rect x="482" y="196" width="157" height="84" fill="rgba(13,148,136,0.14)" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <path d="M 482 196 Q 526 198, 554 218 T 582 238 T 639 264 T 734 276 L 832 279 L 832 280 L 482 280 Z" fill="rgba(37,99,235,0.14)"/>
+  <path d="M 482 196 Q 526 198, 554 218 T 582 238 T 639 264 T 734 276 L 832 279" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <line x1="582" y1="238" x2="582" y2="284" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="562" y="298" text-anchor="middle" class="m" font-size="10" fill="#1d4ed8">f_c = 1/(2πRC)</text>
+  <line x1="639" y1="276" x2="639" y2="284" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="720" y="298" text-anchor="middle" class="m" font-size="10" fill="#0f766e">Δf_eq = (π/2)f_c = 1/(4RC)</text>
+  <text x="490" y="190" class="m" font-size="10.5" fill="#1d4ed8" font-weight="700">高さ = 4 k_B T R</text>
+  <text x="652" y="224" class="t" font-size="11" fill="#0f766e" font-weight="700">曲線下の面積 ＝ 点線矩形の面積</text>
+
+  <rect x="456" y="310" width="398" height="40" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <text x="655" y="335" text-anchor="middle" class="m" font-size="12" fill="#1d4ed8" font-weight="700">面積 = (4 k_B T R) × (1 / 4RC) = k_B T / C （R が完全相殺!）</text>
+</svg>
