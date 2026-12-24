@@ -1,10 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light" data-lang="ja">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kentaro Yoshioka | Hardware &amp; Circuits Portal</title>
-  <meta name="description" content="Kentaro Yoshioka (Keio University) — Interactive Hardware Engineering Textbooks (High-Speed Memory I/O, CPU Circuits, Deep Learning Accelerators, Thermodynamic Computing) and Solid-State Circuits Tools.">
+  <title>Kentaro Yoshioka | 吉岡 健太郎 — Keio University (Computing &amp; Sensing Group)</title>
+  <meta name="description" content="Kentaro Yoshioka (吉岡 健太郎), Associate Professor at Keio University leading the Computing and Sensing Group (Keio CSG). Research in AI-driven IC design, Compute-in-Memory, Smart Full-Waveform LiDAR, and Physical Security.">
+  <meta property="og:title" content="Kentaro Yoshioka | 吉岡 健太郎 — Keio University">
+  <meta property="og:description" content="Associate Professor at Keio University (Keio CSG). AI-Driven IC Design, Compute-in-Memory, Smart LiDAR, and Physical Security.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kentaroy47.github.io/">
+  <meta property="og:image" content="https://kentaroy47.github.io/images/kentaro_keio.jpg">
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQHZ99LZFJ"></script>
   <script>
@@ -13,443 +19,1747 @@
     gtag('js', new Date());
     gtag('config', 'G-VQHZ99LZFJ');
   </script>
-  <script>
-    (function() {
-      try {
-        var savedLang = localStorage.getItem('kentaroy_lang');
-        var navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        var lang = (savedLang === 'ja' || savedLang === 'en') ? savedLang : (navLang.indexOf('ja') === 0 ? 'ja' : 'en');
-        document.documentElement.setAttribute('data-lang', lang);
-        document.documentElement.setAttribute('lang', lang);
-        var savedTheme = localStorage.getItem('kentaroy_theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
+
+  <!-- Crisp modern editorial typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --text: #0f172a;
-      --text-muted: #475569;
+      --bg: #ffffff;
+      --bg-subtle: #f6f9fc;
+      --bg-card: #ffffff;
+      --bg-pill: #f1f5f9;
+      --ink: #0a101f;
+      --ink-2: #334155;
+      --ink-3: #64748b;
       --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-2: #0f766e;
+      --border-strong: #cbd5e1;
+      --accent: #0f4c81;
+      --accent-bright: #0284c7;
+      --accent-indigo: #2563eb;
       --accent-soft: #eff6ff;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --shadow-hover: 0 12px 30px rgba(37, 99, 235, 0.13);
+      --accent-cyan-soft: #ecfeff;
+      --accent-border: #bfdbfe;
+      --award: #b45309;
+      --award-bg: #fffbeb;
+      --award-border: #fde68a;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 28px -12px rgba(15, 23, 42, 0.09), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 22px 48px -20px rgba(15, 23, 42, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-w: 1120px;
     }
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --border: #263248;
-      --accent: #60a5fa;
-      --accent-2: #34d399;
-      --accent-soft: #172554;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-      --shadow-hover: 0 14px 34px rgba(96, 165, 250, 0.18);
-    }
-    [data-lang="ja"] .lang-en { display: none !important; }
-    [data-lang="en"] .lang-ja { display: none !important; }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Segoe UI", sans-serif;
+      font-family: var(--font-sans);
+      color: var(--ink);
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      font-size: 15.5px;
+      line-height: 1.65;
+      font-size: 15px;
     }
 
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      height: 58px; padding: 0 22px;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand {
-      font-weight: 800; font-size: 15.5px; color: var(--text); text-decoration: none;
-      letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: inline-block;
-    }
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
-    .ctrl-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px;
-    }
-    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    /* Language switching */
+    html[data-lang="ja"] .en { display: none !important; }
+    html[data-lang="en"] .ja { display: none !important; }
+
+    a { color: var(--accent-indigo); text-decoration: none; transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease; }
+    a:hover { color: var(--accent-bright); }
 
     .container {
-      max-width: 1080px; margin: 0 auto; padding: 34px 22px 76px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    /* Profile Hero */
-    .hero {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 30px 32px; box-shadow: var(--shadow);
-      display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
-      margin-bottom: 34px;
+    /* Subtle architectural grid background for hero */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 75% 65% at 82% -5%, rgba(14, 165, 233, 0.12), rgba(37, 99, 235, 0.05) 42%, transparent 72%),
+        radial-gradient(ellipse 55% 45% at 8% 15%, rgba(56, 189, 248, 0.08), transparent 68%),
+        linear-gradient(180deg, #fafdff 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
     }
-    .avatar {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 3px solid var(--border); flex-shrink: 0;
-      background: var(--surface-2);
+    .hero-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 25%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 25%, #000 35%, transparent 90%);
+      pointer-events: none;
     }
-    .hero-main { flex: 1; min-width: 240px; }
-    .hero-name {
-      margin: 0 0 4px; font-size: 28px; line-height: 1.25; font-weight: 850;
-      background: linear-gradient(120deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-role {
-      margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: var(--text-muted);
-    }
-    .hero-bio {
-      margin: 0 0 16px; font-size: 14.2px; color: var(--text); max-width: 700px;
-    }
-    .link-pills { display: flex; flex-wrap: wrap; gap: 9px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
-      text-decoration: none; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); transition: all 0.15s;
-    }
-    .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-    .pill.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .pill.primary:hover { opacity: 0.92; color: #fff; }
 
-    /* Section Header */
-    .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
-      margin: 34px 0 14px; padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
+    /* Sticky Glass Navigation */
+    header.site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.88);
     }
-    .sec-title { margin: 0; font-size: 20px; font-weight: 800; }
-    .sec-sub { font-size: 13px; color: var(--text-muted); font-weight: 600; }
-
-    /* Cards Grid */
-    .card-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    header.site-nav::before {
+      content: "";
+      display: block;
+      height: 3px;
+      background: linear-gradient(90deg, #0b192c 0%, #0f4c81 42%, #0284c7 75%, #38bdf8 100%);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 16px;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px 22px; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow); transition: all 0.18s;
-      display: flex; flex-direction: column; gap: 9px;
-      position: relative; overflow: hidden;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 15px;
     }
-    .card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: var(--card-accent, var(--accent));
+    .brand:hover { color: var(--ink); }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0a192f 0%, #0284c7 100%);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px -2px rgba(2, 132, 199, 0.38);
+      flex-shrink: 0;
     }
-    .card:hover {
-      transform: translateY(-3px); border-color: var(--card-accent, var(--accent));
-      box-shadow: var(--shadow-hover);
-    }
-    .card-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .card-badge {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--surface-2); color: var(--card-accent, var(--accent));
-      border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
-    }
-    .card-arrow { font-size: 14px; color: var(--text-muted); font-weight: 700; }
-    .card-title { margin: 2px 0 0; font-size: 17.5px; font-weight: 800; line-height: 1.35; }
-    .card-desc { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; flex: 1; }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .tag {
-      font-size: 11.5px; font-weight: 600; padding: 2.5px 8px; border-radius: 6px;
-      background: var(--surface-2); color: var(--text-muted);
+    .brand-sub {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--ink-3);
+      font-weight: 500;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
     }
 
-    .card.io    { --card-accent: #2563eb; }
-    .card.cpu   { --card-accent: #0f766e; }
-    .card.dla   { --card-accent: #7c3aed; }
-    .card.thrm  { --card-accent: #d97706; }
-    .card.tool1 { --card-accent: #0284c7; }
-    .card.tool2 { --card-accent: #059669; }
-
-    /* Compact Archive Strip */
-    .archive-box {
-      margin-top: 32px; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px 22px;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px;
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
-    .archive-label { font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
-
-    footer {
-      margin-top: 44px; text-align: center; font-size: 12.5px; color: var(--text-muted);
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    nav.nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+    nav.nav-links a:hover { color: var(--accent-bright); }
 
-    @media (max-width: 640px) {
-      .hero { padding: 22px 20px; }
-      .hero-name { font-size: 23px; }
-      .card-grid { grid-template-columns: 1fr; }
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-switch button.active {
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Hero Content */
+    .hero {
+      position: relative;
+      padding: 58px 0 46px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.62fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .hero-name-alt {
+      display: inline-block;
+      margin-left: 12px;
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink-3);
+      vertical-align: baseline;
+    }
+    .hero-role {
+      margin: 12px 0 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .hero-bio {
+      margin: 16px 0 0;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 630px;
+      line-height: 1.75;
+    }
+    .hero-bio strong { color: var(--ink); font-weight: 650; }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 17px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0b192c 0%, #0f4c81 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(15, 76, 129, 0.55);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0f2544 0%, #0284c7 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Portrait Card */
+    .portrait-card {
+      position: relative;
+      max-width: 276px;
+      margin-left: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+    .portrait-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #eef2f6;
+      aspect-ratio: 1 / 1;
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+    }
+    .portrait-meta {
+      padding: 12px 6px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .portrait-meta-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .portrait-meta-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+    .portrait-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(203, 213, 225, 0.7);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .metric {
+      padding: 2px 0;
+    }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .metric-val span { color: var(--accent-bright); }
+    .metric-lbl {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    section.section {
+      padding: 72px 0;
+    }
+    section.section-alt {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .sec-desc {
+      margin: 8px 0 0;
+      color: var(--ink-2);
+      max-width: 660px;
+      font-size: 14.5px;
+    }
+    .sec-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 4 Research Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-lg);
+    }
+    .pillar-visual {
+      position: relative;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 9.4;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .pillar-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .pillar-index {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(248, 250, 252, 0.94);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .pillar-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .pillar-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .pillar-lead {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.68;
+    }
+    .pillar-projects {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .proj-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .proj-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .venue-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .venue-pill.award {
+      background: var(--award-bg);
+      color: var(--award);
+      border-color: var(--award-border);
+    }
+    .proj-summary {
+      font-size: 13px;
+      color: var(--ink-3);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .proj-links a {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+    .proj-links a:hover { text-decoration: underline; }
+
+    /* Selected Publications Filter & List */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-2);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .pub-list {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .pub-row {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .pub-row:last-child { border-bottom: 0; }
+    .pub-row:hover { background: #fafcff; }
+    .pub-row.hidden { display: none; }
+    .pub-venue-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-start;
+    }
+    .pub-year {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .pub-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.45;
+      margin: 0;
+    }
+    .pub-authors {
+      font-size: 13px;
+      color: var(--ink-3);
+      margin: 4px 0 0;
+      line-height: 1.45;
+    }
+    .pub-authors strong { color: var(--ink-2); font-weight: 600; }
+    .pub-note {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--award);
+      background: var(--award-bg);
+      border: 1px solid var(--award-border);
+      padding: 1px 8px;
+      border-radius: 5px;
+    }
+    .pub-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pub-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-2);
+    }
+    .pub-chip:hover {
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    /* Biography & Honors Two-Column */
+    .bio-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 122px minmax(0, 1fr);
+      gap: 14px;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .timeline li:last-child { padding-bottom: 0; border-bottom: 0; }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tl-role {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+    .tl-org {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .honors-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .honors-list li {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .honors-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent-bright);
+    }
+    .honors-list strong { color: var(--ink); font-weight: 650; }
+
+    .contact-box {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .contact-box-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .contact-email {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    /* Compact Secondary Resources */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .res-group {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+    .res-group h3 {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .res-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .res-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+    .res-list a:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .res-name { font-size: 13.5px; font-weight: 600; }
+    .res-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 32px 0;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a { color: var(--ink-3); font-weight: 500; }
+    .footer-links a:hover { color: var(--accent-bright); }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .portrait-card { margin-left: 0; max-width: 240px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .bio-grid { grid-template-columns: 1fr; }
+      .res-grid { grid-template-columns: 1fr; }
+      .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .brand-sub { display: none; }
+      nav.nav-links { display: none; }
+      .hero { padding: 38px 0 34px; }
+      .hero-name-alt { display: block; margin-left: 0; margin-top: 4px; }
+      .pub-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 18px; }
+      .pub-actions { justify-content: flex-start; }
+      .timeline li { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
+
+  <script>
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('ky-lang'); } catch(e) {}
+      var lang = (saved === 'ja' || saved === 'en')
+        ? saved
+        : ((navigator.language || '').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+    })();
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-dot"></span>
-      <span>kentaroy47.github.io</span>
-    </a>
-    <div class="topbar-right">
-      <button id="lang-toggle" class="ctrl-btn" type="button" title="Switch Japanese / English">
-        <span class="lang-ja">🌐 English</span>
-        <span class="lang-en">🌐 日本語</span>
-      </button>
-      <button id="theme-toggle" class="ctrl-btn" type="button" title="Toggle Dark / Light Theme">🌙</button>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">KY</span>
+        <span class="en">Kentaro Yoshioka</span>
+        <span class="ja">吉岡 健太郎</span>
+        <span class="brand-sub">Keio CSG</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#research"><span class="en">Research</span><span class="ja">研究の4本柱</span></a>
+          <a href="#publications"><span class="en">Publications</span><span class="ja">主要論文</span></a>
+          <a href="#biography"><span class="en">Biography</span><span class="ja">経歴・受賞</span></a>
+          <a href="#resources"><span class="en">Resources</span><span class="ja">ツール・教材</span></a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-ja" onclick="setLang('ja')">JP</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <img class="avatar" src="profile.PNG" alt="Kentaro Yoshioka">
-      <div class="hero-main">
-        <h1 class="hero-name">
-          <span class="lang-ja">吉岡 健太郎 <span style="font-size:0.72em;font-weight:700">（Kentaro Yoshioka）</span></span>
-          <span class="lang-en">Kentaro Yoshioka</span>
-        </h1>
-        <p class="hero-role">
-          <span class="lang-ja">慶應義塾大学（Keio University）· 集積回路・ハードウェアシステム研究者</span>
-          <span class="lang-en">Keio University · Integrated Circuits &amp; Efficient Hardware Systems Researcher</span>
-        </p>
-        <p class="hero-bio">
-          <span class="lang-ja">高速メモリ I/O・CPU・AI アクセラレータ・次世代物理計算（Thermodynamic Computing）など、シリコン回路の物理からシステム設計までを一気通貫で学ぶオープン教材と、固体回路研究の可視化ツールを公開しています。</span>
-          <span class="lang-en">Open interactive textbooks bridging transistor physics to modern silicon systems — covering High-Speed Memory I/O, CPU Circuits, Deep Learning Accelerators, and Thermodynamic Computing — alongside solid-state circuits research analytics tools.</span>
-        </p>
-        <div class="link-pills">
-          <a class="pill primary" href="https://keio-csg.github.io/" target="_blank" rel="noopener">
-            🏛️ <span class="lang-ja">研究室サイト (Keio CSG)</span><span class="lang-en">Lab Website (Keio CSG)</span> ↗
-          </a>
-          <a class="pill" href="https://scholar.google.co.jp/citations?user=jSxIrBEAAAAJ&hl=en" target="_blank" rel="noopener">
-            🎓 Google Scholar ↗
-          </a>
-          <a class="pill" href="https://github.com/kentaroy47" target="_blank" rel="noopener">
-            💻 GitHub (@kentaroy47) ↗
-          </a>
+  <!-- Hero -->
+  <div id="top" class="hero-wrap">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span class="en">Keio University &middot; Computing &amp; Sensing Group</span>
+            <span class="ja">慶應義塾大学 理工学部 電気情報工学科 &middot; 吉岡研究室 (Keio CSG)</span>
+          </div>
+
+          <h1>
+            <span class="en">Kentaro Yoshioka <span class="hero-name-alt">吉岡 健太郎</span></span>
+            <span class="ja">吉岡 健太郎 <span class="hero-name-alt">Kentaro Yoshioka</span></span>
+          </h1>
+
+          <p class="hero-role">
+            <span class="en">Associate Professor, Department of Electronics and Electrical Engineering, Keio University</span>
+            <span class="ja">慶應義塾大学 理工学部 電気情報工学科 准教授 &nbsp;/&nbsp; Computing and Sensing Group 主宰</span>
+          </p>
+
+          <p class="hero-bio en">
+            I lead the <strong>Computing and Sensing Group (Keio CSG)</strong> at Keio University, advancing the hardware–software frontier of intelligent silicon and physical-world perception. Our research centers on four pillars: <strong>AI-driven analog &amp; IC design</strong>, <strong>Compute-in-Memory (CIM)</strong>, <strong>Smart Full-Waveform LiDAR</strong>, and <strong>Physical AI &amp; Sensor Security</strong>.
+          </p>
+          <p class="hero-bio ja">
+            慶應義塾大学にて <strong>Computing and Sensing Group（吉岡研究室）</strong> を主宰しています。集積回路とAI・センシングの交差点から実世界の課題を解くことを目指し、<strong>AIによる集積回路の自動設計</strong>、<strong>コンピュートインメモリ（CIM）</strong>、<strong>スマートLiDAR</strong>、<strong>フィジカルセキュリティ</strong>の4本柱で、チップ試作から実機実証まで一貫した研究を推進しています。
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://keio-csg.github.io/" target="_blank" rel="noopener" class="btn btn-primary">
+              <span class="en">Keio CSG Lab Site</span>
+              <span class="ja">吉岡研究室サイト (Keio CSG)</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13L13 7M8 7h5v5"/></svg>
+            </a>
+            <a href="https://scholar.google.co.jp/citations?user=jSxIrBEAAAAJ&hl=en" target="_blank" rel="noopener" class="btn">
+              Google Scholar
+            </a>
+            <a href="https://github.com/kentaroy47" target="_blank" rel="noopener" class="btn">
+              GitHub
+            </a>
+            <a href="https://k-ris.keio.ac.jp/html/100015654_en.html" target="_blank" rel="noopener" class="btn en">
+              Keio Profile
+            </a>
+            <a href="https://k-ris.keio.ac.jp/html/100015654_ja.html" target="_blank" rel="noopener" class="btn ja">
+              慶應 研究者情報
+            </a>
+            <a href="https://www.kaggle.com/kyoshioka47" target="_blank" rel="noopener" class="btn">
+              Kaggle
+            </a>
+            <a href="mailto:kyoshioka47@keio.jp" class="btn">
+              <span class="en">Contact</span>
+              <span class="ja">メール</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="portrait-card">
+          <div class="portrait-frame">
+            <img src="images/kentaro_keio.jpg" alt="Kentaro Yoshioka, Associate Professor at Keio University" width="400" height="400" loading="eager">
+          </div>
+          <div class="portrait-meta">
+            <div>
+              <div class="portrait-meta-title">
+                <span class="en">Kentaro (Ken) Yoshioka</span>
+                <span class="ja">吉岡 健太郎（博士・工学）</span>
+              </div>
+              <div class="portrait-meta-sub">Yagami Campus, Yokohama</div>
+            </div>
+            <span class="portrait-badge">PI &middot; CSG</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Impact Metrics -->
+      <div class="metrics-strip">
+        <div class="metric">
+          <div class="metric-val">85<span>+</span></div>
+          <div class="metric-lbl">
+            <span class="en">Peer-Reviewed Publications &amp; 30+ Patents</span>
+            <span class="ja">査読付き論文（国際会議・論文誌）＋特許30件超</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">7 <span>/</span> 9</div>
+          <div class="metric-lbl">
+            <span class="en">ISSCC Papers &amp; IEEE JSSC Articles</span>
+            <span class="ja">ISSCC 採択 7件・IEEE JSSC 掲載 9件</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">25<span>+</span></div>
+          <div class="metric-lbl">
+            <span class="en">Awards &amp; Top-2% Scientists (Stanford)</span>
+            <span class="ja">国内外受賞・Stanford Top-2% 研究者選出</span>
+          </div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">Master</div>
+          <div class="metric-lbl">
+            <span class="en">Kaggle Competition Master (1st Place PANDA)</span>
+            <span class="ja">Kaggle Competition Master（PANDA 1位・Nature Medicine）</span>
+          </div>
         </div>
       </div>
-    </section>
-
-    <div class="sec-head">
-      <h2 class="sec-title">
-        <span class="lang-ja">📚 やる夫で学ぶハードウェア回路シリーズ（全 4 冊）</span>
-        <span class="lang-en">📚 Interactive Hardware Engineering Textbooks (Japanese · 4 Volumes)</span>
-      </h2>
-      <span class="sec-sub">
-        <span class="lang-ja">対話形式・カスタム回路図・ブラウザ体感デモ・卒業ドリル付き</span>
-        <span class="lang-en">Dialogue-driven · Custom Schematics · Live Browser Simulators · Drills</span>
-      </span>
     </div>
+  </div>
 
-    <section class="card-grid">
-      <a class="card io" href="https://kentaroy47.github.io/yaruo-highspeedio/">
-        <div class="card-top">
-          <span class="card-badge">VOL. 1 · HIGH-SPEED I/O</span>
-          <span class="card-arrow">→</span>
+  <!-- 01. Four Research Pillars -->
+  <section id="research" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / Research Agenda</div>
+          <h2 class="sec-title">
+            <span class="en">Four Core Research Pillars</span>
+            <span class="ja">研究室の4つの柱</span>
+          </h2>
+          <p class="sec-desc">
+            <span class="en">We bridge physical semiconductor design with modern AI — spanning autonomous circuit synthesis, ultra-efficient memory-centric silicon, full-waveform 3D perception, and physical-layer security.</span>
+            <span class="ja">物理レイヤーの集積回路設計と最先端AIを融合し、設計自動化・超省電力AIチップ・次世代3Dセンシング・実世界セキュリティの4領域で世界水準の成果を創出しています。</span>
+          </p>
         </div>
-        <h3 class="card-title">
-          <span class="lang-ja">⚡ やる夫で学ぶ高速メモリ I/O【全10章】</span>
-          <span class="lang-en">⚡ High-Speed Memory I/O (10 Chapters)</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">DDR1〜DDR5・LPDDR5X・GDDR7・HBM4 までを回路屋目線で通貫。伝送線路・反射・アイパターン・TX FFE / RX CTLE・投機的 DFE・StrongARM・64-Step CML PI・ZQ 較正を 8 本の体感デモと図解で詳説。</span>
-          <span class="lang-en">End-to-end circuit tutorial from DDR1 to DDR5, LPDDR5X, GDDR7, and HBM4: transmission lines, ODT, eye diagrams, TX FFE / RX CTLE, speculative DFE, StrongARM comparators, CML phase interpolators, and 8 interactive simulators.</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">DDR5 / HBM4</span>
-          <span class="tag">8 Live Demos</span>
-          <span class="tag">20 Drills</span>
-        </div>
-      </a>
+        <a href="https://keio-csg.github.io/en/projects" target="_blank" rel="noopener" class="sec-link">
+          <span class="en">All 21+ lab projects &rarr;</span>
+          <span class="ja">研究室の全プロジェクト一覧 &rarr;</span>
+        </a>
+      </div>
 
-      <a class="card cpu" href="https://kentaroy47.github.io/yaruo-cpu-circuit/">
-        <div class="card-top">
-          <span class="card-badge">VOL. 2 · CPU CIRCUITS</span>
-          <span class="card-arrow">→</span>
-        </div>
-        <h3 class="card-title">
-          <span class="lang-ja">⚙️ やる夫で学ぶ CPU 回路設計【全10章】</span>
-          <span class="lang-en">⚙️ CPU Architecture &amp; Silicon Circuits (10 Chapters)</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">RISC-V 単一サイクル＆5 段パイプライン・キャッシュ（VIPT/MESI）・Out-of-Order（RAT/PRF/CAM/ROB）・TAGE 分岐予測＆Spectre から、STA・配線 RC・Kogge-Stone・6T/8T SRAM・無ヒゲ ICG・チップレットまで完全解説。</span>
-          <span class="lang-en">Hardware-centric guide covering RV32I 5-stage pipelines, VIPT/MESI caches, PRF-based Out-of-Order execution, TAGE &amp; Spectre, STA timing, wire RC, Kogge-Stone adders, 6T/8T SRAM, glitch-free ICG, SystemVerilog RTL, and 6 interactive demos.</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">RISC-V / OoO</span>
-          <span class="tag">SystemVerilog</span>
-          <span class="tag">6 Live Demos</span>
-        </div>
-      </a>
+      <div class="pillars-grid">
 
-      <a class="card dla" href="https://kentaroy47.github.io/yaruo-dl-accelerator/">
-        <div class="card-top">
-          <span class="card-badge">VOL. 3 · AI / DL ACCELERATORS</span>
-          <span class="card-arrow">→</span>
-        </div>
-        <h3 class="card-title">
-          <span class="lang-ja">🤖 やる夫で学ぶディープラーニングアクセラレータ【全10章】</span>
-          <span class="lang-en">🤖 Deep Learning Accelerators (10 Chapters)</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">ルーフラインとエネルギー壁、WS/OS/RS シストリックアレイ、XOR スウィズル SRAM、BF16/FP8/MXFP4 演算器、2:4 スパース、FlashAttention、LLM 推論＆KV キャッシュ、NVIDIA GPU vs Google TPU、HBM/NVLink・1,000 W 液冷・CPO/CIM まで一気通貫。</span>
-          <span class="lang-en">From Roofline &amp; energy walls to WS/OS/RS systolic arrays, scratchpad XOR swizzle, BF16/FP8/OCP MXFP4, 2:4 sparsity, FlashAttention, LLM Prefill vs Decode &amp; KV cache, NVIDIA GPU vs Google TPU, HBM/NVLink, 1 kW DLC/BSPDN, and 6 live demos.</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">Systolic / LLM</span>
-          <span class="tag">GPU vs TPU</span>
-          <span class="tag">6 Live Demos</span>
-        </div>
-      </a>
+        <!-- Pillar 1: AI-Driven IC Design -->
+        <article class="pillar-card">
+          <div class="pillar-visual">
+            <span class="pillar-index">01 &middot; AI IC DESIGN</span>
+            <img src="images/research/tsumiki-hero.png" alt="TSUMIKI local open-weight LLM analog IC layout synthesis behind the foundry firewall" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3 class="pillar-title">
+              <span class="en">AI-Driven Analog &amp; IC Design</span>
+              <span class="ja">AI によるアナログ・集積回路自動設計</span>
+            </h3>
+            <p class="pillar-lead">
+              <span class="en">Pioneering verifiable, on-premise LLM agents that synthesize DRC/LVS/PEX-clean analog layouts and full mixed-signal blocks behind the confidential foundry firewall — without sending a single design byte to the cloud.</span>
+              <span class="ja">機密性の高いファウンドリPDKを外部クラウドへ一切送信せず、オンプレミスのオープン重みLLMと独立検証器（DRC/LVS/RC-PEX）の連携により、アナログレイアウトからミックスドシグナル回路のサインオフまでを自動化する次世代EDAを開拓しています。</span>
+            </p>
+            <div class="pillar-projects">
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">TSUMIKI</span>
+                  <span class="venue-pill">arXiv 2026</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">Local open-weight LLMs (9B/27B) write ~30-line analog layout-intent programs compiled and verified on-premise, transferring zero-shot across SKY130, 65nm CMOS, and 16nm FinFET.</span>
+                  <span class="ja">ローカルLLMが約30行のレイアウト意図DSLを生成し決定論的コンパイラでGDS化。SKY130に加え商用65nm CMOS・16nm FinFETへ再学習なしで転移。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/tsumiki/" target="_blank" rel="noopener">Project &nearr;</a>
+                  <a href="https://arxiv.org/abs/2612.03056" target="_blank" rel="noopener">arXiv:2612.03056</a>
+                  <a href="https://github.com/Keio-CSG/tsumiki" target="_blank" rel="noopener">Code</a>
+                  <a href="https://huggingface.co/spaces/keio-csg/tsumiki-demo" target="_blank" rel="noopener">Demo</a>
+                </div>
+              </div>
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">The Era of Vibe Tapeout</span>
+                  <span class="venue-pill">arXiv 2026</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">End-to-end agentic analog design and vibe porting taking SAR ADC, &Delta;&Sigma; modulator, and integer-N PLL from specification to post-PEX signoff, plus commercial 65nm local-LLM benchmarks.</span>
+                  <span class="ja">LLMエージェントがSAR ADC・&Delta;&Sigma;変調器・PLLを仕様書からPEX後サインオフまで自律設計する「Vibe Tapeout」を体系検証し、独立検証の重要性を解明。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://arxiv.org/abs/2610.15240" target="_blank" rel="noopener">arXiv:2610.15240 &nearr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
 
-      <a class="card thrm" href="https://kentaroy47.github.io/thermodynamic-computing/">
-        <div class="card-top">
-          <span class="card-badge">VOL. 4 · NEXT-GEN PHYSICS</span>
-          <span class="card-arrow">→</span>
-        </div>
-        <h3 class="card-title">
-          <span class="lang-ja">🌡️ やる夫で学ぶ Thermodynamic Computing【全8章】</span>
-          <span class="lang-en">🌡️ Thermodynamic Computing (8 Chapters)</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">回路の熱雑音（kT/C）を邪魔者ではなく「自然の確率サンプラ」として計算に使う新潮流。ランジュバン方程式、実機 SPU 回路図、1-bit 確率素子 p-bit、シリコン実装の 4 つの地獄をブラウザ実験室付きで徹底解剖。</span>
-          <span class="lang-en">Harnessing thermal kT/C circuit noise as a natural probabilistic sampler: Langevin dynamics, real SPU hardware schematics, stochastic p-bits, silicon implementation trade-offs, and a live 2-node browser circuit lab.</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">kT/C Noise / p-bit</span>
-          <span class="tag">Live Circuit Lab</span>
-          <span class="tag">8 Chapters</span>
-        </div>
-      </a>
-    </section>
+        <!-- Pillar 2: Compute-in-Memory -->
+        <article class="pillar-card">
+          <div class="pillar-visual">
+            <span class="pillar-index">02 &middot; COMPUTE-IN-MEMORY</span>
+            <img src="images/research/cr-cim.webp" alt="Capacitor-Reconfigured Analog Compute-in-Memory architecture for CNNs and Transformers" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3 class="pillar-title">
+              <span class="en">Compute-in-Memory &amp; Edge AI Silicon</span>
+              <span class="ja">コンピュートインメモリ（CIM）・省電力AIチップ</span>
+            </h3>
+            <p class="pillar-lead">
+              <span class="en">Breaking the von Neumann memory wall with charge-domain analog CIM, ternary Compute-in-ROM for on-device LLMs, hardware-aware ultra-low-bit quantization, and silicon thermodynamic computing.</span>
+              <span class="ja">データ移動ボトルネックを解消する電荷領域アナログCIMや、エッジLLM向け1.58ビットCompute-in-ROM、ハードウェア協調量子化、さらに熱雑音を計算資源とする熱力学コンピュータまで、実チップ試作で10〜100倍の省電力化に挑みます。</span>
+            </p>
+            <div class="pillar-projects">
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">CR-CIM</span>
+                  <span class="venue-pill">ISSCC '24 &middot; JSSC '24</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">818–4094 TOPS/W capacitor-reconfigured analog CIM macro unifying CNN and Transformer inference with layer-adaptive precision (10&times; CNN efficiency gain).</span>
+                  <span class="ja">キャパシタ再構成によりCNNとTransformer双方を統一加速する818–4094 TOPS/WアナログCIMマクロ（CNN動作で従来比10倍の電力効率）。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/en/projects/cap-reconfigured-cim" target="_blank" rel="noopener">Project &nearr;</a>
+                </div>
+              </div>
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">BitROM &amp; Saliency-Aware CIM</span>
+                  <span class="venue-pill award">ASP-DAC '26 &#9733; &middot; ESSERC '25</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">Weight reload-free CiROM for billion-parameter 1.58-bit LLMs (20.8 TOPS/W, TCAS-I '26); 4541 TOPS/W charge-domain saliency-skipping CIM; AHCPTQ (ICCV '25) &amp; ASiM simulator (TVLSI '26).</span>
+                  <span class="ja">1.58bit LLM向けリロード不要CiROM（20.8 TOPS/W、優秀学生賞）、4541 TOPS/W顕著性スキップCIM、SAM 4bit量子化（ICCV '25）とオープンCIMシミュレータASiM。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/en/projects/bitrom" target="_blank" rel="noopener">BitROM</a>
+                  <a href="https://github.com/Wenlun-Zhang/BitROM" target="_blank" rel="noopener">Code</a>
+                  <a href="https://keio-csg.github.io/en/projects/ahcptq" target="_blank" rel="noopener">AHCPTQ</a>
+                  <a href="https://keio-csg.github.io/en/projects/asim" target="_blank" rel="noopener">ASiM</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
 
-    <div class="sec-head">
-      <h2 class="sec-title">
-        <span class="lang-ja">🔬 固体回路研究・可視化ツール</span>
-        <span class="lang-en">🔬 Solid-State Circuits Research Tools</span>
-      </h2>
-      <span class="sec-sub">
-        <span class="lang-ja">学会データ分析・インタラクティブ可視化</span>
-        <span class="lang-en">Conference Analytics &amp; Interactive Visualizations</span>
-      </span>
+        <!-- Pillar 3: Smart LiDAR -->
+        <article class="pillar-card">
+          <div class="pillar-visual">
+            <span class="pillar-index">03 &middot; SMART LIDAR</span>
+            <img src="images/research/ghost-fwl.webp" alt="Full-Waveform LiDAR multi-path reflection sensing and ghost point removal" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3 class="pillar-title">
+              <span class="en">Smart LiDAR &amp; Full-Waveform 3D Sensing</span>
+              <span class="ja">スマートLiDAR・フルウェーブフォーム3Dセンシング</span>
+            </h3>
+            <p class="pillar-lead">
+              <span class="en">Co-designing direct-ToF LiDAR SoCs and full-waveform AI perception — unlocking raw optical return waveforms to eliminate ghost reflections, defend against attacks on chip, and enable 300 m+ smart localization and optical V2I.</span>
+              <span class="ja">dToF LiDAR SoC回路設計とフルウェーブフォーム（全波形）AI認識を協調設計。従来廃棄されていた光波形情報からガラス多重反射のゴースト除去、チップ上での攻撃防御、309m遠距離マーカや光V2I通信を実現しています。</span>
+            </p>
+            <div class="pillar-projects">
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">Attack-Adaptive dToF LiDAR SoC</span>
+                  <span class="venue-pill">ISSCC 2027</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">16-channel dToF LiDAR SoC with a 3.1 mW/ch event-driven AFE and time/amplitude dual-domain fingerprinting (in collaboration with Sony Semiconductor Solutions).</span>
+                  <span class="ja">3.1 mW/chイベント駆動AFEと時間・振幅デュアル領域フィンガープリントを備えた16ch攻撃適応dToF LiDAR SoC（ソニーとの共同研究）。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener">Papers &nearr;</a>
+                </div>
+              </div>
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">Ghost-FWL &amp; FWL-ToPM</span>
+                  <span class="venue-pill award">CVPR '26 &#9733; &middot; NeurIPS '26</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">24,412-frame / 7.5B-peak mobile full-waveform LiDAR dataset (100&times; scale, SSII Outstanding Paper) &amp; 53.2 FPS real-time FWL Transformer; plus 309 m LiDAR Beacon (Sensors J. '26).</span>
+                  <span class="ja">75億ピークを収録する世界最大級フルウェーブフォームLiDARデータセット（SSII優秀学術賞）と53.2 FPS高速Transformer、309m識別LiDAR Beacon（IEEE Sensors J.）。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/Ghost-FWL/" target="_blank" rel="noopener">Ghost-FWL &nearr;</a>
+                  <a href="https://keio-csg.github.io/FWL-ToPM/" target="_blank" rel="noopener">FWL-ToPM &nearr;</a>
+                  <a href="https://keio-csg.github.io/en/projects/lidar-beacon" target="_blank" rel="noopener">LiDAR Beacon</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 4: Physical Security -->
+        <article class="pillar-card">
+          <div class="pillar-visual">
+            <span class="pillar-index">04 &middot; PHYSICAL SECURITY</span>
+            <img src="images/research/pulsar-net.webp" alt="PULSAR-Net full-waveform neural defense reconstructing LiDAR point clouds under active jamming attacks" loading="lazy">
+          </div>
+          <div class="pillar-body">
+            <h3 class="pillar-title">
+              <span class="en">Physical AI &amp; Sensor Security</span>
+              <span class="ja">フィジカルセキュリティ・自律システム防御</span>
+            </h3>
+            <p class="pillar-lead">
+              <span class="en">Uncovering real-world optical, acoustic, and electromagnetic attack surfaces against autonomous vehicles, stereo vision, and Vision-Language-Action (VLA) robots — and building provably resilient hardware and neural defenses.</span>
+              <span class="ja">自動運転車やロボット基盤モデル（VLA）が直面するレーザー照射・光学投射・鏡面反射・電磁干渉などの物理攻撃リスクを実車・実機で定量解明し、回路レベルから深層学習まで貫く防御技術を構築しています。</span>
+            </p>
+            <div class="pillar-projects">
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">PULSAR-Net</span>
+                  <span class="venue-pill award">NeurIPS '26 &#9733;</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">First effective defense against high-frequency LiDAR jamming attacks via full-waveform 3D axial-attention U-Net, recovering 92% (static) and 73% (driving) of erased vehicles.</span>
+                  <span class="ja">高頻度レーザージャミングで消失した車両点群をフルウェーブフォーム軸方向アテンションU-Netで再構成（実車静止92%・走行73%、MIRU優秀学生賞）。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/PULSAR_Net_project_page/" target="_blank" rel="noopener">Project &nearr;</a>
+                  <a href="https://arxiv.org/abs/2604.00371" target="_blank" rel="noopener">arXiv:2604.00371</a>
+                </div>
+              </div>
+              <div class="proj-item">
+                <div class="proj-top">
+                  <span class="proj-name">FLARE &amp; ChromaGuard / AV Sensor Security</span>
+                  <span class="venue-pill">CoRL '26 &middot; CCS '26 &middot; NDSS '25</span>
+                </div>
+                <p class="proj-summary">
+                  <span class="en">Physical spotlight attacks &amp; chroma-preserving defense for 6-DoF VLA robots (92.5% under attack); high-speed real-road LiDAR spoofing (NDSS '24/'25), stereo depth attacks (ACM CCS '26), &amp; SLAM manipulation (ICRA '25, IROS '26).</span>
+                  <span class="ja">VLAロボットへの物理スポットライト攻撃と色保持防御ChromaGuard（CoRL '26）、実車高速LiDARスプーフィング（NDSS '24/'25）、ステレオカメラ深度攻撃（ACM CCS '26）、SLAM攻撃（ICRA/IROS）。</span>
+                </p>
+                <div class="proj-links">
+                  <a href="https://keio-csg.github.io/ChromaGuard/" target="_blank" rel="noopener">ChromaGuard &nearr;</a>
+                  <a href="https://keio-csg.github.io/en/projects?filter=category:security" target="_blank" rel="noopener">All Security Works &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </div>
+  </section>
 
-    <section class="card-grid">
-      <a class="card tool1" href="https://kentaroy47.github.io/topsscs/">
-        <div class="card-top">
-          <span class="card-badge">ANALYTICS · SSCS JAPAN</span>
-          <span class="card-arrow">→</span>
+  <!-- 02. Selected Publications -->
+  <section id="publications" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / Selected Publications</div>
+          <h2 class="sec-title">
+            <span class="en">Recent Highlights &amp; Landmark Papers</span>
+            <span class="ja">最近の主要論文・代表的な成果</span>
+          </h2>
+          <p class="sec-desc">
+            <span class="en">Spanning ISSCC, IEEE JSSC, NeurIPS, CVPR, ICCV, CoRL, ACM CCS, NDSS, ICCAD, and ASP-DAC.</span>
+            <span class="ja">ISSCC・IEEE JSSC をはじめ、NeurIPS・CVPR・ICCV・CoRL・ACM CCS・NDSS・ICCAD 等の各分野トップ会議・論文誌に発表しています。</span>
+          </p>
         </div>
-        <h3 class="card-title">
-          <span class="lang-ja">📊 Top SSCS Japan（日本の大学 固体回路研究ランキング）</span>
-          <span class="lang-en">📊 Top SSCS Japan (Solid-State Circuits Rankings)</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">ISSCC・VLSI Symposium・CICC・ESSERC など固体回路分野トップ国際会議における日本の大学・研究室の採択実績を一覧・分析できるオープンポータル。</span>
-          <span class="lang-en">Interactive tracker and analytics portal highlighting Japanese university contributions across premier solid-state circuits venues (ISSCC, VLSI, CICC, ESSERC).</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">ISSCC / VLSI</span>
-          <span class="tag">Open Data</span>
-        </div>
-      </a>
-
-      <a class="card tool2" href="https://kentaroy47.github.io/isscc-vis/">
-        <div class="card-top">
-          <span class="card-badge">VISUALIZATION · ISSCC</span>
-          <span class="card-arrow">→</span>
-        </div>
-        <h3 class="card-title">
-          <span class="lang-ja">🔭 ISSCC Papers Explorer（ISSCC 採択論文ビジュアライザ）</span>
-          <span class="lang-en">🔭 ISSCC Papers Explorer &amp; Trend Visualizer</span>
-        </h3>
-        <p class="card-desc">
-          <span class="lang-ja">半導体集積回路のオリンピック「ISSCC」の採択論文トレンド・セッション別トピック・機関別分布をブラウザ上で直感的に探索できる可視化アプリ。</span>
-          <span class="lang-en">Interactive visual explorer for ISSCC accepted papers, technical tracks, institutions, and emerging circuit research trends.</span>
-        </p>
-        <div class="card-tags">
-          <span class="tag">ISSCC Trends</span>
-          <span class="tag">Interactive UI</span>
-        </div>
-      </a>
-    </section>
-
-    <section class="archive-box">
-      <div class="archive-label">
-        <span class="lang-ja">📁 既存アーカイブ（過去の論文リスト・博士論文 PDF・海外記事）</span>
-        <span class="lang-en">📁 Legacy Archives (Past Publications, Ph.D. Thesis PDF &amp; Notes)</span>
+        <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener" class="sec-link">
+          <span class="en">Full list (85+ papers) &rarr;</span>
+          <span class="ja">全論文リスト（85件超） &rarr;</span>
+        </a>
       </div>
-      <div class="link-pills">
-        <a class="pill" href="/publications/">📄 Publications</a>
-        <a class="pill" href="/year-archive/">✍️ Blog Archive</a>
-        <a class="pill" href="/cv/">📋 CV</a>
-      </div>
-    </section>
 
-    <footer>
-      <span class="lang-ja">© Kentaro Yoshioka · Hosted on <a href="https://github.com/kentaroy47/kentaroy47.github.io" target="_blank" rel="noopener">GitHub Pages</a></span>
-      <span class="lang-en">© Kentaro Yoshioka · Hosted on <a href="https://github.com/kentaroy47/kentaroy47.github.io" target="_blank" rel="noopener">GitHub Pages</a></span>
-    </footer>
-  </main>
+      <div class="filter-bar" role="tablist" aria-label="Filter publications by pillar">
+        <button class="filter-btn active" data-filter="all" onclick="filterPubs('all', this)">
+          <span class="en">All</span><span class="ja">すべて</span>
+        </button>
+        <button class="filter-btn" data-filter="ai-design" onclick="filterPubs('ai-design', this)">
+          <span class="en">AI IC Design</span><span class="ja">AI設計</span>
+        </button>
+        <button class="filter-btn" data-filter="cim" onclick="filterPubs('cim', this)">
+          <span class="en">CIM &amp; Circuits</span><span class="ja">CIM・回路</span>
+        </button>
+        <button class="filter-btn" data-filter="lidar" onclick="filterPubs('lidar', this)">
+          <span class="en">Smart LiDAR</span><span class="ja">スマートLiDAR</span>
+        </button>
+        <button class="filter-btn" data-filter="security" onclick="filterPubs('security', this)">
+          <span class="en">Physical Security</span><span class="ja">フィジカルセキュリティ</span>
+        </button>
+      </div>
+
+      <div class="pub-list" id="pub-list">
+
+        <div class="pub-row" data-cat="lidar security">
+          <div class="pub-venue-col">
+            <span class="venue-pill">ISSCC 2027</span>
+            <span class="pub-year">Accepted</span>
+          </div>
+          <div>
+            <p class="pub-title">A 16-Channel Attack-Adaptive dToF LiDAR SoC with a 3.1mW/ch Event-Driven AFE and Time/Amplitude Dual-Domain Fingerprinting</p>
+            <p class="pub-authors">R. Nonaka*, R. Matsuno*, S. Nagai*, S. Miyagi*, Y. Hayakawa, R. Suzuki, M. Murakami, S. Ando, W. Zhang, T. Kado, <strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener" class="pub-chip">Details</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="cim">
+          <div class="pub-venue-col">
+            <span class="venue-pill">ISSCC 2027</span>
+            <span class="pub-year">Accepted</span>
+          </div>
+          <div>
+            <p class="pub-title">A 4.2-to-373K 3GS/s 7b Time-Domain ADC with Gated-Ring-Oscillator-Based DEM</p>
+            <p class="pub-authors">K. Yamashita, <strong>K. Yoshioka</strong>, V. Issakov, H. Ishikuro</p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener" class="pub-chip">Details</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="ai-design">
+          <div class="pub-venue-col">
+            <span class="venue-pill">arXiv 2026</span>
+            <span class="pub-year">Dec 2026</span>
+          </div>
+          <div>
+            <p class="pub-title">TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</p>
+            <p class="pub-authors"><strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/tsumiki/" target="_blank" rel="noopener" class="pub-chip">Project</a>
+            <a href="https://arxiv.org/abs/2612.03056" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+            <a href="https://github.com/Keio-CSG/tsumiki" target="_blank" rel="noopener" class="pub-chip">Code</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="ai-design">
+          <div class="pub-venue-col">
+            <span class="venue-pill">arXiv 2026</span>
+            <span class="pub-year">Oct 2026</span>
+          </div>
+          <div>
+            <p class="pub-title">The Era of Vibe Tapeout: Dark Age or Golden Age for Analog Circuit Design?</p>
+            <p class="pub-authors"><strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2610.15240" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="security lidar">
+          <div class="pub-venue-col">
+            <span class="venue-pill award">NeurIPS 2026</span>
+            <span class="pub-year">Main</span>
+          </div>
+          <div>
+            <p class="pub-title">Neural Reconstruction of LiDAR Point Clouds under Jamming Attacks via Full-Waveform Representation and Simultaneous Laser Sensing (PULSAR-Net)</p>
+            <p class="pub-authors">R. Yoshida, T. Sato, W. Zhang, Y. Hayakawa, S. Nagai, T. Kado, T. Beppu, <strong>K. Yoshioka</strong></p>
+            <span class="pub-note">MIRU Outstanding Student Award</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/PULSAR_Net_project_page/" target="_blank" rel="noopener" class="pub-chip">Project</a>
+            <a href="https://arxiv.org/abs/2604.00371" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="lidar">
+          <div class="pub-venue-col">
+            <span class="venue-pill">NeurIPS 2026</span>
+            <span class="pub-year">Main</span>
+          </div>
+          <div>
+            <p class="pub-title">Towards Real-Time Full-Waveform LiDAR Transformers via Intensity-Guided Token Reduction and Physics-Aware Augmentation (FWL-ToPM)</p>
+            <p class="pub-authors">K. Oishi*, K. Ikeda*, R. Hara, R. Yoshida, M. Isogawa, <strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/FWL-ToPM/" target="_blank" rel="noopener" class="pub-chip">Project</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="lidar">
+          <div class="pub-venue-col">
+            <span class="venue-pill award">CVPR 2026</span>
+            <span class="pub-year">Main</span>
+          </div>
+          <div>
+            <p class="pub-title">Ghost-FWL: A Large-Scale Full-Waveform LiDAR Dataset for Ghost Detection and Removal</p>
+            <p class="pub-authors">K. Ikeda*, R. Hara*, R. Nagata, O. Sako, Z. Ding, T. Kado, I. Fujioka, T. Beppu, M. Isogawa, <strong>K. Yoshioka</strong></p>
+            <span class="pub-note">SSII 2026 Outstanding Paper Award</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/Ghost-FWL/" target="_blank" rel="noopener" class="pub-chip">Project</a>
+            <a href="https://arxiv.org/abs/2603.28224" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="security">
+          <div class="pub-venue-col">
+            <span class="venue-pill">CoRL 2026</span>
+            <span class="pub-year">2026</span>
+          </div>
+          <div>
+            <p class="pub-title">Lights, Camera, Malfunction: When Illumination Robustness Leaves VLA Models Blind to Color (FLARE &amp; ChromaGuard)</p>
+            <p class="pub-authors">M. Watanabe, T. Sato, <strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/ChromaGuard/" target="_blank" rel="noopener" class="pub-chip">Project</a>
+            <a href="https://arxiv.org/abs/2607.14698" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="security">
+          <div class="pub-venue-col">
+            <span class="venue-pill">ACM CCS 2026</span>
+            <span class="pub-year">2026</span>
+          </div>
+          <div>
+            <p class="pub-title">Illusion of Depth: Revealing Hidden Stereo Vision Vulnerabilities in Depth Estimation</p>
+            <p class="pub-authors">H. Bhupathiraju, T. Ishizue, N. Costagliola, O. Sako, <strong>K. Yoshioka</strong>, T. Sugawara, S. Rampazzi</p>
+            <span class="pub-note">VehicleSec 2026 Best Demo Award (companion demo)</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener" class="pub-chip">Details</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="cim">
+          <div class="pub-venue-col">
+            <span class="venue-pill award">TCAS-I / ASP-DAC</span>
+            <span class="pub-year">2026</span>
+          </div>
+          <div>
+            <p class="pub-title">BitROM: A 65-nm Compute-in-Read-Only-Memory Macro with Bidirectional Ternary Weight Storage for Billion-Parameter 1.58-bit LLM Inference</p>
+            <p class="pub-authors">W. Zhang, X. Li, S. Ando, Z. Xu, <strong>K. Yoshioka</strong></p>
+            <span class="pub-note">ASP-DAC 2026 Excellent Student Author Award</span>
+          </div>
+          <div class="pub-actions">
+            <a href="https://arxiv.org/abs/2509.08542" target="_blank" rel="noopener" class="pub-chip">arXiv</a>
+            <a href="https://github.com/Wenlun-Zhang/BitROM" target="_blank" rel="noopener" class="pub-chip">Code</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="lidar">
+          <div class="pub-venue-col">
+            <span class="venue-pill">IEEE Sensors J.</span>
+            <span class="pub-year">2026</span>
+          </div>
+          <div>
+            <p class="pub-title">LiDAR Beacon: 300 m-Range Fiducial Marker for Mobile Robot Localization with Dual Temporal Range–Reflectance Modulation</p>
+            <p class="pub-authors">O. Sako, K. Koide, R. Nagata, K. Ikeda, R. Yoshida, <strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://ieeexplore.ieee.org/document/11410042/" target="_blank" rel="noopener" class="pub-chip">IEEE</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="security">
+          <div class="pub-venue-col">
+            <span class="venue-pill">NDSS 2025</span>
+            <span class="pub-year">2025</span>
+          </div>
+          <div>
+            <p class="pub-title">On the Realism of LiDAR Spoofing Attacks against Autonomous Driving Vehicle at High Speed and Long Distance</p>
+            <p class="pub-authors">T. Sato*, R. Suzuki*, Y. Hayakawa*, K. Ikeda, O. Sako, R. Nagata, R. Yoshida, Q. Chen, <strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/projects/lidar-spoof-highspeed" target="_blank" rel="noopener" class="pub-chip">Project</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="cim">
+          <div class="pub-venue-col">
+            <span class="venue-pill">IEEE JSSC</span>
+            <span class="pub-year">2025</span>
+          </div>
+          <div>
+            <p class="pub-title">A 4.2–373 K Functional 800 MS/s 12 b Buffer-then-Amplify Charge-Pump-Based Pipelined TI-SAR ADC with Integrated Active-Hold Technique</p>
+            <p class="pub-authors">K. Yamashita, <strong>K. Yoshioka*</strong>, C. Ziegler, V. Issakov, H. Ishikuro</p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener" class="pub-chip">Details</a>
+          </div>
+        </div>
+
+        <div class="pub-row" data-cat="cim">
+          <div class="pub-venue-col">
+            <span class="venue-pill">ISSCC / JSSC</span>
+            <span class="pub-year">2024</span>
+          </div>
+          <div>
+            <p class="pub-title">A 818–4094 TOPS/W Capacitor-Reconfigured Analog CIM for Unified Acceleration of CNNs and Transformers</p>
+            <p class="pub-authors"><strong>K. Yoshioka</strong></p>
+          </div>
+          <div class="pub-actions">
+            <a href="https://keio-csg.github.io/en/projects/cap-reconfigured-cim" target="_blank" rel="noopener" class="pub-chip">Project</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. Biography & Recognition -->
+  <section id="biography" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 / Profile &amp; Background</div>
+          <h2 class="sec-title">
+            <span class="en">Biography, Honors &amp; Service</span>
+            <span class="ja">経歴・受賞・学会活動</span>
+          </h2>
+        </div>
+        <a href="/cv/" class="sec-link">
+          <span class="en">Detailed CV &rarr;</span>
+          <span class="ja">CVページを見る &rarr;</span>
+        </a>
+      </div>
+
+      <div class="bio-grid">
+        <div class="panel">
+          <h3><span class="en">Academic &amp; Industry Career</span><span class="ja">略歴・学歴</span></h3>
+          <ul class="timeline">
+            <li>
+              <div class="tl-date">2021.04 – Present</div>
+              <div>
+                <div class="tl-role">
+                  <span class="en">Associate Professor (Lecturer 2021–2025)</span>
+                  <span class="ja">准教授（2021–2025 専任講師）</span>
+                </div>
+                <div class="tl-org">
+                  <span class="en">Department of Electronics and Electrical Engineering, Keio University &middot; PI, Computing and Sensing Group</span>
+                  <span class="ja">慶應義塾大学 理工学部 電気情報工学科 &middot; Computing and Sensing Group（吉岡研究室）主宰</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-date">2022.10 – 2026.03</div>
+              <div>
+                <div class="tl-role">
+                  <span class="en">JST PRESTO Researcher (PI)</span>
+                  <span class="ja">JST さきがけ研究者（研究代表）</span>
+                </div>
+                <div class="tl-org">
+                  <span class="en">Cyber-physical sensor security spanning optical hardware and autonomous perception</span>
+                  <span class="ja">「サイバーとフィジカルを横断したセンサセキュリティ研究」</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-date">2017.12 – 2018.12</div>
+              <div>
+                <div class="tl-role">
+                  <span class="en">Visiting Scholar</span>
+                  <span class="ja">客員研究員 (Visiting Scholar)</span>
+                </div>
+                <div class="tl-org">
+                  <span class="en">Stanford University &mdash; Energy-efficient analog deep learning circuits &amp; ML systems (VLSI '18, JSSC '18, ICIP '19)</span>
+                  <span class="ja">スタンフォード大学 &mdash; 世界最高効率クラスのアナログ深層学習回路・MLシステムの研究</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-date">2014.04 – 2021.03</div>
+              <div>
+                <div class="tl-role">
+                  <span class="en">Research Scientist</span>
+                  <span class="ja">研究員</span>
+                </div>
+                <div class="tl-org">
+                  <span class="en">Toshiba Corporate R&amp;D Center &mdash; Led WiFi ADCs (ISSCC '17/'18, JSSC '18) and 200 m+ automotive LiDAR SoCs (ISSCC '18/'20, VLSI '20, JSSC '18/'20)</span>
+                  <span class="ja">株式会社東芝 研究開発センター &mdash; 無線向け高効率A/D変換器および自動運転向け200m級長距離LiDAR SoCの研究開発を主導</span>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="tl-date">2012 / 2014 / 2019</div>
+              <div>
+                <div class="tl-role">
+                  <span class="en">B.S., M.S., and Ph.D. in Electrical Engineering</span>
+                  <span class="ja">学士・修士・博士（工学）</span>
+                </div>
+                <div class="tl-org">
+                  <span class="en">Keio University, Japan</span>
+                  <span class="ja">慶應義塾大学 理工学部・理工学研究科</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3><span class="en">Recognition, Grants &amp; Contact</span><span class="ja">主な受賞・研究費・連絡先</span></h3>
+          <ul class="honors-list">
+            <li>
+              <span class="en"><strong>IEEE Symposium on VLSI Circuits:</strong> Technical Program Committee (TPC) Member &amp; Short Course Organizer</span>
+              <span class="ja"><strong>IEEE Symposium on VLSI Circuits:</strong> 技術プログラム委員 (TPC)・ショートコースオーガナイザ</span>
+            </li>
+            <li>
+              <span class="en"><strong>Stanford / Elsevier World's Top 2% Scientists</strong> (2025 single-year impact list)</span>
+              <span class="ja"><strong>Stanford / Elsevier 世界トップ2%研究者</strong> 選出（2025年単年）</span>
+            </li>
+            <li>
+              <span class="en"><strong>Major Awards:</strong> Telecom System Technology Award (2025), SSII Outstanding Paper Award (2026), MIRU / ASP-DAC / VehicleSec / PAKDD Best Paper &amp; Demo Awards</span>
+              <span class="ja"><strong>主な受賞:</strong> テレコムシステム技術賞（2025）、SSII優秀学術賞（2026）、ASP-DAC・MIRU・VehicleSec・PAKDD等の国際・国内賞多数</span>
+            </li>
+            <li>
+              <span class="en"><strong>Competitive Grants:</strong> JST PRESTO (PI), KAKENHI (B) (PI), JST CREST / CRONOS / JST-NSF VINES / ASPIRE / Edge AI Semiconductor (Co-PI)</span>
+              <span class="ja"><strong>主な研究費:</strong> JSTさきがけ・科研費基盤(B)（代表）、JST CREST・CRONOS・JST-NSF VINES・ASPIRE・次世代エッジAI半導体事業（主たる共同研究者）</span>
+            </li>
+            <li>
+              <span class="en"><strong>Kaggle Competition Master</strong> (1st Place, PANDA Prostate Cancer Challenge; co-author in <em>Nature Medicine</em> 2022)</span>
+              <span class="ja"><strong>Kaggle Competition Master</strong>（PANDAコンペ1位・<em>Nature Medicine</em> 2022共著）</span>
+            </li>
+          </ul>
+
+          <div class="contact-box">
+            <div class="contact-box-row">
+              <span class="contact-email">kyoshioka47@keio.jp</span>
+              <a href="https://keio-csg.github.io/en/recruit" target="_blank" rel="noopener" class="en" style="font-size:12.5px; font-weight:600;">Prospective Students &rarr;</a>
+              <a href="https://keio-csg.github.io/ja/recruit" target="_blank" rel="noopener" class="ja" style="font-size:12.5px; font-weight:600;">研究室配属・進学案内 &rarr;</a>
+            </div>
+            <div style="font-size:12.5px; color:var(--ink-3); line-height:1.55;">
+              <span class="en">Bldg. 23, Room 23-216A, Yagami Campus, Keio University<br>3-14-1 Hiyoshi, Kohoku-ku, Yokohama 223-8522, Japan</span>
+              <span class="ja">〒223-8522 神奈川県横浜市港北区日吉 3-14-1<br>慶應義塾大学 矢上キャンパス 23棟 23-216A</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Compact Open Tools & Educational Resources -->
+  <section id="resources" class="section section-alt">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 / Open Community</div>
+          <h2 class="sec-title">
+            <span class="en">Open-Source Tools &amp; Technical Textbooks</span>
+            <span class="ja">公開ツール・オープン教材</span>
+          </h2>
+          <p class="sec-desc">
+            <span class="en">Research analytics dashboards, widely used PyTorch/LiDAR repositories, and interactive web textbooks written for hardware engineering students.</span>
+            <span class="ja">半導体回路コミュニティ向けの可視化ツール、オープンソース実装、および学生・初学者向けに公開しているWeb技術教科書です。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="res-grid">
+        <div class="res-group">
+          <h3>
+            <span><span class="en">Research Tools &amp; Open Code</span><span class="ja">研究ツール・オープンソース</span></span>
+            <a href="https://github.com/Keio-CSG" target="_blank" rel="noopener" style="font-size:12px; font-weight:600;">Keio-CSG GitHub &nearr;</a>
+          </h3>
+          <ul class="res-list">
+            <li>
+              <a href="https://keio-csg.github.io/tsumiki/" target="_blank" rel="noopener">
+                <span class="res-name">TSUMIKI &mdash; Local Analog Layout LLM &amp; Benchmark</span>
+                <span class="res-meta">HF &middot; GitHub</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kentaroy47.github.io/topsscs/" target="_blank" rel="noopener">
+                <span class="res-name">TopSSCS &mdash; <span class="en">Japan Solid-State Circuits Ranking</span><span class="ja">国内固体回路トップ会議ランキング</span></span>
+                <span class="res-meta">ISSCC / VLSI / JSSC</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kentaroy47.github.io/isscc-vis/" target="_blank" rel="noopener">
+                <span class="res-name">ISSCC-Vis &mdash; <span class="en">ISSCC Acceptance Statistics Explorer</span><span class="ja">ISSCC 採択統計ビジュアライザ</span></span>
+                <span class="res-meta">Analytics</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/kentaroy47/vision-transformers-cifar10" target="_blank" rel="noopener">
+                <span class="res-name">vision-transformers-cifar10 &amp; apple-lidar-stream</span>
+                <span class="res-meta">860+ Stars</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="res-group">
+          <h3>
+            <span><span class="en">Open Web Textbooks (Japanese)</span><span class="ja">公開Web技術教科書（日本語）</span></span>
+          </h3>
+          <ul class="res-list">
+            <li>
+              <a href="https://kentaroy47.github.io/yaruo-highspeedio/" target="_blank" rel="noopener">
+                <span class="res-name"><span class="en">High-Speed Memory I/O &amp; PHY Circuits</span><span class="ja">高速メモリ I/O・PHY 回路設計入門</span></span>
+                <span class="res-meta">DDR1–HBM4</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kentaroy47.github.io/yaruo-cpu-circuit/" target="_blank" rel="noopener">
+                <span class="res-name"><span class="en">CPU Microarchitecture &amp; RTL-to-GDS Design</span><span class="ja">CPU 回路設計（RISC-V・OoO・サインオフ）</span></span>
+                <span class="res-meta">SystemVerilog</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://kentaroy47.github.io/yaruo-dl-accelerator/" target="_blank" rel="noopener">
+                <span class="res-name"><span class="en">Deep Learning Accelerators &amp; AI Systems</span><span class="ja">ディープラーニングアクセラレータ設計</span></span>
+                <span class="res-meta">GPU / TPU / LLM</span>
+              </a>
+            </li>
+            <li>
+              <a href="/thermodynamic-computing/">
+                <span class="res-name"><span class="en">Thermodynamic Computing &amp; Noise-Driven Silicon</span><span class="ja">熱力学コンピューティングと確率回路</span></span>
+                <span class="res-meta">SPU / p-bit</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Kentaro Yoshioka &middot; Computing and Sensing Group, Keio University</div>
+      <div class="footer-links">
+        <a href="https://keio-csg.github.io/" target="_blank" rel="noopener">Keio CSG</a>
+        <a href="https://keio-csg.github.io/en/papers" target="_blank" rel="noopener">Papers</a>
+        <a href="https://scholar.google.co.jp/citations?user=jSxIrBEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/kentaroy47" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.kaggle.com/kyoshioka47" target="_blank" rel="noopener">Kaggle</a>
+        <a href="https://k-ris.keio.ac.jp/html/100015654_en.html" target="_blank" rel="noopener">Keio K-RIS</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    (function() {
-      var htmlEl = document.documentElement;
-      var langBtn = document.getElementById('lang-toggle');
-      var themeBtn = document.getElementById('theme-toggle');
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      try { localStorage.setItem('ky-lang', lang); } catch(e) {}
+      document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
 
-      function applyTitle() {
-        var lang = htmlEl.getAttribute('data-lang') || 'ja';
-        document.title = lang === 'ja'
-          ? '吉岡 健太郎 (Kentaro Yoshioka) | ハードウェア回路教科書＆研究ポータル'
-          : 'Kentaro Yoshioka | Hardware Engineering Textbooks & Circuits Portal';
-      }
-      function syncThemeBtn() {
-        var dark = htmlEl.getAttribute('data-theme') === 'dark';
-        themeBtn.textContent = dark ? '☀️' : '🌙';
-      }
-      applyTitle();
-      syncThemeBtn();
-
-      langBtn.addEventListener('click', function() {
-        var next = htmlEl.getAttribute('data-lang') === 'ja' ? 'en' : 'ja';
-        htmlEl.setAttribute('data-lang', next);
-        htmlEl.setAttribute('lang', next);
-        try { localStorage.setItem('kentaroy_lang', next); } catch (e) {}
-        applyTitle();
+    function filterPubs(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      document.querySelectorAll('#pub-list .pub-row').forEach(function(row) {
+        var cats = (row.getAttribute('data-cat') || '').split(' ');
+        row.classList.toggle('hidden', cat !== 'all' && cats.indexOf(cat) === -1);
       });
+    }
 
-      themeBtn.addEventListener('click', function() {
-        var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        htmlEl.setAttribute('data-theme', next);
-        try { localStorage.setItem('kentaroy_theme', next); } catch (e) {}
-        syncThemeBtn();
-      });
+    (function initUI() {
+      var cur = document.documentElement.getAttribute('data-lang') || 'ja';
+      document.getElementById('btn-ja').classList.toggle('active', cur === 'ja');
+      document.getElementById('btn-en').classList.toggle('active', cur === 'en');
     })();
   </script>
 </body>
