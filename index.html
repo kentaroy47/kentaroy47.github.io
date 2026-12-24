@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light" data-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kentaro Yoshioka | Hardware &amp; Circuits Portal</title>
+  <meta name="description" content="Kentaro Yoshioka (Keio University) — Interactive Hardware Engineering Textbooks (High-Speed Memory I/O, CPU Circuits, Deep Learning Accelerators, Thermodynamic Computing) and Solid-State Circuits Tools.">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VQHZ99LZFJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VQHZ99LZFJ');
+  </script>
+  <script>
+    (function() {
+      try {
+        var savedLang = localStorage.getItem('kentaroy_lang');
+        var navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+        var lang = (savedLang === 'ja' || savedLang === 'en') ? savedLang : (navLang.indexOf('ja') === 0 ? 'ja' : 'en');
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        var savedTheme = localStorage.getItem('kentaroy_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = (savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-2: #0f766e;
+      --accent-soft: #eff6ff;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 30px rgba(37, 99, 235, 0.13);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border: #263248;
+      --accent: #60a5fa;
+      --accent-2: #34d399;
+      --accent-soft: #172554;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 14px 34px rgba(96, 165, 250, 0.18);
+    }
+    [data-lang="ja"] .lang-en { display: none !important; }
+    [data-lang="en"] .lang-ja { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15.5px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      height: 58px; padding: 0 22px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      font-weight: 800; font-size: 15.5px; color: var(--text); text-decoration: none;
+      letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-block;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .ctrl-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .container {
+      max-width: 1080px; margin: 0 auto; padding: 34px 22px 76px;
+    }
+
+    /* Profile Hero */
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 30px 32px; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .avatar {
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--border); flex-shrink: 0;
+      background: var(--surface-2);
+    }
+    .hero-main { flex: 1; min-width: 240px; }
+    .hero-name {
+      margin: 0 0 4px; font-size: 28px; line-height: 1.25; font-weight: 850;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-role {
+      margin: 0 0 10px; font-size: 14.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .hero-bio {
+      margin: 0 0 16px; font-size: 14.2px; color: var(--text); max-width: 700px;
+    }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      text-decoration: none; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); transition: all 0.15s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .pill.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .pill.primary:hover { opacity: 0.92; color: #fff; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      margin: 34px 0 14px; padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .sec-title { margin: 0; font-size: 20px; font-weight: 800; }
+    .sec-sub { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    /* Cards Grid */
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 22px; text-decoration: none; color: inherit;
+      box-shadow: var(--shadow); transition: all 0.18s;
+      display: flex; flex-direction: column; gap: 9px;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--card-accent, var(--accent));
+    }
+    .card:hover {
+      transform: translateY(-3px); border-color: var(--card-accent, var(--accent));
+      box-shadow: var(--shadow-hover);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-badge {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: var(--card-accent, var(--accent));
+      border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 30%, transparent);
+    }
+    .card-arrow { font-size: 14px; color: var(--text-muted); font-weight: 700; }
+    .card-title { margin: 2px 0 0; font-size: 17.5px; font-weight: 800; line-height: 1.35; }
+    .card-desc { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.6; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      font-size: 11.5px; font-weight: 600; padding: 2.5px 8px; border-radius: 6px;
+      background: var(--surface-2); color: var(--text-muted);
+    }
+
+    .card.io    { --card-accent: #2563eb; }
+    .card.cpu   { --card-accent: #0f766e; }
+    .card.dla   { --card-accent: #7c3aed; }
+    .card.thrm  { --card-accent: #d97706; }
+    .card.tool1 { --card-accent: #0284c7; }
+    .card.tool2 { --card-accent: #059669; }
+
+    /* Compact Archive Strip */
+    .archive-box {
+      margin-top: 32px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .archive-label { font-size: 13.5px; font-weight: 700; color: var(--text-muted); }
+
+    footer {
+      margin-top: 44px; text-align: center; font-size: 12.5px; color: var(--text-muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 22px 20px; }
+      .hero-name { font-size: 23px; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-dot"></span>
+      <span>kentaroy47.github.io</span>
+    </a>
+    <div class="topbar-right">
+      <button id="lang-toggle" class="ctrl-btn" type="button" title="Switch Japanese / English">
+        <span class="lang-ja">🌐 English</span>
+        <span class="lang-en">🌐 日本語</span>
+      </button>
+      <button id="theme-toggle" class="ctrl-btn" type="button" title="Toggle Dark / Light Theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="avatar" src="profile.PNG" alt="Kentaro Yoshioka">
+      <div class="hero-main">
+        <h1 class="hero-name">
+          <span class="lang-ja">吉岡 健太郎 <span style="font-size:0.72em;font-weight:700">（Kentaro Yoshioka）</span></span>
+          <span class="lang-en">Kentaro Yoshioka</span>
+        </h1>
+        <p class="hero-role">
+          <span class="lang-ja">慶應義塾大学（Keio University）· 集積回路・ハードウェアシステム研究者</span>
+          <span class="lang-en">Keio University · Integrated Circuits &amp; Efficient Hardware Systems Researcher</span>
+        </p>
+        <p class="hero-bio">
+          <span class="lang-ja">高速メモリ I/O・CPU・AI アクセラレータ・次世代物理計算（Thermodynamic Computing）など、シリコン回路の物理からシステム設計までを一気通貫で学ぶオープン教材と、固体回路研究の可視化ツールを公開しています。</span>
+          <span class="lang-en">Open interactive textbooks bridging transistor physics to modern silicon systems — covering High-Speed Memory I/O, CPU Circuits, Deep Learning Accelerators, and Thermodynamic Computing — alongside solid-state circuits research analytics tools.</span>
+        </p>
+        <div class="link-pills">
+          <a class="pill primary" href="https://keio-csg.github.io/" target="_blank" rel="noopener">
+            🏛️ <span class="lang-ja">研究室サイト (Keio CSG)</span><span class="lang-en">Lab Website (Keio CSG)</span> ↗
+          </a>
+          <a class="pill" href="https://scholar.google.co.jp/citations?user=jSxIrBEAAAAJ&hl=en" target="_blank" rel="noopener">
+            🎓 Google Scholar ↗
+          </a>
+          <a class="pill" href="https://github.com/kentaroy47" target="_blank" rel="noopener">
+            💻 GitHub (@kentaroy47) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="lang-ja">📚 やる夫で学ぶハードウェア回路シリーズ（全 4 冊）</span>
+        <span class="lang-en">📚 Interactive Hardware Engineering Textbooks (Japanese · 4 Volumes)</span>
+      </h2>
+      <span class="sec-sub">
+        <span class="lang-ja">対話形式・カスタム回路図・ブラウザ体感デモ・卒業ドリル付き</span>
+        <span class="lang-en">Dialogue-driven · Custom Schematics · Live Browser Simulators · Drills</span>
+      </span>
+    </div>
+
+    <section class="card-grid">
+      <a class="card io" href="https://kentaroy47.github.io/yaruo-highspeedio/">
+        <div class="card-top">
+          <span class="card-badge">VOL. 1 · HIGH-SPEED I/O</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">⚡ やる夫で学ぶ高速メモリ I/O【全10章】</span>
+          <span class="lang-en">⚡ High-Speed Memory I/O (10 Chapters)</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">DDR1〜DDR5・LPDDR5X・GDDR7・HBM4 までを回路屋目線で通貫。伝送線路・反射・アイパターン・TX FFE / RX CTLE・投機的 DFE・StrongARM・64-Step CML PI・ZQ 較正を 8 本の体感デモと図解で詳説。</span>
+          <span class="lang-en">End-to-end circuit tutorial from DDR1 to DDR5, LPDDR5X, GDDR7, and HBM4: transmission lines, ODT, eye diagrams, TX FFE / RX CTLE, speculative DFE, StrongARM comparators, CML phase interpolators, and 8 interactive simulators.</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">DDR5 / HBM4</span>
+          <span class="tag">8 Live Demos</span>
+          <span class="tag">20 Drills</span>
+        </div>
+      </a>
+
+      <a class="card cpu" href="https://kentaroy47.github.io/yaruo-cpu-circuit/">
+        <div class="card-top">
+          <span class="card-badge">VOL. 2 · CPU CIRCUITS</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">⚙️ やる夫で学ぶ CPU 回路設計【全10章】</span>
+          <span class="lang-en">⚙️ CPU Architecture &amp; Silicon Circuits (10 Chapters)</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">RISC-V 単一サイクル＆5 段パイプライン・キャッシュ（VIPT/MESI）・Out-of-Order（RAT/PRF/CAM/ROB）・TAGE 分岐予測＆Spectre から、STA・配線 RC・Kogge-Stone・6T/8T SRAM・無ヒゲ ICG・チップレットまで完全解説。</span>
+          <span class="lang-en">Hardware-centric guide covering RV32I 5-stage pipelines, VIPT/MESI caches, PRF-based Out-of-Order execution, TAGE &amp; Spectre, STA timing, wire RC, Kogge-Stone adders, 6T/8T SRAM, glitch-free ICG, SystemVerilog RTL, and 6 interactive demos.</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">RISC-V / OoO</span>
+          <span class="tag">SystemVerilog</span>
+          <span class="tag">6 Live Demos</span>
+        </div>
+      </a>
+
+      <a class="card dla" href="https://kentaroy47.github.io/yaruo-dl-accelerator/">
+        <div class="card-top">
+          <span class="card-badge">VOL. 3 · AI / DL ACCELERATORS</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">🤖 やる夫で学ぶディープラーニングアクセラレータ【全10章】</span>
+          <span class="lang-en">🤖 Deep Learning Accelerators (10 Chapters)</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">ルーフラインとエネルギー壁、WS/OS/RS シストリックアレイ、XOR スウィズル SRAM、BF16/FP8/MXFP4 演算器、2:4 スパース、FlashAttention、LLM 推論＆KV キャッシュ、NVIDIA GPU vs Google TPU、HBM/NVLink・1,000 W 液冷・CPO/CIM まで一気通貫。</span>
+          <span class="lang-en">From Roofline &amp; energy walls to WS/OS/RS systolic arrays, scratchpad XOR swizzle, BF16/FP8/OCP MXFP4, 2:4 sparsity, FlashAttention, LLM Prefill vs Decode &amp; KV cache, NVIDIA GPU vs Google TPU, HBM/NVLink, 1 kW DLC/BSPDN, and 6 live demos.</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">Systolic / LLM</span>
+          <span class="tag">GPU vs TPU</span>
+          <span class="tag">6 Live Demos</span>
+        </div>
+      </a>
+
+      <a class="card thrm" href="https://kentaroy47.github.io/thermodynamic-computing/">
+        <div class="card-top">
+          <span class="card-badge">VOL. 4 · NEXT-GEN PHYSICS</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">🌡️ やる夫で学ぶ Thermodynamic Computing【全8章】</span>
+          <span class="lang-en">🌡️ Thermodynamic Computing (8 Chapters)</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">回路の熱雑音（kT/C）を邪魔者ではなく「自然の確率サンプラ」として計算に使う新潮流。ランジュバン方程式、実機 SPU 回路図、1-bit 確率素子 p-bit、シリコン実装の 4 つの地獄をブラウザ実験室付きで徹底解剖。</span>
+          <span class="lang-en">Harnessing thermal kT/C circuit noise as a natural probabilistic sampler: Langevin dynamics, real SPU hardware schematics, stochastic p-bits, silicon implementation trade-offs, and a live 2-node browser circuit lab.</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">kT/C Noise / p-bit</span>
+          <span class="tag">Live Circuit Lab</span>
+          <span class="tag">8 Chapters</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="sec-head">
+      <h2 class="sec-title">
+        <span class="lang-ja">🔬 固体回路研究・可視化ツール</span>
+        <span class="lang-en">🔬 Solid-State Circuits Research Tools</span>
+      </h2>
+      <span class="sec-sub">
+        <span class="lang-ja">学会データ分析・インタラクティブ可視化</span>
+        <span class="lang-en">Conference Analytics &amp; Interactive Visualizations</span>
+      </span>
+    </div>
+
+    <section class="card-grid">
+      <a class="card tool1" href="https://kentaroy47.github.io/topsscs/">
+        <div class="card-top">
+          <span class="card-badge">ANALYTICS · SSCS JAPAN</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">📊 Top SSCS Japan（日本の大学 固体回路研究ランキング）</span>
+          <span class="lang-en">📊 Top SSCS Japan (Solid-State Circuits Rankings)</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">ISSCC・VLSI Symposium・CICC・ESSERC など固体回路分野トップ国際会議における日本の大学・研究室の採択実績を一覧・分析できるオープンポータル。</span>
+          <span class="lang-en">Interactive tracker and analytics portal highlighting Japanese university contributions across premier solid-state circuits venues (ISSCC, VLSI, CICC, ESSERC).</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">ISSCC / VLSI</span>
+          <span class="tag">Open Data</span>
+        </div>
+      </a>
+
+      <a class="card tool2" href="https://kentaroy47.github.io/isscc-vis/">
+        <div class="card-top">
+          <span class="card-badge">VISUALIZATION · ISSCC</span>
+          <span class="card-arrow">→</span>
+        </div>
+        <h3 class="card-title">
+          <span class="lang-ja">🔭 ISSCC Papers Explorer（ISSCC 採択論文ビジュアライザ）</span>
+          <span class="lang-en">🔭 ISSCC Papers Explorer &amp; Trend Visualizer</span>
+        </h3>
+        <p class="card-desc">
+          <span class="lang-ja">半導体集積回路のオリンピック「ISSCC」の採択論文トレンド・セッション別トピック・機関別分布をブラウザ上で直感的に探索できる可視化アプリ。</span>
+          <span class="lang-en">Interactive visual explorer for ISSCC accepted papers, technical tracks, institutions, and emerging circuit research trends.</span>
+        </p>
+        <div class="card-tags">
+          <span class="tag">ISSCC Trends</span>
+          <span class="tag">Interactive UI</span>
+        </div>
+      </a>
+    </section>
+
+    <section class="archive-box">
+      <div class="archive-label">
+        <span class="lang-ja">📁 既存アーカイブ（過去の論文リスト・博士論文 PDF・海外記事）</span>
+        <span class="lang-en">📁 Legacy Archives (Past Publications, Ph.D. Thesis PDF &amp; Notes)</span>
+      </div>
+      <div class="link-pills">
+        <a class="pill" href="/publications/">📄 Publications</a>
+        <a class="pill" href="/year-archive/">✍️ Blog Archive</a>
+        <a class="pill" href="/cv/">📋 CV</a>
+      </div>
+    </section>
+
+    <footer>
+      <span class="lang-ja">© Kentaro Yoshioka · Hosted on <a href="https://github.com/kentaroy47/kentaroy47.github.io" target="_blank" rel="noopener">GitHub Pages</a></span>
+      <span class="lang-en">© Kentaro Yoshioka · Hosted on <a href="https://github.com/kentaroy47/kentaroy47.github.io" target="_blank" rel="noopener">GitHub Pages</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      var htmlEl = document.documentElement;
+      var langBtn = document.getElementById('lang-toggle');
+      var themeBtn = document.getElementById('theme-toggle');
+
+      function applyTitle() {
+        var lang = htmlEl.getAttribute('data-lang') || 'ja';
+        document.title = lang === 'ja'
+          ? '吉岡 健太郎 (Kentaro Yoshioka) | ハードウェア回路教科書＆研究ポータル'
+          : 'Kentaro Yoshioka | Hardware Engineering Textbooks & Circuits Portal';
+      }
+      function syncThemeBtn() {
+        var dark = htmlEl.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = dark ? '☀️' : '🌙';
+      }
+      applyTitle();
+      syncThemeBtn();
+
+      langBtn.addEventListener('click', function() {
+        var next = htmlEl.getAttribute('data-lang') === 'ja' ? 'en' : 'ja';
+        htmlEl.setAttribute('data-lang', next);
+        htmlEl.setAttribute('lang', next);
+        try { localStorage.setItem('kentaroy_lang', next); } catch (e) {}
+        applyTitle();
+      });
+
+      themeBtn.addEventListener('click', function() {
+        var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('kentaroy_theme', next); } catch (e) {}
+        syncThemeBtn();
+      });
+    })();
+  </script>
+</body>
+</html>
